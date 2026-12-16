@@ -1,122 +1,140 @@
 import { Link } from "react-router-dom";
-import { OrderCta } from "../components/WhatsAppButton";
-import { Photo } from "../components/Photo";
+import { Slogan } from "../components/Logo";
+import { ProductCard } from "../components/ProductCard";
 import { SectionHeading } from "../components/SectionHeading";
-import { photoAssets, productHighlights } from "../data/site";
+import { InquiryCta, WhatsAppLink } from "../components/WhatsAppButton";
+import { featuredSlugs, products, segments } from "../data/site";
+
+const heroPhotos = ["san-sebastian-cheesecake", "blue-velvet-cupcake", "classic-tiramisu"]
+  .map((slug) => products.find((p) => p.slug === slug)!);
+
+const steps = [
+  {
+    title: "Tell us what you need",
+    copy: "Shortlist products, share your volumes and where you're based. It takes two minutes.",
+  },
+  {
+    title: "Get a tailored quote",
+    copy: "We come back with trade pricing, minimums and a delivery schedule that suits your service.",
+  },
+  {
+    title: "Fresh, on schedule",
+    copy: "Desserts arrive ready to plate or display, on the days you need them, across Bahrain.",
+  },
+];
 
 export function Home() {
   return (
     <main id="main-content">
-      <section className="hero section-shell">
-        <div className="hero-copy">
-          <p className="eyebrow">Handmade in Bahrain · Since the first batch</p>
-          <h1>
-            Little moments,
-            <span>made delicious.</span>
-          </h1>
-          <p className="hero-lede">
-            Small-batch chocolates and desserts, thoughtfully handcrafted at
-            home with premium ingredients—and always made with love.
-          </p>
-          <div className="button-row">
-            <OrderCta location="home-hero" />
-            <Link className="text-link" to="/menu">
-              Explore our creations <span aria-hidden="true">↗</span>
-            </Link>
+      <section className="hero">
+        <div className="section-shell hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">Wholesale desserts · Bahrain</p>
+            <h1>
+              <Slogan className="hero-slogan" />
+            </h1>
+            <p className="hero-lede">
+              Dessora supplies cafés, restaurants, hotels and businesses with
+              ready-to-serve cheesecakes, cupcakes, bakes and classics, made in
+              small batches and delivered fresh.
+            </p>
+            <div className="button-row">
+              <InquiryCta />
+              <Link className="button button-ghost" to="/products">
+                View the range
+              </Link>
+            </div>
           </div>
-          <ul className="hero-notes" aria-label="What makes us special">
-            <li>Made to order</li>
-            <li>Small batch</li>
-            <li>Bahrain delivery</li>
-          </ul>
-        </div>
-        <div className="hero-visual">
-          <Photo variant="brownies" image={photoAssets.brownieGiftBoxes} priority />
-          <div className="love-note" aria-hidden="true">
-            <span>Handcrafted</span>
-            with love
+          <div className="hero-collage" aria-hidden="true">
+            {heroPhotos.map((p, i) => (
+              <figure className={`hero-photo hero-photo-${i + 1}`} key={p.slug}>
+                <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} fetchPriority={i === 0 ? "high" : undefined} />
+                <figcaption>{p.name}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="intro-ribbon" aria-label="Our approach">
-        <p>
-          <span aria-hidden="true">✦</span> From our home kitchen to your happy
-          moments <span aria-hidden="true">✦</span>
-        </p>
-      </section>
-
-      <section className="section-shell section-pad">
-        <SectionHeading
-          eyebrow="The favourites"
-          title="A little something for every craving"
-          copy="From delicate bonbons to deeply chocolatey bakes, every order is prepared especially for you."
-          action={{ href: "/menu", label: "View the full menu" }}
-        />
-        <div className="product-preview-grid">
-          {productHighlights.map((product, index) => (
-            <article className="product-preview-card" key={product.title}>
-              <Photo variant={product.variant} index={index + 1} image={product.image} />
-              <div className="product-preview-copy">
-                <p className="card-kicker">{product.kicker}</p>
-                <h3>{product.title}</h3>
-                <p>{product.description}</p>
-              </div>
-            </article>
+      <section className="marquee" aria-label="Our range">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <p key={copy} aria-hidden={copy === 1}>
+              {products.map((p) => (
+                <span key={p.slug}>
+                  {p.name} <b aria-hidden="true">✦</b>
+                </span>
+              ))}
+            </p>
           ))}
         </div>
       </section>
 
-      <section className="story-band">
-        <div className="section-shell story-grid no-photo">
-          <div className="story-copy">
-            <p className="eyebrow">Made slowly. Shared joyfully.</p>
-            <h2>A home kitchen with a big love for the little details.</h2>
-            <p>
-              Every piece is made in small batches, only after you order. That
-              means more care in every swirl, sprinkle, layer, and finishing
-              touch—and something that feels genuinely personal when it arrives.
-            </p>
-            <Link className="text-link" to="/about">
-              Read our story <span aria-hidden="true">↗</span>
-            </Link>
+      <section className="section-shell section-pad">
+        <SectionHeading
+          eyebrow="The range"
+          title="Nine desserts your customers will come back for."
+          copy="Individually portioned, consistently finished and ready to serve. Shortlist anything that fits your menu."
+          action={{ href: "/products", label: "See all products" }}
+        />
+        <div className="product-grid is-featured">
+          {featuredSlugs.map((slug) => {
+            const product = products.find((p) => p.slug === slug)!;
+            return <ProductCard product={product} key={slug} compact />;
+          })}
+        </div>
+      </section>
+
+      <section className="segments-band section-pad">
+        <div className="section-shell">
+          <SectionHeading
+            eyebrow="Who we supply"
+            title="Your dessert counter, handled."
+            copy="We take care of the baking so you can focus on your guests."
+          />
+          <div className="segment-grid">
+            {segments.map((segment, i) => (
+              <article className="segment-card" key={segment.title}>
+                <span>0{i + 1}</span>
+                <h3>{segment.title}</h3>
+                <p>{segment.copy}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section-shell section-pad occasions-preview">
-        <div className="occasion-copy">
-          <p className="eyebrow">Gifting, your way</p>
-          <h2>For celebrations that deserve a sweeter touch.</h2>
-          <p>
-            Curated gift boxes, chocolate bouquets, and personalized bar
-            messages for Eid, Nikah and engagement celebrations, graduations,
-            birthdays, and all the lovely moments in between.
-          </p>
-          <div className="button-row">
-            <Link className="button button-secondary" to="/occasions">
-              Discover occasion gifts
-            </Link>
-          </div>
-        </div>
-        <div className="occasion-stack single-photo" aria-label="Gift photography">
-          <Photo variant="giftbox" image={photoAssets.nikahGift} />
-        </div>
+      <section className="section-shell section-pad">
+        <SectionHeading eyebrow="How it works" title="From inquiry to display case." />
+        <ol className="steps">
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="order-banner">
-        <div className="section-shell order-banner-inner">
-          <div>
-            <p className="eyebrow">Freshly made for you</p>
-            <h2>Ready to make someone's day?</h2>
-            <p>
-              Tell us what you're celebrating—or simply what you're craving—and
-              we'll help you choose.
-            </p>
-          </div>
-          <OrderCta location="home-bottom" light />
-        </div>
-      </section>
+      <CtaBanner />
     </main>
+  );
+}
+
+export function CtaBanner() {
+  return (
+    <section className="cta-banner">
+      <div className="cta-card section-shell">
+        <div>
+          <p className="eyebrow">Trade accounts</p>
+          <h2>Let's stock your counter.</h2>
+          <p>Tell us about your business and we'll send pricing, minimums and delivery options.</p>
+        </div>
+        <div className="cta-actions">
+          <InquiryCta />
+          <WhatsAppLink />
+        </div>
+      </div>
+    </section>
   );
 }

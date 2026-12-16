@@ -1,23 +1,19 @@
 import { Link } from "react-router-dom";
-import { instagramUrl, navigation, whatsappUrl } from "../data/site";
+import { brand, defaultWhatsappMessage, instagramUrl, navigation, whatsappLink, whatsappNumberDisplay } from "../data/site";
+import { Logo, Slogan } from "./Logo";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <div className="footer-stripes" aria-hidden="true" />
       <div className="section-shell footer-grid">
         <div className="footer-brand">
-          <Link className="brand brand-light" to="/">
-            <span className="brand-mark" aria-hidden="true">
-              UZ
-            </span>
-            <span className="brand-name">
-              <strong>Um Zainab</strong>
-              <span>Confectionery</span>
-            </span>
+          <Link to="/" aria-label="Dessora home">
+            <Logo />
           </Link>
           <p>
-            Handcrafted chocolates and desserts, made fresh to order from our
-            home kitchen in Bahrain.
+            Ready-to-serve desserts for cafés, restaurants, hotels and businesses
+            across Bahrain.
           </p>
         </div>
         <div className="footer-column">
@@ -31,22 +27,24 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-column">
-          <h2>Say hello</h2>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            WhatsApp · +973 3946 8111
+          <h2>Trade enquiries</h2>
+          <a href={whatsappLink(defaultWhatsappMessage)} target="_blank" rel="noopener noreferrer">
+            WhatsApp · {whatsappNumberDisplay}
           </a>
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-            Instagram · @umzainab_confectionery
+            Instagram
           </a>
-          <p>Delivery within Bahrain only</p>
+          <p>Supplying businesses within Bahrain</p>
         </div>
       </div>
+      <div className="section-shell footer-slogan">
+        <Slogan />
+      </div>
       <div className="section-shell footer-bottom">
-        <p>© {new Date().getFullYear()} Um Zainab Confectionery · CR 750909340</p>
-        <Link to="/policies" className="footer-policies-link">
-          Privacy, Terms &amp; Refunds
-        </Link>
-        <p>Small batch · Made to order · Made with love</p>
+        <p>
+          © {new Date().getFullYear()} {brand.name} · Est. {brand.established} · CR {brand.cr}
+        </p>
+        <Link to="/policies">Privacy, Terms &amp; Refunds</Link>
       </div>
     </footer>
   );

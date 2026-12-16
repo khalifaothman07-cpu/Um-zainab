@@ -1,71 +1,67 @@
-import { PageHero } from "../components/PageHero";
 import { SectionHeading } from "../components/SectionHeading";
-import { OrderCta } from "../components/WhatsAppButton";
+import { brand } from "../data/site";
+import { CtaBanner } from "./Home";
 
 const values = [
   {
-    title: "Small-batch care",
-    copy: "We work in considered quantities so every piece receives the attention, balance, and finishing touch it deserves.",
+    title: "Consistency you can plan around",
+    copy: "The same recipe, portion and finish every time, so what's on your counter matches what's on your menu.",
   },
   {
-    title: "Premium ingredients",
-    copy: "Quality ingredients are chosen for rich flavours, satisfying textures, and a beautifully indulgent finish.",
+    title: "Small-batch quality at trade scale",
+    copy: "We still bake in considered batches. Volume never comes at the cost of flavour or texture.",
   },
   {
-    title: "Freshly made to order",
-    copy: "Each order is prepared especially for you, bringing more freshness and intention to every box and dessert.",
+    title: "A partner, not just a supplier",
+    copy: "Direct contact with the people who bake for you, from your first inquiry to your hundredth delivery.",
   },
 ];
 
 export function About() {
   return (
     <main id="main-content">
-      <PageHero
-        eyebrow="Our story · Home-based in Bahrain"
-        title="From our home kitchen,"
-        emphasized="with love."
-        copy="Um Zainab Confectionery is a home-based artisan confectionery creating small batches of chocolates and desserts for moments worth savouring."
-        variant="kitchen"
-      />
-
-      <section className="section-shell section-pad about-story">
-        <div className="about-story-heading">
-          <p className="eyebrow">The heart behind every order</p>
-          <h2>Care you can see. Love you can taste.</h2>
-          <span className="script-note">made just for you</span>
-        </div>
-        <div className="about-story-copy">
+      <section className="page-hero">
+        <div className="section-shell">
+          <p className="eyebrow">About · Est. {brand.established}</p>
+          <h1>{brand.tagline}.</h1>
           <p>
-            The heart of our work is simple: make every order with the same
-            care we would give a gift for someone we love. Our chocolates and
-            desserts are prepared in small batches, made fresh to order, and
-            thoughtfully finished by hand.
-          </p>
-          <p>
-            Working from home lets us stay close to every detail—from flavour
-            and texture to the final presentation. There is no production line
-            here, only an attentive process that gives each order the time it
-            needs.
-          </p>
-          <p>
-            We choose premium ingredients and bring warmth, patience, and a
-            little joy to every batch. The result is something personal,
-            beautiful, and made to be remembered.
+            Dessora is a Bahraini dessert supplier. We bake for the businesses
+            that serve them, so every café, restaurant and hotel we work with can
+            offer desserts worth talking about.
           </p>
         </div>
       </section>
 
-      <section className="values-section section-pad">
+      <section className="section-shell section-pad about-story">
+        <div>
+          <p className="eyebrow">Our story</p>
+          <h2>Small-batch roots. Supplier standards.</h2>
+        </div>
+        <div className="about-story-copy">
+          <p>
+            Dessora grew out of a small-batch kitchen in Bahrain, where every
+            dessert was made to order and finished by hand. As more businesses
+            asked to stock what we made, we built Dessora around them.
+          </p>
+          <p>
+            Today our range is designed for trade: individually portioned,
+            consistently finished and ready to serve the moment it arrives. The
+            care stayed the same. The scale is what changed.
+          </p>
+        </div>
+      </section>
+
+      <section className="segments-band section-pad">
         <div className="section-shell">
           <SectionHeading
-            eyebrow="Our promise"
-            title="Thoughtful from the first stir to the final ribbon"
-            copy="Good things take care. These are the simple principles behind everything we make."
+            eyebrow="What we stand for"
+            title="Sweetness, supplied properly."
+            copy="Three things we hold ourselves to with every account we supply."
           />
-          <div className="values-grid">
-            {values.map((value, index) => (
-              <article className="value-card" key={value.title}>
-                <span className="value-card-number">0{index + 1}</span>
+          <div className="segment-grid is-three">
+            {values.map((value, i) => (
+              <article className="segment-card" key={value.title}>
+                <span>0{i + 1}</span>
                 <h3>{value.title}</h3>
                 <p>{value.copy}</p>
               </article>
@@ -74,35 +70,7 @@ export function About() {
         </div>
       </section>
 
-      <section className="section-shell section-pad home-business-note no-photo">
-        <div className="home-business-note-copy">
-          <p className="eyebrow">A personal way to order</p>
-          <h2>Home-based, made-to-order, and close to every detail.</h2>
-          <p>
-            We don't have a physical storefront — but you can order directly
-            through the site, or reach us on WhatsApp or Instagram DM if you'd
-            rather talk it through first.
-          </p>
-          <p>
-            Whether it is a quiet treat or an important celebration, your order
-            is created with warmth and intention, then delivered within Bahrain.
-          </p>
-        </div>
-      </section>
-
-      <section className="order-banner">
-        <div className="section-shell order-banner-inner">
-          <div>
-            <p className="eyebrow">Handcrafted especially for you</p>
-            <h2>Let's make something lovely.</h2>
-            <p>
-              Message us to ask about current availability, flavours, and custom
-              options for your order.
-            </p>
-          </div>
-          <OrderCta location="about-bottom" light />
-        </div>
-      </section>
+      <CtaBanner />
     </main>
   );
 }

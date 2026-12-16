@@ -1,0 +1,49 @@
+import { InquiryForm } from "../components/InquiryForm";
+import { WhatsAppLink } from "../components/WhatsAppButton";
+import { whatsappNumberDisplay } from "../data/site";
+
+const essentials = [
+  {
+    title: "Trade pricing",
+    copy: "Pricing is quoted per account, based on the products you choose and your volumes.",
+  },
+  {
+    title: "Delivered in Bahrain",
+    copy: "We supply businesses across the Kingdom, with delivery days agreed in your quote.",
+  },
+  {
+    title: "Custom requests",
+    copy: "Custom flavours, event quantities and packaging can be discussed on request.",
+  },
+];
+
+export function Wholesale() {
+  return (
+    <main id="main-content">
+      <section className="page-hero">
+        <div className="section-shell">
+          <p className="eyebrow">Wholesale inquiry</p>
+          <h1>Let's talk supply.</h1>
+          <p>
+            Tell us about your business and what you'd like to stock. We'll reply
+            with pricing, minimums and a delivery schedule. Prefer to chat? We're
+            on WhatsApp at {whatsappNumberDisplay}.
+          </p>
+          <WhatsAppLink className="button button-light" label="Chat on WhatsApp" />
+        </div>
+      </section>
+
+      <section className="section-shell section-pad wholesale-layout">
+        <InquiryForm />
+        <aside className="essentials">
+          {essentials.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </article>
+          ))}
+        </aside>
+      </section>
+    </main>
+  );
+}

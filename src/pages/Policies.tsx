@@ -1,20 +1,22 @@
+import { Link } from "react-router-dom";
+import { brand } from "../data/site";
+
 export function Policies() {
   return (
     <main id="main-content" className="section-shell section-pad policies-page">
       <p className="eyebrow">Policies</p>
       <h1>Privacy, terms &amp; refunds</h1>
       <p className="policies-intro">
-        Um Zainab Confectionery is a home-based business operating in
-        Bahrain, registered under CR 750909340. This page explains how we
-        handle your information, our order terms, and our approach to
-        cancellations and refunds.
+        {brand.name} is a dessert supplier operating in the Kingdom of Bahrain,
+        registered under CR {brand.cr}. This page explains how we handle your
+        information, the terms we supply on, and how cancellations work.
       </p>
 
       <section className="policy-section">
         <h2>Business details</h2>
         <ul>
-          <li>Um Zainab Confectionery — home-based confectionery business</li>
-          <li>Commercial Registration (CR): 750909340</li>
+          <li>{brand.name}: wholesale dessert supplier</li>
+          <li>Commercial Registration (CR): {brand.cr}</li>
           <li>Operating in the Kingdom of Bahrain</li>
         </ul>
       </section>
@@ -22,99 +24,86 @@ export function Policies() {
       <section className="policy-section">
         <h2>Privacy &amp; how we use your data</h2>
         <p>
-          When you place an order, we collect your name, phone number,
-          delivery address (if applicable), payment method preference, and
-          any notes or occasion details you provide. This is collected
-          because it's necessary to prepare, confirm, and deliver your
-          order — we don't collect anything beyond what's needed for that.
+          When you send a wholesale inquiry, we collect your business name,
+          contact name, phone number, and any email, location, volume or notes
+          you choose to share. We use this only to respond to your inquiry, quote
+          for and supply your business, and keep records of what we've supplied.
         </p>
         <p>
-          Order data is stored with Supabase on servers in the EU. Access
-          to the order dashboard is restricted to Um Zainab Confectionery
-          and protected by a login. Connections to this site are encrypted
-          (HTTPS). We do not sell, rent, or share your information with
-          third parties, other than what's strictly needed to fulfil your
-          order — for example, confirming a BenefitPay transfer.
+          Inquiry data is stored with Supabase on servers in the EU. Access is
+          restricted to the {brand.name} team and protected by a login.
+          Connections to this site are encrypted (HTTPS). We do not sell, rent
+          or share your information with third parties beyond what's strictly
+          needed to fulfil your orders.
         </p>
         <p>
-          Your cart contents are remembered on your own device using your
-          browser's local storage, not tracking cookies — this data never
-          leaves your device unless you complete a checkout. We don't
-          currently use third-party analytics or advertising trackers on
-          this site.
+          Your product shortlist is remembered on your own device using your
+          browser's local storage. It never leaves your device unless you send
+          an inquiry. We don't use third-party analytics or advertising trackers
+          on this site.
         </p>
         <p>
-          In line with Bahrain's Personal Data Protection Law, you have the
-          right to ask us what information we hold about you, to have
-          inaccurate information corrected, and to request that your data
-          be deleted once it's no longer needed for order records. To do
-          any of this, message us on WhatsApp or Instagram — contact
-          details are on our Contact page.
+          In line with Bahrain's Personal Data Protection Law, you can ask what
+          information we hold about you, have it corrected, or request its
+          deletion once it's no longer needed for our records. Message us on
+          WhatsApp to do so.
         </p>
       </section>
 
       <section className="policy-section">
-        <h2>Order terms</h2>
+        <h2>Supply terms</h2>
         <ul>
-          <li>Delivery is available within Bahrain only.</li>
-          <li>Minimum order value is 6 BD.</li>
+          <li>We supply businesses within the Kingdom of Bahrain.</li>
           <li>
-            Delivery is 2 BD for orders under 15 BD, and free for orders 15
-            BD and above. Pickup is always free.
+            Pricing, minimum order quantities and delivery schedules are set per
+            account and confirmed in writing (including by WhatsApp) before
+            supply begins. The confirmed price applies to that order.
+          </li>
+          <li>Prices are in Bahraini Dinar and may be reviewed with notice.</li>
+          <li>
+            Our desserts may contain nuts, dairy, gluten and eggs. We will share
+            ingredient information on request, but cannot guarantee an
+            allergen-free environment. Please communicate allergen labelling
+            requirements before ordering.
           </li>
           <li>
-            All items are made fresh to order in a home kitchen and may
-            contain nuts, dairy, gluten, and eggs. Please let us know about
-            any allergies before ordering — we cannot guarantee an
-            allergen-free environment.
-          </li>
-          <li>Payment is by cash or BenefitPay, confirmed via WhatsApp.</li>
-          <li>
-            Prices are listed in Bahraini Dinar and may change without
-            notice. The price confirmed with you at order time is what
-            applies to that order.
+            Storage and serving guidance is provided with your quote. Products
+            must be stored as instructed once delivered.
           </li>
         </ul>
       </section>
 
       <section className="policy-section">
         <h2>Cancellations &amp; refunds</h2>
-        <p>
-          Because every item is made fresh to order, we ask for advance
-          notice to cancel:
-        </p>
+        <p>Because every batch is made fresh for your order:</p>
         <ul>
           <li>
-            Cancel or change your order <strong>at least 3 days before</strong>{" "}
-            your confirmed delivery or pickup date for a full refund.
+            Cancel or change an order <strong>at least 3 days before</strong> its
+            confirmed delivery date at no charge.
           </li>
           <li>
-            Cancellations made within 3 days of the confirmed date may not
-            be eligible for a refund, as ingredients and preparation are
-            often already underway by that point.
+            Changes within 3 days of delivery may be charged, as ingredients and
+            preparation are usually underway.
           </li>
           <li>
-            If we're unable to fulfil your order for any reason on our end,
-            you'll receive a full refund regardless of timing.
+            If there's an issue with a delivery, tell us on the day with photos
+            and we'll make it right with a replacement or credit.
           </li>
+          <li>If we can't fulfil an order on our side, you won't be charged for it.</li>
         </ul>
       </section>
 
       <section className="policy-section">
         <h2>Legal</h2>
         <p>
-          These terms are governed by the laws of the Kingdom of Bahrain.
-          Photos, branding, and written content on this site belong to Um
-          Zainab Confectionery and shouldn't be reused without permission.
-          While we take care in preparing every order, we're not liable for
-          reactions arising from undisclosed allergies or intolerances not
-          communicated to us before ordering.
+          These terms are governed by the laws of the Kingdom of Bahrain. Photos,
+          branding and written content on this site belong to {brand.name} and
+          shouldn't be reused without permission.
         </p>
       </section>
 
       <p className="policies-contact">
-        Questions about any of this? Message us on WhatsApp or Instagram —
-        contact details are on our <a href="/contact">Contact page</a>.
+        Questions? <Link to="/wholesale">Get in touch</Link>.
       </p>
     </main>
   );

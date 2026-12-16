@@ -5,16 +5,14 @@ export function SectionHeading({
   title,
   copy,
   action,
-  centered = false,
 }: {
   eyebrow: string;
   title: string;
   copy?: string;
   action?: { href: string; label: string };
-  centered?: boolean;
 }) {
   return (
-    <div className={`section-heading ${centered ? "is-centered" : ""}`}>
+    <div className="section-heading">
       <div>
         <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
@@ -23,7 +21,7 @@ export function SectionHeading({
         {copy ? <p>{copy}</p> : null}
         {action ? (
           <Link className="text-link" to={action.href}>
-            {action.label} <span aria-hidden="true">↗</span>
+            {action.label} <span aria-hidden="true">→</span>
           </Link>
         ) : null}
       </div>

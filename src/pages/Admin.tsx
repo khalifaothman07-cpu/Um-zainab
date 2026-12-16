@@ -68,7 +68,7 @@ function LoginForm() {
 
   return (
     <div className="admin-login">
-      <p className="eyebrow">Um Zainab Confectionery</p>
+      <p className="eyebrow">Dessora</p>
       <h1>Order dashboard</h1>
       <form onSubmit={handleSubmit} className="admin-login-form">
         <label>
@@ -150,7 +150,7 @@ function OrderDashboard() {
     <div className="admin-dashboard">
       <div className="admin-dashboard-header">
         <div>
-          <p className="eyebrow">Um Zainab Confectionery</p>
+          <p className="eyebrow">Dessora</p>
           <h1>Orders</h1>
         </div>
         <button

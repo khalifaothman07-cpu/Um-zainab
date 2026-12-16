@@ -32,40 +32,6 @@ export type Order = OrderInsert & {
   meets_minimum: boolean;
 };
 
-export type ProductOption = {
-  id: string;
-  group_id: string;
-  label: string;
-  price_delta_bd: number;
-  active: boolean;
-  sort_order: number;
-};
-
-export type ProductOptionGroup = {
-  id: string;
-  product_id: string;
-  name: string;
-  selection_type: "single" | "multiple";
-  min_selections: number;
-  max_selections: number;
-  sort_order: number;
-  product_options: ProductOption[];
-};
-
-export type Product = {
-  id: string;
-  category: string;
-  name: string;
-  slug: string;
-  description: string | null;
-  base_price_bd: number;
-  unit_label: string;
-  is_customizable: boolean;
-  active: boolean;
-  sort_order: number;
-  product_option_groups: ProductOptionGroup[];
-};
-
 export type OrderItemInsert = {
   order_id: string;
   product_id: string | null;
@@ -76,10 +42,6 @@ export type OrderItemInsert = {
   selected_options: { group: string; label: string; price_delta_bd: number }[];
   notes?: string | null;
 };
-
-export const MINIMUM_ORDER_BD = 6;
-export const FREE_DELIVERY_THRESHOLD_BD = 15;
-export const DELIVERY_FEE_BD = 2;
 
 export function formatBD(amount: number): string {
   return `${amount.toFixed(3)} BD`;
