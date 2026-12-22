@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { QuantityPicker } from "../components/QuantityPicker";
-import { formatBD, individualMinimumOrderBD, linePrice, quantityLabel } from "../data/prices";
-import { products, whatsappLink, whatsappNumberDisplay } from "../data/site";
+import {
+  deliveryAreas,
+  deliveryFeeFor,
+  earliestOrderDate,
+  formatBD,
+  giftBoxPrice,
+  individualMinimumOrderBD,
+  mixedBoxSlug,
+  otherAreaLabel,
+} from "../data/prices";
+import { asset, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
-import { useOrder } from "../lib/order";
+import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 
@@ -12,23 +21,38 @@ type Details = {
   name: string;
   phone: string;
   method: "pickup" | "delivery";
+  area: string;
   address: string;
   date: string;
   payment: "cash" | "benefitpay";
   notes: string;
+  isGift: boolean;
+  giftBox: boolean;
+  giftMessage: string;
+  recipientName: string;
+  recipientPhone: string;
 };
 
 const initialDetails: Details = {
   name: "",
   phone: "",
   method: "pickup",
+  area: "",
   address: "",
   date: "",
   payment: "cash",
   notes: "",
+  isGift: false,
+  giftBox: false,
+  giftMessage: "",
+  recipientName: "",
+  recipientPhone: "",
 };
 
-const productName = (slug: string) => products.find((p) => p.slug === slug)?.name ?? slug;
+function lineImage(slug: string) {
+  if (slug === mixedBoxSlug) return asset("images/products/chocolate-chip-cookie.jpg");
+  return products.find((p) => p.slug === slug)?.image.src ?? "";
+}
 
 export function Order() {
   const { lines, setQuantity, remove, clear, subtotal, hasUnpriced } = useOrder();
@@ -38,6 +62,7 @@ export function Order() {
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
   const { available, session, profile, saveProfile } = useAuth();
   const [saveToAccount, setSaveToAccount] = useState(true);
+  const minDate = earliestOrderDate();
 
   // Signed-in customers get their saved details filled in (once, so their
   // edits aren't overwritten).
@@ -50,12 +75,17 @@ export function Order() {
       name: d.name || profile.full_name || "",
       phone: d.phone || profile.phone || "",
       method: profile.delivery_method ?? d.method,
+      area: d.area || profile.location || "",
       address: d.address || profile.address || "",
       payment: profile.payment_method ?? d.payment,
     }));
   }, [profile]);
 
   const belowMinimum = lines.length > 0 && !hasUnpriced && subtotal < individualMinimumOrderBD;
+  const deliveryFee = details.method === "delivery" ? deliveryFeeFor(details.area) : 0;
+  const giftFee = details.isGift && details.giftBox ? giftBoxPrice : 0;
+  const extrasUnknown = deliveryFee === null || giftFee === null;
+  const total = subtotal + (deliveryFee ?? 0) + (giftFee ?? 0);
 
   function update<K extends keyof Details>(key: K, value: Details[K]) {
     setDetails((current) => ({ ...current, [key]: value }));
@@ -63,18 +93,26 @@ export function Order() {
 
   function itemLines(): string[] {
     return lines.map((line) => {
-      const price = linePrice(line.slug, line.quantity);
-      return `• ${productName(line.slug)}: ${quantityLabel(line.slug, line.quantity)}${price === null ? "" : ` (${formatBD(price)})`}`;
+      const price = priceOfLine(line);
+      const what = line.slug === mixedBoxSlug ? `${nameOfLine(line)} (${describeLine(line)})` : `${nameOfLine(line)}: ${describeLine(line)}`;
+      return `• ${what}${price === null ? "" : ` (${formatBD(price)})`}`;
     });
   }
 
   function totalLine(): string {
-    if (hasUnpriced) return subtotal > 0 ? `Total: ${formatBD(subtotal)} + items to be priced` : "Total: to be confirmed";
-    return `Total: ${formatBD(subtotal)}`;
+    if (hasUnpriced) return "Total: to be confirmed";
+    const pending: string[] = [];
+    if (details.method === "delivery" && deliveryFee === null) pending.push("delivery fee");
+    if (details.isGift && details.giftBox && giftFee === null) pending.push("gift box");
+    return `Total: ${formatBD(total)}${pending.length ? ` + ${pending.join(" and ")} to confirm` : ""}`;
   }
 
   // Individual-order WhatsApp message (business inquiries use their own, in InquiryForm).
   function buildMessage(): string {
+    const where =
+      details.method === "delivery"
+        ? `Delivery to: ${details.area ? `${details.area}, ` : ""}${details.address}`
+        : "Pickup";
     return [
       "Hello Dessora, I'd like to place an order:",
       "",
@@ -84,9 +122,14 @@ export function Order() {
       "",
       `Name: ${details.name}`,
       `Phone: ${details.phone}`,
-      details.method === "delivery" ? `Delivery to: ${details.address}` : "Pickup",
+      where,
       details.date ? `Needed on: ${details.date}` : null,
       `Payment: ${details.payment === "cash" ? "Cash" : "BenefitPay"}`,
+      details.isGift ? "" : null,
+      details.isGift ? `🎁 This is a gift${details.giftBox ? ", in a gift box" : ""}` : null,
+      details.isGift && details.recipientName ? `For: ${details.recipientName}${details.recipientPhone ? ` (${details.recipientPhone})` : ""}` : null,
+      details.isGift && details.giftMessage ? `Card message: ${details.giftMessage}` : null,
+      details.notes ? "" : null,
       details.notes ? `Notes: ${details.notes}` : null,
     ]
       .filter((line): line is string => line !== null)
@@ -104,6 +147,7 @@ export function Order() {
         full_name: details.name || null,
         phone: details.phone || null,
         delivery_method: details.method,
+        location: details.area || profile?.location || null,
         address: details.address || profile?.address || null,
         payment_method: details.payment,
       });
@@ -116,13 +160,24 @@ export function Order() {
           customer_name: details.name,
           phone: details.phone,
           delivery_method: details.method,
-          delivery_address: details.method === "delivery" ? details.address || null : null,
+          delivery_address: details.method === "delivery" ? [details.area, details.address].filter(Boolean).join(", ") || null : null,
           order_type: "menu_item",
           items_requested: itemLines().join("\n"),
-          occasion: "Individual order",
+          occasion: details.isGift ? "Individual order · gift" : "Individual order",
           needed_by: details.date || null,
-          notes: [totalLine(), details.notes || null].filter(Boolean).join("\n"),
+          notes:
+            [
+              totalLine(),
+              details.isGift
+                ? `Gift${details.giftBox ? " (gift box)" : ""}${details.recipientName ? ` for ${details.recipientName}` : ""}${details.recipientPhone ? ` (${details.recipientPhone})` : ""}${details.giftMessage ? ` · card: ${details.giftMessage}` : ""}`
+                : null,
+              details.notes || null,
+            ]
+              .filter(Boolean)
+              .join("\n") || null,
           payment_method: details.payment,
+          account_type: "individual",
+          order_lines: lines.map(({ slug, quantity, mix }) => ({ slug, quantity, mix: mix ?? null })),
         });
         failed = Boolean(error);
       } catch {
@@ -184,9 +239,16 @@ export function Order() {
           <div className="inquiry-success">
             <h3>Your order is empty.</h3>
             <p>Tap any dessert on the menu to choose how much you'd like.</p>
-            <Link className="button button-primary" to="/products">
-              Browse the menu <span aria-hidden="true">→</span>
-            </Link>
+            <div className="button-row">
+              <Link className="button button-primary" to="/products">
+                Browse the menu <span aria-hidden="true">→</span>
+              </Link>
+              {session ? (
+                <Link className="text-link" to="/account">
+                  Order something again
+                </Link>
+              ) : null}
+            </div>
           </div>
         ) : (
           <form className="inquiry-form" onSubmit={handleSubmit}>
@@ -194,20 +256,24 @@ export function Order() {
               <legend>Your desserts</legend>
               <ul className="order-lines">
                 {lines.map((line) => {
-                  const product = products.find((p) => p.slug === line.slug)!;
-                  const price = linePrice(line.slug, line.quantity);
+                  const price = priceOfLine(line);
+                  const isMix = line.slug === mixedBoxSlug;
                   return (
-                    <li key={line.slug}>
-                      <Link to={`/products/${line.slug}`} className="order-line-photo">
-                        <img src={product.image.src} alt="" width={120} height={90} loading="lazy" />
+                    <li key={line.id}>
+                      <Link to={isMix ? "/mixed-box" : `/products/${line.slug}`} className="order-line-photo">
+                        <img src={lineImage(line.slug)} alt="" width={120} height={90} loading="lazy" />
                       </Link>
                       <div className="order-line-body">
                         <div className="order-line-top">
-                          <strong>{product.name}</strong>
+                          <strong>{nameOfLine(line)}</strong>
                           <span>{price === null ? "Price coming soon" : formatBD(price)}</span>
                         </div>
-                        <QuantityPicker slug={line.slug} value={line.quantity} onChange={(q) => setQuantity(line.slug, q)} />
-                        <button type="button" className="text-link order-line-remove" onClick={() => remove(line.slug)}>
+                        {isMix ? (
+                          <p className="field-hint">{describeLine(line)}</p>
+                        ) : (
+                          <QuantityPicker slug={line.slug} value={line.quantity} onChange={(q) => setQuantity(line.id, q)} />
+                        )}
+                        <button type="button" className="text-link order-line-remove" onClick={() => remove(line.id)}>
                           Remove
                         </button>
                       </div>
@@ -215,17 +281,38 @@ export function Order() {
                   );
                 })}
               </ul>
+              <dl className="order-sums">
+                <div>
+                  <dt>Desserts</dt>
+                  <dd>{hasUnpriced ? (subtotal > 0 ? `${formatBD(subtotal)} + more` : "Confirmed on WhatsApp") : formatBD(subtotal)}</dd>
+                </div>
+                {details.method === "delivery" ? (
+                  <div>
+                    <dt>Delivery{details.area ? ` to ${details.area}` : ""}</dt>
+                    <dd>{deliveryFee === null ? "Confirmed on WhatsApp" : formatBD(deliveryFee)}</dd>
+                  </div>
+                ) : null}
+                {details.isGift && details.giftBox ? (
+                  <div>
+                    <dt>Gift box</dt>
+                    <dd>{giftFee === null ? "Confirmed on WhatsApp" : formatBD(giftFee)}</dd>
+                  </div>
+                ) : null}
+              </dl>
               <p className="order-total">
-                <span>{hasUnpriced ? "Estimated total" : "Total"}</span>
-                <strong>{hasUnpriced ? (subtotal > 0 ? `${formatBD(subtotal)} + more` : "Confirmed on WhatsApp") : formatBD(subtotal)}</strong>
+                <span>{hasUnpriced || extrasUnknown ? "Estimated total" : "Total"}</span>
+                <strong>{hasUnpriced ? "Confirmed on WhatsApp" : `${formatBD(total)}${extrasUnknown ? " +" : ""}`}</strong>
               </p>
               {belowMinimum ? (
                 <p className="order-form-error">
                   The minimum order is {formatBD(individualMinimumOrderBD)}. Add {formatBD(individualMinimumOrderBD - subtotal)} more to place it.
                 </p>
               ) : (
-                <p className="field-hint">Minimum order {formatBD(individualMinimumOrderBD)}. Delivery charges, if any, are confirmed on WhatsApp.</p>
+                <p className="field-hint">Minimum order {formatBD(individualMinimumOrderBD)}, before delivery.</p>
               )}
+              <Link className="text-link" to="/mixed-box">
+                + Add a mixed box of cookies and brownies
+              </Link>
             </fieldset>
 
             {available && !session ? (
@@ -252,19 +339,36 @@ export function Order() {
               </label>
               <label>
                 <span>Date needed</span>
-                <input type="date" value={details.date} onChange={(e) => update("date", e.target.value)} />
+                <input type="date" min={minDate} value={details.date} onChange={(e) => update("date", e.target.value)} />
               </label>
               {details.method === "delivery" ? (
-                <label className="span-2">
-                  <span>Delivery address *</span>
-                  <input
-                    required
-                    autoComplete="street-address"
-                    placeholder="Area, road, building, flat"
-                    value={details.address}
-                    onChange={(e) => update("address", e.target.value)}
-                  />
-                </label>
+                <>
+                  <label>
+                    <span>Area *</span>
+                    <select required value={details.area} onChange={(e) => update("area", e.target.value)}>
+                      <option value="" disabled>
+                        Choose your area
+                      </option>
+                      {deliveryAreas.map((a) => (
+                        <option key={a.area} value={a.area}>
+                          {a.area}
+                          {a.fee === null ? "" : ` · ${formatBD(a.fee)}`}
+                        </option>
+                      ))}
+                      <option value={otherAreaLabel}>{otherAreaLabel}</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Address *</span>
+                    <input
+                      required
+                      autoComplete="street-address"
+                      placeholder="Road, building, flat"
+                      value={details.address}
+                      onChange={(e) => update("address", e.target.value)}
+                    />
+                  </label>
+                </>
               ) : null}
               <label className="span-2">
                 <span>Payment *</span>
@@ -273,11 +377,40 @@ export function Order() {
                   <option value="benefitpay">BenefitPay</option>
                 </select>
               </label>
+
+              <label className="save-details span-2">
+                <input type="checkbox" checked={details.isGift} onChange={(e) => update("isGift", e.target.checked)} />
+                <span>This is a gift</span>
+              </label>
+              {details.isGift ? (
+                <>
+                  <label>
+                    <span>Recipient's name</span>
+                    <input value={details.recipientName} onChange={(e) => update("recipientName", e.target.value)} />
+                  </label>
+                  <label>
+                    <span>Recipient's phone</span>
+                    <input type="tel" placeholder="+973" value={details.recipientPhone} onChange={(e) => update("recipientPhone", e.target.value)} />
+                  </label>
+                  <label className="span-2">
+                    <span>Card message</span>
+                    <textarea rows={2} maxLength={200} value={details.giftMessage} onChange={(e) => update("giftMessage", e.target.value)} />
+                  </label>
+                  <label className="save-details span-2">
+                    <input type="checkbox" checked={details.giftBox} onChange={(e) => update("giftBox", e.target.checked)} />
+                    <span>Add a gift box{giftBoxPrice === null ? "" : ` (${formatBD(giftBoxPrice)})`}</span>
+                  </label>
+                  {details.method === "delivery" ? (
+                    <p className="field-hint span-2">Put the recipient's address in the delivery address above.</p>
+                  ) : null}
+                </>
+              ) : null}
+
               <label className="span-2">
                 <span>Notes</span>
                 <textarea
                   rows={3}
-                  placeholder="Allergies, a message for a gift, a preferred time…"
+                  placeholder="Allergies, a preferred time…"
                   value={details.notes}
                   onChange={(e) => update("notes", e.target.value)}
                 />
@@ -313,7 +446,7 @@ export function Order() {
           </article>
           <article>
             <h3>Made fresh</h3>
-            <p>Everything is baked for your order, so give us a little notice for bigger quantities.</p>
+            <p>Everything is baked for your order, so orders are for tomorrow onwards.</p>
           </article>
         </aside>
       </section>

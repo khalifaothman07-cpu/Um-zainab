@@ -14,6 +14,10 @@ import { Products } from "./pages/Products";
 import { ProductPage } from "./pages/ProductPage";
 import { Order } from "./pages/Order";
 import { Account } from "./pages/Account";
+import { MixedBox } from "./pages/MixedBox";
+import { SpecSheet } from "./pages/SpecSheet";
+import { TradeProvider } from "./lib/trade";
+import { LanguageProvider } from "./lib/i18n";
 import { Wholesale } from "./pages/Wholesale";
 import { Admin } from "./pages/Admin";
 import { Policies } from "./pages/Policies";
@@ -36,6 +40,8 @@ const pageTitles = {
     "/wholesale": "Wholesale Inquiry | Dessora",
     "/policies": "Privacy, Terms & Refunds | Dessora",
     "/account": "Your Account | Dessora",
+    "/mixed-box": "Mixed Box | Dessora",
+    "/spec-sheet": "Spec Sheet | Dessora",
     "/admin": "Dashboard | Dessora",
   },
 } as const;
@@ -59,7 +65,7 @@ function ScrollAndTitleManager() {
 }
 
 // Pages that open directly, without the "who are you ordering for" start page.
-const ungatedPaths = ["/admin", "/policies", "/account"];
+const ungatedPaths = ["/admin", "/policies", "/account", "/spec-sheet"];
 
 // A signed-in customer sees the site for their account type.
 function AccountAudienceSync() {
@@ -112,6 +118,8 @@ function Shell() {
         <Route path="/wholesale" element={<Wholesale />} />
         <Route path="/policies" element={<Policies />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/mixed-box" element={<MixedBox />} />
+        <Route path="/spec-sheet" element={<SpecSheet />} />
         <Route path="/admin" element={<Admin />} />
         {/* Old consumer-site URLs, kept so existing links and bookmarks still land somewhere useful */}
         <Route path="/menu/*" element={<Navigate to="/products" replace />} />
@@ -128,15 +136,19 @@ function Shell() {
 
 export default function App() {
   return (
+    <LanguageProvider>
     <AudienceProvider>
       <AuthProvider>
+        <TradeProvider>
         <InquiryProvider>
           <OrderProvider>
             <AccountAudienceSync />
             <Shell />
           </OrderProvider>
         </InquiryProvider>
+        </TradeProvider>
       </AuthProvider>
     </AudienceProvider>
+    </LanguageProvider>
   );
 }

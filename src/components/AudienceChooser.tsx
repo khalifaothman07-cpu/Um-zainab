@@ -1,6 +1,7 @@
 import { products } from "../data/site";
 import { useAudience, type Audience } from "../lib/audience";
 import { Logo } from "./Logo";
+import { LanguageSwitch } from "../lib/i18n";
 
 const options: { value: Audience; title: string; copy: string; action: string; photo: string }[] = [
   {
@@ -26,7 +27,10 @@ export function AudienceChooser() {
   return (
     <main id="main-content" className="chooser">
       <div className="chooser-inner section-shell">
-        <Logo className="chooser-logo" />
+        <div className="chooser-top">
+          <Logo className="chooser-logo" />
+          <LanguageSwitch />
+        </div>
         <h1>Who are you ordering for?</h1>
         <p className="chooser-lede">Pick one and we'll show you the right prices and ordering. You can switch any time from the top of the page.</p>
         <div className="chooser-options">

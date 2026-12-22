@@ -4,6 +4,7 @@ import { products } from "../data/site";
 // The "inquiry list": products a business has shortlisted while browsing,
 // carried into the wholesale inquiry form. Stored on-device only.
 const STORAGE_KEY = "dessora-inquiry-v1";
+const QTY_KEY = "dessora-inquiry-qty-v1";
 const validSlugs = new Set(products.map((p) => p.slug));
 
 type InquiryContextValue = {
@@ -12,6 +13,9 @@ type InquiryContextValue = {
   toggle: (slug: string) => void;
   setSelected: (slugs: string[]) => void;
   clear: () => void;
+  /** Pieces wanted per product (as typed). */
+  quantities: Record<string, string>;
+  setQuantityFor: (slug: string, quantity: string) => void;
 };
 
 const InquiryContext = createContext<InquiryContextValue | null>(null);
@@ -26,6 +30,23 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
       return [];
     }
   });
+
+  const [quantities, setQuantities] = useState<Record<string, string>>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(QTY_KEY) ?? "{}") as unknown;
+      return parsed && typeof parsed === "object" ? (parsed as Record<string, string>) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(QTY_KEY, JSON.stringify(quantities));
+    } catch {
+      // ignore
+    }
+  }, [quantities]);
 
   useEffect(() => {
     try {
@@ -43,7 +64,12 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
         current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug]
       ),
     setSelected: (slugs) => setSelectedState(slugs.filter((s) => validSlugs.has(s))),
-    clear: () => setSelectedState([]),
+    clear: () => {
+      setSelectedState([]);
+      setQuantities({});
+    },
+    quantities,
+    setQuantityFor: (slug, quantity) => setQuantities((q) => ({ ...q, [slug]: quantity })),
   };
 
   return <InquiryContext.Provider value={value}>{children}</InquiryContext.Provider>;

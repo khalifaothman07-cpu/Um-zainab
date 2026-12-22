@@ -89,6 +89,18 @@ begin
   end if;
 end $$;
 
+-- The old menu tables let any signed-in user edit them; limit that to admins.
+do $$
+declare t text;
+begin
+  foreach t in array array['products', 'product_option_groups', 'product_options'] loop
+    if to_regclass('public.' || t) is not null then
+      execute format('drop policy if exists %I on public.%I', 'admin can manage ' || case t when 'products' then 'products' when 'product_option_groups' then 'option groups' else 'options' end, t);
+      execute format('create policy "Admins manage %s" on public.%I for all to authenticated using (public.is_admin()) with check (public.is_admin())', t, t);
+    end if;
+  end loop;
+end $$;
+
 -- 3. Customer profiles ----------------------------------------------------------
 create table if not exists public.customer_profiles (
   id uuid primary key references auth.users (id) on delete cascade,

@@ -1,19 +1,20 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { products } from "../data/site";
-import { linePrice } from "../data/prices";
+import { linePrice, mixPrice, mixedBoxSlug, quantityLabel } from "../data/prices";
 
-// The individual customer's order: product + quantity (pieces or grams).
-// Stored on this device only until they place the order.
+// The individual customer's order: product + quantity (pieces or grams), or a
+// mixed box with its contents. Stored on this device only until they order.
 const STORAGE_KEY = "dessora-order-v1";
-const validSlugs = new Set(products.map((p) => p.slug));
+const validSlugs = new Set([...products.map((p) => p.slug), mixedBoxSlug]);
 
-export type OrderLine = { slug: string; quantity: number };
+export type OrderLine = { id: string; slug: string; quantity: number; mix?: Record<string, number> };
 
 type OrderContextValue = {
   lines: OrderLine[];
-  add: (slug: string, quantity: number) => void;
-  setQuantity: (slug: string, quantity: number) => void;
-  remove: (slug: string) => void;
+  add: (slug: string, quantity: number, mix?: Record<string, number>) => void;
+  addMany: (lines: Omit<OrderLine, "id">[]) => void;
+  setQuantity: (id: string, quantity: number) => void;
+  remove: (id: string) => void;
   clear: () => void;
   /** Known total, and whether any line is still missing a price. */
   subtotal: number;
@@ -22,15 +23,35 @@ type OrderContextValue = {
 
 const OrderContext = createContext<OrderContextValue | null>(null);
 
+const newId = () => Math.random().toString(36).slice(2, 10);
+
+export function priceOfLine(line: Omit<OrderLine, "id">): number | null {
+  return line.slug === mixedBoxSlug ? mixPrice(line.mix ?? {}) : linePrice(line.slug, line.quantity);
+}
+
+export function nameOfLine(line: Omit<OrderLine, "id">): string {
+  if (line.slug === mixedBoxSlug) return `Mixed box of ${line.quantity}`;
+  return products.find((p) => p.slug === line.slug)?.name ?? line.slug;
+}
+
+export function describeLine(line: Omit<OrderLine, "id">): string {
+  if (line.slug === mixedBoxSlug) {
+    const parts = Object.entries(line.mix ?? {})
+      .filter(([, n]) => n > 0)
+      .map(([slug, n]) => `${n} ${products.find((p) => p.slug === slug)?.name ?? slug}`);
+    return parts.join(" + ");
+  }
+  return quantityLabel(line.slug, line.quantity);
+}
+
 function readStored(): OrderLine[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? (JSON.parse(raw) as unknown) : [];
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (l): l is OrderLine =>
-        typeof l === "object" && l !== null && validSlugs.has((l as OrderLine).slug) && Number((l as OrderLine).quantity) > 0
-    );
+    return parsed
+      .filter((l): l is OrderLine => typeof l === "object" && l !== null && validSlugs.has(l.slug) && Number(l.quantity) > 0)
+      .map((l) => ({ ...l, id: l.id ?? newId() }));
   } catch {
     return [];
   }
@@ -50,22 +71,28 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   let subtotal = 0;
   let hasUnpriced = false;
   for (const line of lines) {
-    const price = linePrice(line.slug, line.quantity);
+    const price = priceOfLine(line);
     if (price === null) hasUnpriced = true;
     else subtotal += price;
   }
 
+  const addOne = (current: OrderLine[], slug: string, quantity: number, mix?: Record<string, number>) => {
+    if (!mix) {
+      const existing = current.find((l) => l.slug === slug && !l.mix);
+      if (existing) return current.map((l) => (l.id === existing.id ? { ...l, quantity: l.quantity + quantity } : l));
+    }
+    return [...current, { id: newId(), slug, quantity, mix }];
+  };
+
   const value: OrderContextValue = {
     lines,
-    add: (slug, quantity) =>
-      setLines((current) => {
-        const existing = current.find((l) => l.slug === slug);
-        if (existing) return current.map((l) => (l.slug === slug ? { ...l, quantity: l.quantity + quantity } : l));
-        return [...current, { slug, quantity }];
-      }),
-    setQuantity: (slug, quantity) =>
-      setLines((current) => current.map((l) => (l.slug === slug ? { ...l, quantity } : l))),
-    remove: (slug) => setLines((current) => current.filter((l) => l.slug !== slug)),
+    add: (slug, quantity, mix) => setLines((current) => addOne(current, slug, quantity, mix)),
+    addMany: (items) =>
+      setLines((current) =>
+        items.filter((i) => validSlugs.has(i.slug)).reduce((acc, i) => addOne(acc, i.slug, i.quantity, i.mix), current)
+      ),
+    setQuantity: (id, quantity) => setLines((current) => current.map((l) => (l.id === id ? { ...l, quantity } : l))),
+    remove: (id) => setLines((current) => current.filter((l) => l.id !== id)),
     clear: () => setLines([]),
     subtotal,
     hasUnpriced,

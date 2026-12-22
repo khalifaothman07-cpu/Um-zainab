@@ -8,6 +8,8 @@ import { useMode } from "../lib/audience";
 import { useInquiry } from "../lib/inquiry";
 import { useOrder } from "../lib/order";
 import { NotFound } from "./NotFound";
+import { detailsFor } from "../data/details";
+import { useTrade } from "../lib/trade";
 
 export function ProductPage() {
   const { slug = "" } = useParams();
@@ -37,6 +39,7 @@ export function ProductPage() {
             ) : (
               <BusinessInquiryPanel slug={product.slug} />
             )}
+            <ProductFacts slug={product.slug} business={mode === "business"} />
           </div>
         </div>
       </section>
@@ -112,13 +115,26 @@ function BusinessInquiryPanel({ slug }: { slug: string }) {
   const navigate = useNavigate();
   const { isSelected, toggle } = useInquiry();
   const selected = isSelected(slug);
+  const { approved, priceFor } = useTrade();
+  const trade = priceFor(slug);
 
   return (
     <div className="order-panel">
-      <p className="order-panel-price">
-        <strong>Trade pricing on request</strong>
-        <span>Quoted per account, based on your products and volumes</span>
-      </p>
+      {approved && trade ? (
+        <p className="order-panel-price">
+          <strong>
+            {formatBD(trade.price_bd)} {trade.unit_label}
+          </strong>
+          <span>Your trade price{trade.min_qty ? ` · minimum ${trade.min_qty}` : ""}</span>
+        </p>
+      ) : (
+        <p className="order-panel-price">
+          <strong>Trade pricing on request</strong>
+          <span>
+            {approved ? "Ask us for this product's trade price" : "Quoted per account. Approved business accounts see their prices here."}
+          </span>
+        </p>
+      )}
       <div className="button-row">
         <button
           type="button"
@@ -135,5 +151,40 @@ function BusinessInquiryPanel({ slug }: { slug: string }) {
         </button>
       </div>
     </div>
+  );
+}
+
+function ProductFacts({ slug, business }: { slug: string; business: boolean }) {
+  const d = detailsFor(slug);
+  const soon = "Coming soon";
+  return (
+    <dl className="product-facts">
+      <div>
+        <dt>Allergens</dt>
+        <dd>{d.allergens ? (d.allergens.length ? d.allergens.join(", ") : "None of the main allergens") : soon}</dd>
+      </div>
+      {business ? (
+        <>
+          <div>
+            <dt>Portion</dt>
+            <dd>{d.portion ?? soon}</dd>
+          </div>
+          <div>
+            <dt>Shelf life</dt>
+            <dd>{d.shelfLife ?? soon}</dd>
+          </div>
+          <div>
+            <dt>Storage</dt>
+            <dd>{d.storage ?? soon}</dd>
+          </div>
+          <div>
+            <dt>Spec sheet</dt>
+            <dd>
+              <Link to="/spec-sheet">Every product on one page</Link>
+            </dd>
+          </div>
+        </>
+      ) : null}
+    </dl>
   );
 }

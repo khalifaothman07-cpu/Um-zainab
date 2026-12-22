@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { InquiryForm } from "../components/InquiryForm";
 import { WhatsAppLink } from "../components/WhatsAppButton";
 import { whatsappNumberDisplay } from "../data/site";
@@ -10,6 +11,10 @@ const essentials = [
   {
     title: "Delivered in Bahrain",
     copy: "We supply businesses across the Kingdom, with delivery days agreed in your quote.",
+  },
+  {
+    title: "Try before you commit",
+    copy: "Tick \"Send us a tasting box first\" and we'll arrange samples of the products you've picked.",
   },
   {
     title: "Custom requests",
@@ -29,7 +34,12 @@ export function Wholesale() {
             with pricing, minimums and a delivery schedule. Prefer to chat? We're
             on WhatsApp at {whatsappNumberDisplay}.
           </p>
-          <WhatsAppLink className="button button-light" label="Chat on WhatsApp" />
+          <div className="button-row">
+            <WhatsAppLink className="button button-light" label="Chat on WhatsApp" />
+            <Link className="text-link" to="/spec-sheet">
+              Product spec sheet
+            </Link>
+          </div>
         </div>
       </section>
 

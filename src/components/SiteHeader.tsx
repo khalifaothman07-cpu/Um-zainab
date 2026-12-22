@@ -7,6 +7,7 @@ import { useOrder } from "../lib/order";
 import { useAuth } from "../lib/auth";
 import { AudienceSwitch } from "./AudienceChooser";
 import { Logo } from "./Logo";
+import { LanguageSwitch } from "../lib/i18n";
 
 function AccountLink() {
   const { session } = useAuth();
@@ -88,6 +89,7 @@ export function SiteHeader() {
         </nav>
 
         <AudienceSwitch onSwitch={() => setMenuOpen(false)} />
+        <LanguageSwitch />
 
         {mode === "individual" ? (
           <Link className="button button-primary header-cta" to="/order">

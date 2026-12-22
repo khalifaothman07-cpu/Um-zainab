@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, formatBD, type Order } from "../lib/supabase";
+import { BusinessAccounts, TradePricesEditor } from "../components/AdminExtras";
 
 type OrderItemRow = {
   id: string;
@@ -121,6 +122,7 @@ function LoginForm() {
 }
 
 function OrderDashboard() {
+  const [view, setView] = useState<"orders" | "businesses" | "prices">("orders");
   const [orders, setOrders] = useState<Order[]>([]);
   const [itemsByOrder, setItemsByOrder] = useState<Record<string, OrderItemRow[]>>({});
   const [loading, setLoading] = useState(true);
@@ -173,7 +175,7 @@ function OrderDashboard() {
       <div className="admin-dashboard-header">
         <div>
           <p className="eyebrow">Dessora</p>
-          <h1>Orders</h1>
+          <h1>{view === "orders" ? "Orders" : view === "businesses" ? "Business accounts" : "Trade prices"}</h1>
         </div>
         <button
           type="button"
@@ -184,6 +186,23 @@ function OrderDashboard() {
         </button>
       </div>
 
+      <div className="admin-filter-row admin-views">
+        <button className={view === "orders" ? "is-active" : ""} onClick={() => setView("orders")}>
+          Orders
+        </button>
+        <button className={view === "businesses" ? "is-active" : ""} onClick={() => setView("businesses")}>
+          Business accounts
+        </button>
+        <button className={view === "prices" ? "is-active" : ""} onClick={() => setView("prices")}>
+          Trade prices
+        </button>
+      </div>
+
+      {view === "businesses" ? <BusinessAccounts /> : null}
+      {view === "prices" ? <TradePricesEditor /> : null}
+
+      {view === "orders" ? (
+      <>
       <div className="admin-filter-row">
         <button
           className={filter === "all" ? "is-active" : ""}
@@ -341,6 +360,8 @@ function OrderDashboard() {
           ))}
         </div>
       )}
+      </>
+      ) : null}
     </div>
   );
 }

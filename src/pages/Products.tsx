@@ -3,6 +3,8 @@ import { ProductCard } from "../components/ProductCard";
 import { PrimaryCta } from "../components/WhatsAppButton";
 import { useMode } from "../lib/audience";
 import { individualMinimumOrderBD, formatBD } from "../data/prices";
+import { Link } from "react-router-dom";
+import { asset } from "../data/site";
 import { productCategories, products, type ProductCategory } from "../data/site";
 import { CtaBanner } from "./Home";
 
@@ -55,6 +57,23 @@ export function Products() {
           ))}
         </div>
         <div className="product-grid">
+          {mode === "individual" && (category === "All" || category === "Cakes & Bakes") ? (
+            <article className="product-card mixed-card">
+              <Link className="product-card-photo" to="/mixed-box" aria-label="Open Mixed box">
+                <img src={asset("images/products/chocolate-chip-cookie.jpg")} alt="Cookies and brownies" width={1200} height={900} loading="lazy" />
+                <span className="product-card-category">Mix &amp; match</span>
+              </Link>
+              <div className="product-card-copy">
+                <h3>
+                  <Link to="/mixed-box">Mixed box</Link>
+                </h3>
+                <p>Cookies and brownies together in a box of 6 or 12, as many of each as you like.</p>
+                <Link className="shortlist-button" to="/mixed-box">
+                  Build a box <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </article>
+          ) : null}
           {visible.map((product) => (
             <ProductCard product={product} key={product.slug} />
           ))}
@@ -64,6 +83,11 @@ export function Products() {
             ? "Planning a party or a gift? Add a note to your order, or ask us on WhatsApp."
             : "Need something that isn't listed, such as custom flavours, event sizes or branded packaging? Mention it in your inquiry."}
         </p>
+        {mode === "business" ? (
+          <p className="range-note spec-note">
+            Need portion sizes, shelf life and allergens for your team? <Link to="/spec-sheet">Open the spec sheet</Link>.
+          </p>
+        ) : null}
       </section>
 
       <CtaBanner />

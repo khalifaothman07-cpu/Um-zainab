@@ -36,7 +36,19 @@ export const gramStep = 50;
 export const gramMinimum = 100;
 
 export function pricingFor(slug: string): Pricing {
+  if (slug === "mixed-box") return { unit: "piece", pricePerPiece: null };
   return individualPricing[slug] ?? { unit: "gram", pricePerKg: null };
+}
+
+/** Price of a mixed box from its contents (slug -> pieces). null if any price is missing. */
+export function mixPrice(mix: Record<string, number>): number | null {
+  let total = 0;
+  for (const [slug, count] of Object.entries(mix)) {
+    const p = individualPricing[slug];
+    if (!p || p.unit !== "piece" || p.pricePerPiece === null) return null;
+    total += p.pricePerPiece * count;
+  }
+  return total;
 }
 
 /** Price for `quantity` (pieces or grams). null if the price isn't set. */
@@ -64,4 +76,50 @@ export function quantityLabel(slug: string, quantity: number): string {
 
 export function unitWord(slug: string): string {
   return pricingFor(slug).unit === "piece" ? "Sold per piece" : "Sold by weight";
+}
+
+// ---- Delivery fees by area (BD). null = "confirmed on WhatsApp". ----
+export const deliveryAreas: { area: string; fee: number | null }[] = [
+  { area: "Manama", fee: null },
+  { area: "Seef", fee: null },
+  { area: "Juffair", fee: null },
+  { area: "Adliya", fee: null },
+  { area: "Muharraq", fee: null },
+  { area: "Amwaj", fee: null },
+  { area: "Hidd", fee: null },
+  { area: "Isa Town", fee: null },
+  { area: "Riffa", fee: null },
+  { area: "Hamad Town", fee: null },
+  { area: "A'ali", fee: null },
+  { area: "Saar", fee: null },
+  { area: "Budaiya", fee: null },
+  { area: "Janabiya", fee: null },
+  { area: "Tubli", fee: null },
+  { area: "Sitra", fee: null },
+  { area: "Zallaq", fee: null },
+  { area: "Awali", fee: null },
+];
+export const otherAreaLabel = "Other area";
+
+export function deliveryFeeFor(area: string): number | null {
+  return deliveryAreas.find((a) => a.area === area)?.fee ?? null;
+}
+
+// ---- Notice: the earliest day an order can be for (1 = tomorrow). ----
+export const orderNoticeDays = 1;
+
+// ---- Gift box add-on (BD). null = "price confirmed on WhatsApp". ----
+export const giftBoxPrice: number | null = null;
+
+// ---- Mixed box of cookies and brownies, charged at the per-piece prices. ----
+export const mixedBoxSlug = "mixed-box";
+export const mixedBoxSizes = [6, 12];
+export const mixedBoxFlavours = ["chocolate-chip-cookie", "fudge-brownie"];
+
+/** Earliest date (YYYY-MM-DD, local time) an order can be for. */
+export function earliestOrderDate(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + orderNoticeDays);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }

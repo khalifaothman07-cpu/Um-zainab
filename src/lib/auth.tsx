@@ -37,6 +37,9 @@ type AuthContextValue = {
   sendReset: (email: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
   saveProfile: (fields: Partial<ProfileFields>) => Promise<string | null>;
+  signInWithGoogle: () => Promise<string | null>;
+  sendPhoneCode: (phone: string) => Promise<string | null>;
+  verifyPhoneCode: (phone: string, code: string) => Promise<string | null>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -143,6 +146,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setNewPassword: async (password) => {
       const { error } = await supabase.auth.updateUser({ password });
       if (!error) setRecovering(false);
+      return error ? friendly(error.message) : null;
+    },
+    signInWithGoogle: async () => {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/account` },
+      });
+      return error ? friendly(error.message) : null;
+    },
+    sendPhoneCode: async (phone) => {
+      const { error } = await supabase.auth.signInWithOtp({ phone });
+      return error ? friendly(error.message) : null;
+    },
+    verifyPhoneCode: async (phone, code) => {
+      const { error } = await supabase.auth.verifyOtp({ phone, token: code, type: "sms" });
       return error ? friendly(error.message) : null;
     },
     saveProfile: async (fields) => {

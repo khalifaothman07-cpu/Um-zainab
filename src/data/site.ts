@@ -14,6 +14,13 @@ export function whatsappLink(message: string): string {
   return `${whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
 
+// Extra ways to sign in. Each needs switching on in Supabase first
+// (Authentication > Providers), then set it to true here.
+export const signInOptions = {
+  google: false, // free: needs a Google Cloud OAuth client
+  phone: false, // texted codes: needs an SMS provider such as Twilio (paid per text)
+};
+
 // Each audience gets its own opening WhatsApp message.
 export const whatsappMessages = {
   individual: "Hello Dessora, I'd like to order some desserts.",

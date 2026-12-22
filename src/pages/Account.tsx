@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { businessTypes } from "../data/site";
+import { Link, useNavigate } from "react-router-dom";
+import { businessTypes, signInOptions } from "../data/site";
+import { useOrder } from "../lib/order";
+import { useInquiry } from "../lib/inquiry";
 import { useAudience, useMode, type Audience } from "../lib/audience";
 import { useAuth, type CustomerProfile, type ProfileFields } from "../lib/auth";
 import { supabase } from "../lib/supabase";
@@ -158,6 +160,7 @@ function SignInOrUp() {
           </button>
         ) : null}
       </div>
+      {tab !== "reset" && (signInOptions.google || signInOptions.phone) ? <OtherSignIn /> : null}
       {tab === "up" ? (
         <p className="form-consent">
           By creating an account you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>. You can ask us to delete your account at any time.
@@ -276,17 +279,87 @@ function SignedIn() {
   );
 }
 
-type PastOrder = { id: string; created_at: string; items_requested: string; order_status: string; occasion: string | null };
+type PastOrder = {
+  id: string;
+  created_at: string;
+  items_requested: string;
+  order_status: string;
+  occasion: string | null;
+  account_type: "individual" | "business" | null;
+  order_lines: { slug: string; quantity: number | null; mix?: Record<string, number> | null }[] | null;
+};
+
+function OtherSignIn() {
+  const { signInWithGoogle, sendPhoneCode, verifyPhoneCode } = useAuth();
+  const [phone, setPhone] = useState("");
+  const [code, setCode] = useState("");
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div className="other-sign-in">
+      <p className="field-hint">Or</p>
+      {signInOptions.google ? (
+        <button type="button" className="button button-ghost" onClick={async () => setError(await signInWithGoogle())}>
+          Continue with Google
+        </button>
+      ) : null}
+      {signInOptions.phone ? (
+        <div className="phone-sign-in">
+          <input type="tel" placeholder="+973 phone number" value={phone} onChange={(e) => setPhone(e.target.value)} aria-label="Phone number" />
+          {sent ? (
+            <>
+              <input inputMode="numeric" autoComplete="one-time-code" placeholder="Code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Code from the text" />
+              <button type="button" className="button button-primary" onClick={async () => setError(await verifyPhoneCode(phone, code))}>
+                Sign in
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={async () => {
+                const err = await sendPhoneCode(phone);
+                setError(err);
+                setSent(!err);
+              }}
+            >
+              Text me a code
+            </button>
+          )}
+        </div>
+      ) : null}
+      {error ? <p className="order-form-error">{error}</p> : null}
+    </div>
+  );
+}
 
 function OrderHistory() {
   const { session } = useAuth();
+  const navigate = useNavigate();
+  const { addMany } = useOrder();
+  const { setSelected, setQuantityFor } = useInquiry();
+  const { setAudience } = useAudience();
+
+  function again(order: PastOrder) {
+    const lines = order.order_lines ?? [];
+    if (order.account_type === "business") {
+      setAudience("business");
+      setSelected(lines.map((l) => l.slug));
+      for (const l of lines) if (l.quantity) setQuantityFor(l.slug, String(l.quantity));
+      navigate("/wholesale");
+    } else {
+      setAudience("individual");
+      addMany(lines.filter((l) => l.quantity).map((l) => ({ slug: l.slug, quantity: l.quantity as number, mix: l.mix ?? undefined })));
+      navigate("/order");
+    }
+  }
   const userId = session?.user.id;
   const [orders, setOrders] = useState<PastOrder[] | null>(null);
   useEffect(() => {
     if (!userId) return;
     supabase
       .from("orders")
-      .select("id, created_at, items_requested, order_status, occasion")
+      .select("id, created_at, items_requested, order_status, occasion, account_type, order_lines")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(20)
@@ -308,6 +381,11 @@ function OrderHistory() {
                 <strong>{new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</strong>
                 <span className="history-status">{o.order_status}</span>
                 <span>{o.items_requested}</span>
+                {o.order_lines?.length ? (
+                  <button type="button" className="shortlist-button" onClick={() => again(o)}>
+                    {o.account_type === "business" ? "Send this inquiry again" : "Order again"}
+                  </button>
+                ) : null}
               </li>
             ))}
           </ul>
