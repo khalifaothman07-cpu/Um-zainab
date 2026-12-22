@@ -5,7 +5,7 @@ import { useMode } from "../lib/audience";
 import { useInquiry } from "../lib/inquiry";
 import { useOrder } from "../lib/order";
 
-export function InquiryCta({ light = false, label = "Request trade pricing" }: { light?: boolean; label?: string }) {
+export function InquiryCta({ light = false, label = "Send an inquiry" }: { light?: boolean; label?: string }) {
   return (
     <Link className={`button ${light ? "button-light" : "button-primary"}`} to="/wholesale">
       {label} <span aria-hidden="true">→</span>

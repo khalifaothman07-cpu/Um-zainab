@@ -17,6 +17,7 @@ import { Admin } from "./pages/Admin";
 import { Policies } from "./pages/Policies";
 import { NotFound } from "./pages/NotFound";
 import { products } from "./data/site";
+import { isPreview } from "./lib/env";
 
 const pageTitles = {
   individual: {
@@ -57,6 +58,10 @@ function ScrollAndTitleManager() {
 // Pages that open directly, without the "who are you ordering for" start page.
 const ungatedPaths = ["/admin", "/policies"];
 
+function PreviewBanner() {
+  return isPreview ? <p className="preview-banner">Preview only. Orders here go to the real WhatsApp number, so send a test only if you mean to.</p> : null;
+}
+
 function Shell() {
   const location = useLocation();
   const { audience } = useAudience();
@@ -67,6 +72,7 @@ function Shell() {
     return (
       <>
         <ScrollAndTitleManager />
+        <PreviewBanner />
         <AudienceChooser />
       </>
     );
@@ -75,6 +81,7 @@ function Shell() {
   return (
     <>
       <ScrollAndTitleManager />
+      <PreviewBanner />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
