@@ -8,7 +8,17 @@ export const brand = {
 
 export const whatsappNumberDisplay = "+973 3946 8111";
 export const whatsappUrl = "https://wa.me/97339468111";
-export const instagramUrl = "https://www.instagram.com/umzainab_confectionery/";
+export const instagramHandle = "dessora_bh";
+export const instagramUrl = `https://www.instagram.com/${instagramHandle}/`;
+/** Opens a direct message to the account in the Instagram app. */
+export const instagramDmUrl = `https://ig.me/m/${instagramHandle}`;
+
+// Instagram posts to show on the home page. Paste the link of any post or
+// reel (from the post's ⋯ menu > Copy link), newest first. With none listed,
+// the home page shows a follow card instead.
+export const instagramPosts: string[] = [
+  // "https://www.instagram.com/p/XXXXXXXXXXX/",
+];
 
 export function whatsappLink(message: string): string {
   return `${whatsappUrl}?text=${encodeURIComponent(message)}`;

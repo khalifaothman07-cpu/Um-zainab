@@ -487,6 +487,18 @@ export const ar: Record<string, string> = {
   item: "صنف",
   items: "أصناف",
 
+  // ---- Instagram ----
+  "On Instagram": "على إنستغرام",
+  "Instagram · @": "إنستغرام · @",
+  "New flavours, today's bakes and occasion boxes show up there first.": "النكهات الجديدة ومخبوزات اليوم وعلب المناسبات تظهر هناك أولًا.",
+  "See the range on display, new products and what we're baking this week.": "شاهد منتجاتنا والجديد وما نخبزه هذا الأسبوع.",
+  "Follow us": "تابعنا",
+  "Message us on Instagram": "راسلنا على إنستغرام",
+  "View this post on Instagram": "شاهد هذا المنشور على إنستغرام",
+  "Enjoyed it? Tag us on Instagram": "أعجبك؟ أشِر إلينا على إنستغرام",
+  "Delivery is": "التوصيل",
+  ", free over": "، ومجاني للطلبات فوق",
+
   // ---- arrows flip in Arabic ----
   "→": "←",
   "←": "→",
@@ -508,6 +520,8 @@ export const arPatterns: [RegExp, (...m: string[]) => string][] = [
   [/^(\d+) products? shortlisted$/, (_, n) => `${n} منتجات مختارة`],
   [/^Your order, (\d+) items?$/, (_, n) => `طلبك، ${n} أصناف`],
   [/^Trade inquiry, (\d+) products shortlisted$/, (_, n) => `استفسار جملة، ${n} منتجات مختارة`],
+  [/^Open @(.+) on Instagram$/, (_, h) => `افتح @${h} على إنستغرام`],
+  [/^Instagram · @(.+)$/, (_, h) => `إنستغرام · @${h}`],
   [/^Open (.+)$/, (_, name) => `افتح ${ar[name] ?? name}`],
   [/^Order (.+)$/, (_, name) => `اطلب ${ar[name] ?? name}`],
   [/^One more (.+)$/, (_, name) => `واحدة أخرى من ${ar[name] ?? name}`],

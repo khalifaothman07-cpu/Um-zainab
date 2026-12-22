@@ -6,12 +6,14 @@ import {
   deliveryFeeFor,
   earliestOrderDate,
   formatBD,
+  freeDeliveryOver,
   giftBoxPrice,
+  standardDeliveryFee,
   individualMinimumOrderBD,
   mixedBoxSlug,
   otherAreaLabel,
 } from "../data/prices";
-import { asset, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
+import { asset, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
 import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
@@ -82,7 +84,7 @@ export function Order() {
   }, [profile]);
 
   const belowMinimum = lines.length > 0 && !hasUnpriced && subtotal < individualMinimumOrderBD;
-  const deliveryFee = details.method === "delivery" ? deliveryFeeFor(details.area) : 0;
+  const deliveryFee = details.method === "delivery" ? (details.area ? deliveryFeeFor(details.area, subtotal, !hasUnpriced) : null) : 0;
   const giftFee = details.isGift && details.giftBox ? giftBoxPrice : 0;
   const extrasUnknown = deliveryFee === null || giftFee === null;
   const total = subtotal + (deliveryFee ?? 0) + (giftFee ?? 0);
@@ -211,6 +213,9 @@ export function Order() {
               </a>
             ) : null}
             <p className="field-hint">Or message us directly on {whatsappNumberDisplay}.</p>
+            <p className="field-hint">
+              Enjoyed it? Tag us on Instagram <a href={instagramUrl} target="_blank" rel="noopener noreferrer">@{instagramHandle}</a>.
+            </p>
             <Link className="text-link" to="/products" onClick={() => setStatus("idle")}>
               Back to the menu
             </Link>
@@ -308,7 +313,11 @@ export function Order() {
                   The minimum order is {formatBD(individualMinimumOrderBD)}. Add {formatBD(individualMinimumOrderBD - subtotal)} more to place it.
                 </p>
               ) : (
-                <p className="field-hint">Minimum order {formatBD(individualMinimumOrderBD)}, before delivery.</p>
+                <p className="field-hint">
+                  <span>Minimum order</span> <span>{formatBD(individualMinimumOrderBD)}</span>
+                  <span>, before delivery.</span> <span>Delivery is</span> <span>{formatBD(standardDeliveryFee)}</span>
+                  <span>, free over</span> <span>{formatBD(freeDeliveryOver)}</span>.
+                </p>
               )}
               <Link className="text-link" to="/mixed-box">
                 + Add a mixed box of cookies and brownies
@@ -352,7 +361,7 @@ export function Order() {
                       {deliveryAreas.map((a) => (
                         <option key={a.area} value={a.area}>
                           {a.area}
-                          {a.fee === null ? "" : ` · ${formatBD(a.fee)}`}
+
                         </option>
                       ))}
                       <option value={otherAreaLabel}>{otherAreaLabel}</option>

@@ -676,6 +676,17 @@ a.shortlist-button { display: inline-flex; gap: 0.4rem; }
 .trade-row input { min-height: 42px; padding: 0.3rem 0.6rem; border: 2px solid var(--line); border-radius: 10px; font-size: 16px; }
 @media (max-width: 700px) { .trade-row { grid-template-columns: 1fr 1fr; } .trade-row strong { grid-column: span 2; } }
 
+/* ---------- Instagram ---------- */
+.instagram-band { background: var(--butter); border-top: 2px solid var(--maroon); }
+.instagram-band h2 a { color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.instagram-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; }
+.instagram-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--maroon); border-radius: 18px; transition: transform 0.2s ease; }
+.instagram-grid:hover img { transform: translateY(-3px); }
+.instagram-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.instagram-posts .instagram-media { min-width: 0 !important; width: 100% !important; margin: 0 !important; }
+@media (max-width: 900px) { .instagram-posts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .instagram-grid { grid-template-columns: 1fr 1fr; } .instagram-posts { grid-template-columns: 1fr; } }
+
 /* ---------- Arabic ---------- */
 .lang-switch {
   flex-shrink: 0; min-height: 40px; padding: 0.3rem 0.8rem; border: 2px solid var(--maroon); border-radius: 999px;

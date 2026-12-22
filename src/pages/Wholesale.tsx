@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { InquiryForm } from "../components/InquiryForm";
 import { WhatsAppLink } from "../components/WhatsAppButton";
-import { whatsappNumberDisplay } from "../data/site";
+import { instagramDmUrl, whatsappNumberDisplay } from "../data/site";
 
 const essentials = [
   {
@@ -36,6 +36,9 @@ export function Wholesale() {
           </p>
           <div className="button-row">
             <WhatsAppLink className="button button-light" label="Chat on WhatsApp" />
+            <a className="text-link" href={instagramDmUrl} target="_blank" rel="noopener noreferrer">
+              Message us on Instagram
+            </a>
             <Link className="text-link" to="/spec-sheet">
               Product spec sheet
             </Link>

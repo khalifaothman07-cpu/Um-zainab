@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { brand, instagramUrl, navigationFor, whatsappLink, whatsappMessages, whatsappNumberDisplay } from "../data/site";
+import { brand, instagramDmUrl, instagramHandle, instagramUrl, navigationFor, whatsappLink, whatsappMessages, whatsappNumberDisplay } from "../data/site";
 import { useMode } from "../lib/audience";
 import { Logo, Slogan } from "./Logo";
 
@@ -36,7 +36,10 @@ export function SiteFooter() {
             WhatsApp · {whatsappNumberDisplay}
           </a>
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-            Instagram
+            Instagram · @{instagramHandle}
+          </a>
+          <a href={instagramDmUrl} target="_blank" rel="noopener noreferrer">
+            Message us on Instagram
           </a>
           <p>{mode === "individual" ? "Pickup and delivery within Bahrain" : "Supplying businesses within Bahrain"}</p>
         </div>

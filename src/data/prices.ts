@@ -78,7 +78,12 @@ export function unitWord(slug: string): string {
   return pricingFor(slug).unit === "piece" ? "Sold per piece" : "Sold by weight";
 }
 
-// ---- Delivery fees by area (BD). null = "confirmed on WhatsApp". ----
+// ---- Delivery fees (BD) ----
+// Every area pays the standard fee unless it has its own fee below, and
+// delivery is free once the desserts come to the free-delivery amount.
+// (2 BD, free over 15 BD: carried over from the old site's order rules.)
+export const standardDeliveryFee = 2;
+export const freeDeliveryOver = 15;
 export const deliveryAreas: { area: string; fee: number | null }[] = [
   { area: "Manama", fee: null },
   { area: "Seef", fee: null },
@@ -101,8 +106,11 @@ export const deliveryAreas: { area: string; fee: number | null }[] = [
 ];
 export const otherAreaLabel = "Other area";
 
-export function deliveryFeeFor(area: string): number | null {
-  return deliveryAreas.find((a) => a.area === area)?.fee ?? null;
+/** null for "Other area" (confirmed on WhatsApp). */
+export function deliveryFeeFor(area: string, dessertsTotal: number, allPriced: boolean): number | null {
+  if (area === otherAreaLabel) return null;
+  if (allPriced && dessertsTotal >= freeDeliveryOver) return 0;
+  return deliveryAreas.find((a) => a.area === area)?.fee ?? standardDeliveryFee;
 }
 
 // ---- Notice: the earliest day an order can be for (1 = tomorrow). ----

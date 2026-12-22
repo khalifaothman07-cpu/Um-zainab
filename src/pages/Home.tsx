@@ -4,6 +4,7 @@ import { ProductCard } from "../components/ProductCard";
 import { SectionHeading } from "../components/SectionHeading";
 import { InquiryCta, OrderCta, WhatsAppLink } from "../components/WhatsAppButton";
 import { useMode } from "../lib/audience";
+import { InstagramSection } from "../components/InstagramSection";
 import { featuredSlugs, products, segments } from "../data/site";
 
 const heroPhotos = ["san-sebastian-cheesecake", "blue-velvet-cupcake", "classic-tiramisu"]
@@ -105,6 +106,8 @@ function IndividualHome() {
         </ol>
       </section>
 
+      <InstagramSection />
+
       <CtaBanner />
     </main>
   );
@@ -202,6 +205,8 @@ function BusinessHome() {
           ))}
         </ol>
       </section>
+
+      <InstagramSection />
 
       <CtaBanner />
     </main>
