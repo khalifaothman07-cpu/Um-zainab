@@ -125,13 +125,13 @@ function BusinessInquiryPanel({ slug }: { slug: string }) {
           <strong>
             {formatBD(trade.price_bd)} {trade.unit_label}
           </strong>
-          <span>Your trade price{trade.min_qty ? ` · minimum ${trade.min_qty}` : ""}</span>
+          <span>Your price{trade.min_qty ? ` · minimum ${trade.min_qty}` : ""}</span>
         </p>
       ) : (
         <p className="order-panel-price">
-          <strong>Trade pricing on request</strong>
+          <strong>Pricing on request</strong>
           <span>
-            {approved ? "Ask us for this product's trade price" : "Quoted per account. Approved business accounts see their prices here."}
+            {approved ? "Ask us for this product's price" : "Quoted per account. Approved business accounts see their prices here."}
           </span>
         </p>
       )}

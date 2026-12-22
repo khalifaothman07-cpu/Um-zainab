@@ -17,7 +17,7 @@ const steps = [
   },
   {
     title: "Get a tailored quote",
-    copy: "We come back with trade pricing, minimums and a delivery schedule that suits your service.",
+    copy: "We come back with pricing, minimums and a delivery schedule that suits your service.",
   },
   {
     title: "Fresh, on schedule",

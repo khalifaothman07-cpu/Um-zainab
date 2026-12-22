@@ -85,7 +85,7 @@ export function InquiryForm() {
       `Phone: ${details.phone}`,
       details.email ? `Email: ${details.email}` : null,
       details.location ? `Location: ${details.location}` : null,
-      approved ? "Account: approved trade account" : null,
+      approved ? "Account: approved business account" : null,
       "",
       chosen.length ? "Products:" : "Products: open to recommendations",
       ...productLines,
@@ -169,7 +169,7 @@ export function InquiryForm() {
         <p>
           {saveFailed
             ? "We couldn't save your inquiry on our side just now. Tap below to send the same details straight to our team on WhatsApp."
-            : "Our team will come back to you with trade pricing, minimums and a delivery schedule. For a faster reply, send the same details on WhatsApp too."}
+            : "Our team will come back to you with pricing, minimums and a delivery schedule. For a faster reply, send the same details on WhatsApp too."}
         </p>
         {whatsappHref ? (
           <a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">

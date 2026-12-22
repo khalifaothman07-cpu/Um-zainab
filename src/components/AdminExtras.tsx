@@ -59,7 +59,7 @@ export function BusinessAccounts() {
             </div>
             <div className="admin-order-actions">
               <button type="button" className="button button-primary" onClick={() => void setApproval(b.id, !on)}>
-                {on ? "Remove approval" : "Approve for trade prices"}
+                {on ? "Remove approval" : "Approve to see prices"}
               </button>
             </div>
           </article>
@@ -115,7 +115,7 @@ export function TradePricesEditor() {
     setStatus(error ? "error" : "saved");
   }
 
-  if (status === "loading") return <p>Loading trade prices…</p>;
+  if (status === "loading") return <p>Loading prices…</p>;
 
   return (
     <div className="trade-editor">
@@ -143,7 +143,7 @@ export function TradePricesEditor() {
         })}
       </div>
       <button type="button" className="button button-primary" onClick={() => void save()} disabled={status === "saving"}>
-        {status === "saving" ? "Saving…" : status === "saved" ? "✓ Saved" : "Save trade prices"}
+        {status === "saving" ? "Saving…" : status === "saved" ? "✓ Saved" : "Save prices"}
       </button>
       {status === "error" ? <p className="order-form-error">Couldn't save. Please try again.</p> : null}
     </div>

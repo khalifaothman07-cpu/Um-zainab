@@ -5,7 +5,7 @@ import { instagramDmUrl, whatsappNumberDisplay } from "../data/site";
 
 const essentials = [
   {
-    title: "Trade pricing",
+    title: "Pricing",
     copy: "Pricing is quoted per account, based on the products you choose and your volumes.",
   },
   {

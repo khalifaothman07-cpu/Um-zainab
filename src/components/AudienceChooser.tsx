@@ -14,7 +14,7 @@ const options: { value: Audience; title: string; copy: string; action: string; p
   {
     value: "business",
     title: "For my business",
-    copy: "Wholesale supply for cafés, restaurants, hotels and offices. Send an inquiry and we'll quote trade pricing.",
+    copy: "Wholesale supply for cafés, restaurants, hotels and offices. Send an inquiry and we'll send you pricing.",
     action: "Wholesale inquiry",
     photo: "san-sebastian-cheesecake",
   },

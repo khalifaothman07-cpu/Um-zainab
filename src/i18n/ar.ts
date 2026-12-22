@@ -13,8 +13,8 @@ export const ar: Record<string, string> = {
   "Shopping for": "أتسوّق لـ",
   "Cookies and brownies by the piece, cakes and desserts by weight. Order for yourself, your family or a gathering.":
     "الكوكيز والبراونيز بالقطعة، والكيك والحلويات بالوزن. اطلب لنفسك أو لعائلتك أو لمناسبتك.",
-  "Wholesale supply for cafés, restaurants, hotels and offices. Send an inquiry and we'll quote trade pricing.":
-    "توريد بالجملة للمقاهي والمطاعم والفنادق والمكاتب. أرسل استفسارك وسنرسل لك أسعار الجملة.",
+  "Wholesale supply for cafés, restaurants, hotels and offices. Send an inquiry and we'll send you pricing.":
+    "توريد بالجملة للمقاهي والمطاعم والفنادق والمكاتب. أرسل استفسارك وسنرسل لك الأسعار.",
   "Shop desserts": "تسوّق الحلويات",
   "Wholesale inquiry": "استفسار جملة",
   "Preview only. Orders here go to the real WhatsApp number, so send a test only if you mean to.":
@@ -112,8 +112,8 @@ export const ar: Record<string, string> = {
   "Shortlist products, share your volumes and where you're based. It takes two minutes.":
     "اختر المنتجات وأخبرنا بالكميات وموقعك. الأمر يستغرق دقيقتين.",
   "Get a tailored quote": "احصل على عرض سعر مخصص",
-  "We come back with trade pricing, minimums and a delivery schedule that suits your service.":
-    "نرسل لك أسعار الجملة والحد الأدنى وجدول توصيل يناسب عملك.",
+  "We come back with pricing, minimums and a delivery schedule that suits your service.":
+    "نرسل لك الأسعار والحد الأدنى وجدول توصيل يناسب عملك.",
   "Fresh, on schedule": "طازجة وفي موعدها",
   "Desserts arrive ready to plate or display, on the days you need them, across Bahrain.":
     "تصل الحلويات جاهزة للتقديم أو العرض، في الأيام التي تحتاجها، في أنحاء البحرين.",
@@ -203,11 +203,11 @@ export const ar: Record<string, string> = {
   "View your order": "اعرض طلبك",
   "You might also like": "قد يعجبك أيضًا",
   "Pairs well on the counter": "يتناسب معه في العرض",
-  "Trade pricing on request": "أسعار الجملة عند الطلب",
+  "Pricing on request": "الأسعار عند الطلب",
   "Quoted per account. Approved business accounts see their prices here.":
     "تُسعّر لكل حساب. حسابات الأعمال المعتمدة ترى أسعارها هنا.",
-  "Ask us for this product's trade price": "اسألنا عن سعر الجملة لهذا المنتج",
-  "Your trade price": "سعر الجملة الخاص بك",
+  "Ask us for this product's price": "اسألنا عن سعر هذا المنتج",
+  "Your price": "سعرك",
   Allergens: "مسببات الحساسية",
   Portion: "الحصة",
   "Shelf life": "مدة الصلاحية",
@@ -297,7 +297,7 @@ export const ar: Record<string, string> = {
     "أخبرنا عن عملك وما تريد توفيره. سنرد بالأسعار والحد الأدنى وجدول التوصيل. تفضّل المحادثة؟ نحن على واتساب على",
   "Chat on WhatsApp": "تحدث معنا على واتساب",
   "Product spec sheet": "ورقة مواصفات المنتجات",
-  "Trade pricing": "أسعار الجملة",
+  "Pricing": "الأسعار",
   "Pricing is quoted per account, based on the products you choose and your volumes.":
     "تُسعّر لكل حساب حسب المنتجات التي تختارها والكميات.",
   "Delivered in Bahrain": "توصيل داخل البحرين",
@@ -347,8 +347,8 @@ export const ar: Record<string, string> = {
   "Inquiry received": "تم استلام الاستفسار",
   "Thank you, we'll be in touch.": "شكرًا لك، سنتواصل معك.",
   "Send it to us on WhatsApp.": "أرسله إلينا عبر واتساب.",
-  "Our team will come back to you with trade pricing, minimums and a delivery schedule. For a faster reply, send the same details on WhatsApp too.":
-    "سيعود إليك فريقنا بأسعار الجملة والحد الأدنى وجدول التوصيل. لرد أسرع، أرسل نفس البيانات على واتساب أيضًا.",
+  "Our team will come back to you with pricing, minimums and a delivery schedule. For a faster reply, send the same details on WhatsApp too.":
+    "سيعود إليك فريقنا بالأسعار والحد الأدنى وجدول التوصيل. لرد أسرع، أرسل نفس البيانات على واتساب أيضًا.",
   "We couldn't save your inquiry on our side just now. Tap below to send the same details straight to our team on WhatsApp.":
     "لم نتمكن من حفظ استفسارك لدينا الآن. اضغط أدناه لإرسال نفس البيانات إلى فريقنا مباشرة عبر واتساب.",
   "Send on WhatsApp": "أرسل عبر واتساب",

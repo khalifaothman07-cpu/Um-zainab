@@ -175,7 +175,7 @@ function OrderDashboard() {
       <div className="admin-dashboard-header">
         <div>
           <p className="eyebrow">Dessora</p>
-          <h1>{view === "orders" ? "Orders" : view === "businesses" ? "Business accounts" : "Trade prices"}</h1>
+          <h1>{view === "orders" ? "Orders" : view === "businesses" ? "Business accounts" : "Prices"}</h1>
         </div>
         <button
           type="button"
@@ -194,7 +194,7 @@ function OrderDashboard() {
           Business accounts
         </button>
         <button className={view === "prices" ? "is-active" : ""} onClick={() => setView("prices")}>
-          Trade prices
+          Prices
         </button>
       </div>
 
