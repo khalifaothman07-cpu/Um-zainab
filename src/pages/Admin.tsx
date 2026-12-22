@@ -46,9 +46,31 @@ export function Admin() {
 
   return (
     <main id="main-content" className="admin-page">
-      {session ? <OrderDashboard /> : <LoginForm />}
+      {session ? <AdminGate /> : <LoginForm />}
     </main>
   );
+}
+
+// Customers can have accounts too, so being signed in isn't enough: only
+// accounts on the admins list see the dashboard.
+function AdminGate() {
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  useEffect(() => {
+    supabase.rpc("is_admin").then(({ data, error }) => setIsAdmin(!error && data === true));
+  }, []);
+  if (isAdmin === null) return <p>Loading…</p>;
+  if (!isAdmin) {
+    return (
+      <div className="admin-login">
+        <h1>Order dashboard</h1>
+        <p>This account doesn't have access to the dashboard.</p>
+        <button type="button" className="button button-primary" onClick={() => supabase.auth.signOut()}>
+          Sign out
+        </button>
+      </div>
+    );
+  }
+  return <OrderDashboard />;
 }
 
 function LoginForm() {

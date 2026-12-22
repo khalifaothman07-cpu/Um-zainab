@@ -39,6 +39,12 @@ export function Policies() {
           needed to fulfil your orders.
         </p>
         <p>
+          If you create an account, we keep your email, the details you save
+          and your order history so we can fill them in for you. You can
+          change them any time on your account page, or ask us to delete
+          your account.
+        </p>
+        <p>
           Your order and product shortlist are remembered on your own device using your
           browser's local storage. It never leaves your device unless you place
           an order or send an inquiry. We don't use third-party analytics or advertising trackers

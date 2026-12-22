@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { QuantityPicker } from "../components/QuantityPicker";
 import { formatBD, individualMinimumOrderBD, linePrice, quantityLabel } from "../data/prices";
@@ -6,6 +6,7 @@ import { products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
 import { useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
+import { useAuth } from "../lib/auth";
 
 type Details = {
   name: string;
@@ -35,6 +36,24 @@ export function Order() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [saveFailed, setSaveFailed] = useState(false);
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
+  const { available, session, profile, saveProfile } = useAuth();
+  const [saveToAccount, setSaveToAccount] = useState(true);
+
+  // Signed-in customers get their saved details filled in (once, so their
+  // edits aren't overwritten).
+  const prefilled = useRef(false);
+  useEffect(() => {
+    if (!profile || prefilled.current) return;
+    prefilled.current = true;
+    setDetails((d) => ({
+      ...d,
+      name: d.name || profile.full_name || "",
+      phone: d.phone || profile.phone || "",
+      method: profile.delivery_method ?? d.method,
+      address: d.address || profile.address || "",
+      payment: profile.payment_method ?? d.payment,
+    }));
+  }, [profile]);
 
   const belowMinimum = lines.length > 0 && !hasUnpriced && subtotal < individualMinimumOrderBD;
 
@@ -79,6 +98,16 @@ export function Order() {
     if (!lines.length || belowMinimum) return;
     setStatus("submitting");
     const message = buildMessage();
+
+    if (session && saveToAccount) {
+      void saveProfile({
+        full_name: details.name || null,
+        phone: details.phone || null,
+        delivery_method: details.method,
+        address: details.address || profile?.address || null,
+        payment_method: details.payment,
+      });
+    }
 
     let failed = false;
     if (!isPreview) {
@@ -199,6 +228,12 @@ export function Order() {
               )}
             </fieldset>
 
+            {available && !session ? (
+              <p className="account-hint">
+                <Link to="/account">Sign in</Link> and your details fill in automatically next time.
+              </p>
+            ) : null}
+
             <div className="form-grid">
               <label>
                 <span>Your name *</span>
@@ -248,6 +283,13 @@ export function Order() {
                 />
               </label>
             </div>
+
+            {session ? (
+              <label className="save-details">
+                <input type="checkbox" checked={saveToAccount} onChange={(e) => setSaveToAccount(e.target.checked)} />
+                <span>Save these details to my account</span>
+              </label>
+            ) : null}
 
             <p className="form-consent">
               By placing this order you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>.

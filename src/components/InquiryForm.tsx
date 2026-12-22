@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useInquiry } from "../lib/inquiry";
 import { isPreview } from "../lib/env";
+import { useAuth } from "../lib/auth";
 import { businessTypes, products, whatsappLink } from "../data/site";
 
 type Details = {
@@ -35,6 +36,23 @@ export function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [saveFailed, setSaveFailed] = useState(false);
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
+  const { available, session, profile, saveProfile } = useAuth();
+  const [saveToAccount, setSaveToAccount] = useState(true);
+
+  const prefilled = useRef(false);
+  useEffect(() => {
+    if (!profile || prefilled.current) return;
+    prefilled.current = true;
+    setDetails((d) => ({
+      ...d,
+      business_name: d.business_name || profile.business_name || "",
+      contact_name: d.contact_name || profile.full_name || "",
+      phone: d.phone || profile.phone || "",
+      email: d.email || profile.email || "",
+      business_type: profile.business_type || d.business_type,
+      location: d.location || profile.location || "",
+    }));
+  }, [profile]);
 
   function update<K extends keyof Details>(key: K, value: Details[K]) {
     setDetails((current) => ({ ...current, [key]: value }));
@@ -66,6 +84,18 @@ export function InquiryForm() {
     event.preventDefault();
     setStatus("submitting");
     const message = buildMessage();
+
+    if (session && saveToAccount) {
+      void saveProfile({
+        account_type: "business",
+        business_name: details.business_name || null,
+        full_name: details.contact_name || null,
+        phone: details.phone || null,
+        email: details.email || profile?.email || null,
+        business_type: details.business_type,
+        location: details.location || null,
+      });
+    }
 
     // Trade inquiries reuse the existing `orders` table so they appear in the
     // admin dashboard. Payment and delivery are settled in the quote, so those
@@ -103,7 +133,8 @@ export function InquiryForm() {
     setStatus("success");
     if (!failed) {
       clear();
-      setDetails(initialDetails);
+      if (!session) setDetails(initialDetails);
+      else setDetails((d) => ({ ...d, volume: "", start_date: "", notes: "" }));
     }
   }
 
@@ -152,6 +183,12 @@ export function InquiryForm() {
           })}
         </div>
       </fieldset>
+
+      {available && !session ? (
+        <p className="account-hint">
+          <Link to="/account">Sign in</Link> and your business details fill in automatically next time.
+        </p>
+      ) : null}
 
       <div className="form-grid">
         <label>
@@ -214,6 +251,13 @@ export function InquiryForm() {
           />
         </label>
       </div>
+
+      {session ? (
+        <label className="save-details">
+          <input type="checkbox" checked={saveToAccount} onChange={(e) => setSaveToAccount(e.target.checked)} />
+          <span>Save these details to my account</span>
+        </label>
+      ) : null}
 
       <p className="form-consent">
         By sending this inquiry you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>.

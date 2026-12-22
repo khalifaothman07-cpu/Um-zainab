@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { AudienceProvider, useAudience, useMode } from "./lib/audience";
 import { InquiryProvider } from "./lib/inquiry";
 import { OrderProvider } from "./lib/order";
+import { AuthProvider, useAuth } from "./lib/auth";
 import { AudienceChooser } from "./components/AudienceChooser";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -12,6 +13,7 @@ import { About } from "./pages/About";
 import { Products } from "./pages/Products";
 import { ProductPage } from "./pages/ProductPage";
 import { Order } from "./pages/Order";
+import { Account } from "./pages/Account";
 import { Wholesale } from "./pages/Wholesale";
 import { Admin } from "./pages/Admin";
 import { Policies } from "./pages/Policies";
@@ -33,6 +35,7 @@ const pageTitles = {
     "/about": "About | Dessora",
     "/wholesale": "Wholesale Inquiry | Dessora",
     "/policies": "Privacy, Terms & Refunds | Dessora",
+    "/account": "Your Account | Dessora",
     "/admin": "Dashboard | Dessora",
   },
 } as const;
@@ -56,7 +59,21 @@ function ScrollAndTitleManager() {
 }
 
 // Pages that open directly, without the "who are you ordering for" start page.
-const ungatedPaths = ["/admin", "/policies"];
+const ungatedPaths = ["/admin", "/policies", "/account"];
+
+// A signed-in customer sees the site for their account type.
+function AccountAudienceSync() {
+  const { profile } = useAuth();
+  const { setAudience } = useAudience();
+  const id = profile?.id;
+  const type = profile?.account_type;
+  useEffect(() => {
+    if (id && type) setAudience(type);
+    // only when a different account signs in
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+  return null;
+}
 
 function PreviewBanner() {
   return isPreview ? <p className="preview-banner">Preview only. Orders here go to the real WhatsApp number, so send a test only if you mean to.</p> : null;
@@ -94,6 +111,7 @@ function Shell() {
         <Route path="/about" element={<About />} />
         <Route path="/wholesale" element={<Wholesale />} />
         <Route path="/policies" element={<Policies />} />
+        <Route path="/account" element={<Account />} />
         <Route path="/admin" element={<Admin />} />
         {/* Old consumer-site URLs, kept so existing links and bookmarks still land somewhere useful */}
         <Route path="/menu/*" element={<Navigate to="/products" replace />} />
@@ -111,11 +129,14 @@ function Shell() {
 export default function App() {
   return (
     <AudienceProvider>
-      <InquiryProvider>
-        <OrderProvider>
-          <Shell />
-        </OrderProvider>
-      </InquiryProvider>
+      <AuthProvider>
+        <InquiryProvider>
+          <OrderProvider>
+            <AccountAudienceSync />
+            <Shell />
+          </OrderProvider>
+        </InquiryProvider>
+      </AuthProvider>
     </AudienceProvider>
   );
 }

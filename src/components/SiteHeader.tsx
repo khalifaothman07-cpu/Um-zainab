@@ -4,8 +4,22 @@ import { navigationFor } from "../data/site";
 import { useMode } from "../lib/audience";
 import { useInquiry } from "../lib/inquiry";
 import { useOrder } from "../lib/order";
+import { useAuth } from "../lib/auth";
 import { AudienceSwitch } from "./AudienceChooser";
 import { Logo } from "./Logo";
+
+function AccountLink() {
+  const { session } = useAuth();
+  return (
+    <NavLink to="/account" className="inquiry-link account-link" aria-label={session ? "Your account" : "Sign in"}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+      {session ? <span className="account-dot" aria-hidden="true" /> : null}
+    </NavLink>
+  );
+}
 
 function OrderLink() {
   const { lines } = useOrder();
@@ -85,6 +99,8 @@ export function SiteHeader() {
           </Link>
         )}
 
+        <AccountLink />
+
         {mode === "individual" ? <OrderLink /> : <InquiryLink />}
 
         <button
@@ -115,6 +131,9 @@ export function SiteHeader() {
             </NavLink>
           ))}
         </nav>
+        <NavLink className="mobile-account" to="/account" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>
+          Your account
+        </NavLink>
         <div className="mobile-switch">
           <p>Shopping for</p>
           <AudienceSwitch onSwitch={() => setMenuOpen(false)} />
