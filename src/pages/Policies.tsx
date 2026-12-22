@@ -15,7 +15,7 @@ export function Policies() {
       <section className="policy-section">
         <h2>Business details</h2>
         <ul>
-          <li>{brand.name}: wholesale dessert supplier</li>
+          <li>{brand.name}: dessert supplier for individuals and businesses</li>
           <li>Commercial Registration (CR): {brand.cr}</li>
           <li>Operating in the Kingdom of Bahrain</li>
         </ul>
@@ -24,10 +24,12 @@ export function Policies() {
       <section className="policy-section">
         <h2>Privacy &amp; how we use your data</h2>
         <p>
-          When you send a wholesale inquiry, we collect your business name,
-          contact name, phone number, and any email, location, volume or notes
-          you choose to share. We use this only to respond to your inquiry, quote
-          for and supply your business, and keep records of what we've supplied.
+          When you place an order, we collect your name, phone number, delivery
+          address (if you choose delivery), date and any notes. When you send a
+          wholesale inquiry, we collect your business name, contact name, phone
+          number, and any email, location, volume or notes you choose to share.
+          We use this only to prepare your order or respond to your inquiry,
+          supply your business, and keep records of what we've supplied.
         </p>
         <p>
           Inquiry data is stored with Supabase on servers in the EU. Access is
@@ -37,9 +39,9 @@ export function Policies() {
           needed to fulfil your orders.
         </p>
         <p>
-          Your product shortlist is remembered on your own device using your
-          browser's local storage. It never leaves your device unless you send
-          an inquiry. We don't use third-party analytics or advertising trackers
+          Your order and product shortlist are remembered on your own device using your
+          browser's local storage. It never leaves your device unless you place
+          an order or send an inquiry. We don't use third-party analytics or advertising trackers
           on this site.
         </p>
         <p>
@@ -51,7 +53,17 @@ export function Policies() {
       </section>
 
       <section className="policy-section">
-        <h2>Supply terms</h2>
+        <h2>Individual orders</h2>
+        <ul>
+          <li>Orders are confirmed by us on WhatsApp, including the final total and pickup or delivery time.</li>
+          <li>Cookies and brownies are priced per piece; other desserts are priced by weight. Prices are in Bahraini Dinar.</li>
+          <li>The minimum order is 6 BD. Any delivery charge is confirmed with your order.</li>
+          <li>We accept cash and BenefitPay only.</li>
+        </ul>
+      </section>
+
+      <section className="policy-section">
+        <h2>Supply terms for businesses</h2>
         <ul>
           <li>We supply businesses within the Kingdom of Bahrain.</li>
           <li>

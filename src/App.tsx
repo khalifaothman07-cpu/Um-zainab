@@ -1,41 +1,79 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { AudienceProvider, useAudience, useMode } from "./lib/audience";
 import { InquiryProvider } from "./lib/inquiry";
+import { OrderProvider } from "./lib/order";
+import { AudienceChooser } from "./components/AudienceChooser";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 import { InquiryBar } from "./components/WhatsAppButton";
 import { Home } from "./pages/Home";
 import { About } from "./pages/About";
 import { Products } from "./pages/Products";
+import { ProductPage } from "./pages/ProductPage";
+import { Order } from "./pages/Order";
 import { Wholesale } from "./pages/Wholesale";
 import { Admin } from "./pages/Admin";
 import { Policies } from "./pages/Policies";
 import { NotFound } from "./pages/NotFound";
+import { products } from "./data/site";
 
-const pageTitles: Record<string, string> = {
-  "/": "Dessora | Wholesale Desserts in Bahrain",
-  "/products": "Products | Dessora",
-  "/about": "About | Dessora",
-  "/wholesale": "Wholesale Inquiry | Dessora",
-  "/policies": "Privacy, Terms & Refunds | Dessora",
-  "/admin": "Dashboard | Dessora",
-};
+const pageTitles = {
+  individual: {
+    "/": "Dessora | Fresh Desserts in Bahrain",
+    "/products": "Menu | Dessora",
+    "/order": "Your Order | Dessora",
+  },
+  business: {
+    "/": "Dessora | Wholesale Desserts in Bahrain",
+    "/products": "Products | Dessora",
+  },
+  shared: {
+    "/about": "About | Dessora",
+    "/wholesale": "Wholesale Inquiry | Dessora",
+    "/policies": "Privacy, Terms & Refunds | Dessora",
+    "/admin": "Dashboard | Dessora",
+  },
+} as const;
 
 function ScrollAndTitleManager() {
   const location = useLocation();
+  const mode = useMode();
+  const { audience } = useAudience();
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = pageTitles[location.pathname] ?? "Dessora | The Aura of Desserts";
-  }, [location.pathname]);
+    const path = location.pathname;
+    const product = path.startsWith("/products/") ? products.find((p) => `/products/${p.slug}` === path) : undefined;
+    const titles: Record<string, string> = { ...pageTitles.shared, ...pageTitles[mode] };
+    document.title = !audience
+      ? "Dessora | Desserts in Bahrain"
+      : product
+        ? `${product.name} | Dessora`
+        : titles[path] ?? "Dessora | The Aura of Desserts";
+  }, [location.pathname, mode, audience]);
   return null;
 }
 
-export default function App() {
+// Pages that open directly, without the "who are you ordering for" start page.
+const ungatedPaths = ["/admin", "/policies"];
+
+function Shell() {
   const location = useLocation();
+  const { audience } = useAudience();
+  const mode = useMode();
   const isAdmin = location.pathname === "/admin";
 
+  if (!audience && !ungatedPaths.includes(location.pathname)) {
+    return (
+      <>
+        <ScrollAndTitleManager />
+        <AudienceChooser />
+      </>
+    );
+  }
+
   return (
-    <InquiryProvider>
+    <>
       <ScrollAndTitleManager />
       <a className="skip-link" href="#main-content">
         Skip to content
@@ -44,6 +82,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
+        <Route path="/products/:slug" element={<ProductPage />} />
+        <Route path="/order" element={mode === "individual" ? <Order /> : <Navigate to="/wholesale" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="/wholesale" element={<Wholesale />} />
         <Route path="/policies" element={<Policies />} />
@@ -51,12 +91,24 @@ export default function App() {
         {/* Old consumer-site URLs, kept so existing links and bookmarks still land somewhere useful */}
         <Route path="/menu/*" element={<Navigate to="/products" replace />} />
         <Route path="/occasions" element={<Navigate to="/products" replace />} />
-        <Route path="/contact" element={<Navigate to="/wholesale" replace />} />
-        <Route path="/cart" element={<Navigate to="/wholesale" replace />} />
+        <Route path="/contact" element={<Navigate to={mode === "individual" ? "/order" : "/wholesale"} replace />} />
+        <Route path="/cart" element={<Navigate to={mode === "individual" ? "/order" : "/wholesale"} replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       {!isAdmin && <SiteFooter />}
       {!isAdmin && <InquiryBar />}
-    </InquiryProvider>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <AudienceProvider>
+      <InquiryProvider>
+        <OrderProvider>
+          <Shell />
+        </OrderProvider>
+      </InquiryProvider>
+    </AudienceProvider>
   );
 }

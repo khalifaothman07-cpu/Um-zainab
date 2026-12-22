@@ -14,15 +14,34 @@ export function whatsappLink(message: string): string {
   return `${whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
 
-export const defaultWhatsappMessage =
-  "Hello Dessora, I'd like to ask about wholesale dessert supply for my business.";
+// Each audience gets its own opening WhatsApp message.
+export const whatsappMessages = {
+  individual: "Hello Dessora, I'd like to order some desserts.",
+  business: "Hello Dessora, I'd like to ask about wholesale dessert supply for my business.",
+} as const;
 
-export const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/about", label: "About" },
-  { href: "/wholesale", label: "Wholesale" },
-] as const;
+/** @deprecated use whatsappMessages.business */
+export const defaultWhatsappMessage = whatsappMessages.business;
+
+export const navigationFor = {
+  individual: [
+    { href: "/", label: "Home" },
+    { href: "/products", label: "Menu" },
+    { href: "/about", label: "About" },
+    { href: "/order", label: "Your order" },
+  ],
+  business: [
+    { href: "/", label: "Home" },
+    { href: "/products", label: "Products" },
+    { href: "/about", label: "About" },
+    { href: "/wholesale", label: "Wholesale" },
+  ],
+} as const;
+
+/** Path to a file in /public that works both on the live site and in previews. */
+export function asset(path: string): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+}
 
 export type ProductCategory = "Cheesecakes" | "Cupcakes" | "Cakes & Bakes" | "Pastry & Classics";
 
@@ -35,7 +54,7 @@ export type Product = {
 };
 
 function photo(slug: string, alt: string) {
-  return { src: `/images/products/${slug}.jpg`, alt, width: 1200, height: 900 };
+  return { src: asset(`images/products/${slug}.jpg`), alt, width: 1200, height: 900 };
 }
 
 export const products: Product[] = [

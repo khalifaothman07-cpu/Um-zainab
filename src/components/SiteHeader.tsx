@@ -1,8 +1,24 @@
 import { Link, NavLink } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { navigation } from "../data/site";
+import { navigationFor } from "../data/site";
+import { useMode } from "../lib/audience";
 import { useInquiry } from "../lib/inquiry";
+import { useOrder } from "../lib/order";
+import { AudienceSwitch } from "./AudienceChooser";
 import { Logo } from "./Logo";
+
+function OrderLink() {
+  const { lines } = useOrder();
+  return (
+    <NavLink to="/order" className="inquiry-link" aria-label={`Your order, ${lines.length} items`}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 8h14l-1.2 12H6.2z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M9 8a3 3 0 0 1 6 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+      {lines.length > 0 ? <span className="inquiry-badge">{lines.length}</span> : null}
+    </NavLink>
+  );
+}
 
 function InquiryLink() {
   const { selected } = useInquiry();
@@ -24,6 +40,8 @@ function InquiryLink() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mode = useMode();
+  const navigation = navigationFor[mode];
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
@@ -55,11 +73,19 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link className="button button-primary header-cta" to="/wholesale">
-          Become a stockist
-        </Link>
+        <AudienceSwitch onSwitch={() => setMenuOpen(false)} />
 
-        <InquiryLink />
+        {mode === "individual" ? (
+          <Link className="button button-primary header-cta" to="/order">
+            Place order
+          </Link>
+        ) : (
+          <Link className="button button-primary header-cta" to="/wholesale">
+            Send an inquiry
+          </Link>
+        )}
+
+        {mode === "individual" ? <OrderLink /> : <InquiryLink />}
 
         <button
           className="menu-toggle"
@@ -89,7 +115,10 @@ export function SiteHeader() {
             </NavLink>
           ))}
         </nav>
-        <p>Wholesale desserts · Bahrain</p>
+        <div className="mobile-switch">
+          <p>Shopping for</p>
+          <AudienceSwitch onSwitch={() => setMenuOpen(false)} />
+        </div>
       </div>
     </header>
   );

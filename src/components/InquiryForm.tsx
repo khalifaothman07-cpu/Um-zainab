@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useInquiry } from "../lib/inquiry";
+import { isPreview } from "../lib/env";
 import { businessTypes, products, whatsappLink } from "../data/site";
 
 type Details = {
@@ -43,6 +44,7 @@ export function InquiryForm() {
 
   function buildMessage(): string {
     return [
+      // Business-inquiry WhatsApp message (individual orders use their own, in Order.tsx).
       "Hello Dessora, new wholesale inquiry from the website:",
       "",
       `Business: ${details.business_name} (${details.business_type})`,
@@ -70,7 +72,7 @@ export function InquiryForm() {
     // required columns carry neutral defaults; everything specific to the
     // inquiry lives in `occasion` (type tag) and `notes`.
     let failed = false;
-    try {
+    if (!isPreview) try {
       const { error } = await supabase.from("orders").insert({
         customer_name: `${details.contact_name} · ${details.business_name}`,
         phone: details.phone,

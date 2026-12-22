@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { Slogan } from "../components/Logo";
 import { ProductCard } from "../components/ProductCard";
 import { SectionHeading } from "../components/SectionHeading";
-import { InquiryCta, WhatsAppLink } from "../components/WhatsAppButton";
+import { InquiryCta, OrderCta, WhatsAppLink } from "../components/WhatsAppButton";
+import { useMode } from "../lib/audience";
 import { featuredSlugs, products, segments } from "../data/site";
 
 const heroPhotos = ["san-sebastian-cheesecake", "blue-velvet-cupcake", "classic-tiramisu"]
@@ -24,6 +25,92 @@ const steps = [
 ];
 
 export function Home() {
+  return useMode() === "individual" ? <IndividualHome /> : <BusinessHome />;
+}
+
+const individualFeatured = ["chocolate-chip-cookie", "fudge-brownie", "san-sebastian-cheesecake", "classic-tiramisu"];
+
+const individualSteps = [
+  {
+    title: "Pick your desserts",
+    copy: "Cookies and brownies by the piece, cheesecakes, cakes and tiramisu by weight.",
+  },
+  {
+    title: "Place your order",
+    copy: "It opens WhatsApp with your order filled in, ready to send to us.",
+  },
+  {
+    title: "Collect or get it delivered",
+    copy: "We confirm the total and time, and you pay by cash or BenefitPay.",
+  },
+];
+
+function IndividualHome() {
+  return (
+    <main id="main-content">
+      <section className="hero">
+        <div className="section-shell hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">Fresh desserts · Bahrain</p>
+            <h1>Baked fresh, made to order.</h1>
+            <p className="hero-lede">
+              Cookies and brownies by the piece, cheesecakes, cakes and tiramisu
+              by weight. Choose what you'd like and place your order on WhatsApp.
+            </p>
+            <div className="button-row">
+              <Link className="button button-primary" to="/products">
+                See the menu <span aria-hidden="true">→</span>
+              </Link>
+              <WhatsAppLink className="button button-ghost" label="Ask us on WhatsApp" />
+            </div>
+          </div>
+          <div className="hero-collage">
+            {["chocolate-chip-cookie", "fudge-brownie", "classic-tiramisu"].map((slug, i) => {
+              const p = products.find((x) => x.slug === slug)!;
+              return (
+                <Link to={`/products/${p.slug}`} className={`hero-photo hero-photo-${i + 1}`} key={p.slug} aria-label={`Order ${p.name}`}>
+                  <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} fetchPriority={i === 0 ? "high" : undefined} />
+                  <span className="hero-photo-label">{p.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-shell section-pad">
+        <SectionHeading
+          eyebrow="Favourites"
+          title="Start with these."
+          copy="Tap any dessert to choose how much you'd like."
+          action={{ href: "/products", label: "See the full menu" }}
+        />
+        <div className="product-grid is-featured">
+          {individualFeatured.map((slug) => {
+            const product = products.find((p) => p.slug === slug)!;
+            return <ProductCard product={product} key={slug} compact />;
+          })}
+        </div>
+      </section>
+
+      <section className="section-shell section-pad">
+        <SectionHeading eyebrow="How it works" title="Three steps to dessert." />
+        <ol className="steps">
+          {individualSteps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <CtaBanner />
+    </main>
+  );
+}
+
+function BusinessHome() {
   return (
     <main id="main-content">
       <section className="hero">
@@ -45,12 +132,12 @@ export function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-collage" aria-hidden="true">
+          <div className="hero-collage">
             {heroPhotos.map((p, i) => (
-              <figure className={`hero-photo hero-photo-${i + 1}`} key={p.slug}>
+              <Link to={`/products/${p.slug}`} className={`hero-photo hero-photo-${i + 1}`} key={p.slug} aria-label={p.name}>
                 <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} fetchPriority={i === 0 ? "high" : undefined} />
-                <figcaption>{p.name}</figcaption>
-              </figure>
+                <span className="hero-photo-label">{p.name}</span>
+              </Link>
             ))}
           </div>
         </div>
@@ -122,6 +209,24 @@ export function Home() {
 }
 
 export function CtaBanner() {
+  const mode = useMode();
+  if (mode === "individual") {
+    return (
+      <section className="cta-banner">
+        <div className="cta-card section-shell">
+          <div>
+            <p className="eyebrow">Order now</p>
+            <h2>Something sweet, soon.</h2>
+            <p>Pick your desserts, place your order and we'll confirm it on WhatsApp.</p>
+          </div>
+          <div className="cta-actions">
+            <OrderCta />
+            <WhatsAppLink />
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="cta-banner">
       <div className="cta-card section-shell">

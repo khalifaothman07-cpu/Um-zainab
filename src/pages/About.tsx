@@ -1,5 +1,6 @@
 import { SectionHeading } from "../components/SectionHeading";
 import { brand } from "../data/site";
+import { useMode } from "../lib/audience";
 import { CtaBanner } from "./Home";
 
 const values = [
@@ -18,6 +19,7 @@ const values = [
 ];
 
 export function About() {
+  const mode = useMode();
   return (
     <main id="main-content">
       <section className="page-hero">
@@ -25,9 +27,9 @@ export function About() {
           <p className="eyebrow">About · Est. {brand.established}</p>
           <h1>{brand.tagline}.</h1>
           <p>
-            Dessora is a Bahraini dessert supplier. We bake for the businesses
-            that serve them, so every café, restaurant and hotel we work with can
-            offer desserts worth talking about.
+            {mode === "individual"
+              ? "Dessora is a Bahraini dessert kitchen. We bake in small batches and make every order fresh, whether it's a box of cookies for tonight or a cheesecake for the weekend."
+              : "Dessora is a Bahraini dessert supplier. We bake for the businesses that serve them, so every café, restaurant and hotel we work with can offer desserts worth talking about."}
           </p>
         </div>
       </section>
