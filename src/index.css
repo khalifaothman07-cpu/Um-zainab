@@ -676,6 +676,10 @@ a.shortlist-button { display: inline-flex; gap: 0.4rem; }
 .trade-row input { min-height: 42px; padding: 0.3rem 0.6rem; border: 2px solid var(--line); border-radius: 10px; font-size: 16px; }
 @media (max-width: 700px) { .trade-row { grid-template-columns: 1fr 1fr; } .trade-row strong { grid-column: span 2; } }
 
+.pay-box { display: grid; gap: 0.5rem; width: 100%; margin-top: 0.6rem; padding: 1.1rem 1.2rem; border: 2px solid var(--maroon); border-radius: 18px; background: var(--sky-pale); }
+.pay-box h4 { margin: 0; color: var(--maroon); font-size: 1.1rem; }
+.pay-box p { margin: 0; color: var(--ink); }
+
 /* ---------- Instagram ---------- */
 .instagram-band { background: var(--butter); border-top: 2px solid var(--maroon); }
 .instagram-band h2 a { color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }

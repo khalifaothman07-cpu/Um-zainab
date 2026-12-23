@@ -13,7 +13,7 @@ import {
   mixedBoxSlug,
   otherAreaLabel,
 } from "../data/prices";
-import { asset, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
+import { asset, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
 import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
@@ -62,6 +62,7 @@ export function Order() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [saveFailed, setSaveFailed] = useState(false);
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
+  const [paid, setPaid] = useState<{ method: Details["payment"]; amount: number | null } | null>(null);
   const { available, session, profile, saveProfile } = useAuth();
   const [saveToAccount, setSaveToAccount] = useState(true);
   const minDate = earliestOrderDate();
@@ -190,9 +191,13 @@ export function Order() {
     // The WhatsApp message carries the whole order either way, so a failed
     // save never loses it.
     setSaveFailed(failed);
-    setWhatsappHref(whatsappLink(message));
+    const href = whatsappLink(message);
+    setWhatsappHref(href);
+    setPaid({ method: details.payment, amount: hasUnpriced || extrasUnknown ? null : total });
     setStatus("success");
     if (!failed) clear();
+    // Straight into WhatsApp with the order filled in: one tap, not two.
+    if (!isPreview) window.location.assign(href);
   }
 
   if (status === "success") {
@@ -200,19 +205,33 @@ export function Order() {
       <main id="main-content">
         <section className="section-shell section-pad order-page">
           <div className="inquiry-success">
-            <p className="eyebrow">{saveFailed ? "One more step" : "Almost done"}</p>
-            <h3>Send your order on WhatsApp.</h3>
+            <p className="eyebrow">Almost done</p>
+            <h3>Tap Send in WhatsApp.</h3>
             <p>
               {saveFailed
-                ? "We couldn't save your order on our side just now. Tap below to send it straight to us on WhatsApp."
-                : "Tap below to send your order to us on WhatsApp. We'll confirm the total, the time and how to pay."}
+                ? "We couldn't save your order on our side just now, so the WhatsApp message is your order. Tap Send there."
+                : "We've opened WhatsApp with your order filled in. Tap Send there and we'll confirm the time."}
             </p>
+            <p className="field-hint">WhatsApp didn't open?</p>
             {whatsappHref ? (
               <a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
                 Send order on WhatsApp <span aria-hidden="true">↗</span>
               </a>
             ) : null}
             <p className="field-hint">Or message us directly on {whatsappNumberDisplay}.</p>
+            {paid?.method === "benefitpay" && benefitPayNumber ? (
+              <div className="pay-box">
+                <h4>Pay with BenefitPay</h4>
+                <p>
+                  <span>Send</span> <strong>{paid.amount === null ? "the amount we confirm" : formatBD(paid.amount)}</strong> <span>to</span>{" "}
+                  <strong>{benefitPayNumber}</strong>
+                </p>
+                <div className="button-row">
+                  <CopyButton text={benefitPayNumber} label="Copy number" />
+                  {paid.amount !== null ? <CopyButton text={paid.amount.toFixed(3)} label="Copy amount" /> : null}
+                </div>
+              </div>
+            ) : null}
             <p className="field-hint">
               Enjoyed it? Tag us on Instagram <a href={instagramUrl} target="_blank" rel="noopener noreferrer">@{instagramHandle}</a>.
             </p>
@@ -460,5 +479,26 @@ export function Order() {
         </aside>
       </section>
     </main>
+  );
+}
+
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className="shortlist-button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setDone(true);
+          setTimeout(() => setDone(false), 1500);
+        } catch {
+          // clipboard blocked: the number is on screen to copy by hand
+        }
+      }}
+    >
+      {done ? "✓ Copied" : label}
+    </button>
   );
 }

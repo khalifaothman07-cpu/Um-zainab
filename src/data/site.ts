@@ -6,6 +6,10 @@ export const brand = {
   cr: "750909340",
 };
 
+// BenefitPay mobile number customers send payment to (e.g. "+973 3XXX XXXX").
+// null hides the "pay with BenefitPay" box after ordering.
+export const benefitPayNumber: string | null = null;
+
 export const whatsappNumberDisplay = "+973 3946 8111";
 export const whatsappUrl = "https://wa.me/97339468111";
 export const instagramHandle = "dessora_bh";

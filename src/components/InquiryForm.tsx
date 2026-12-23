@@ -152,25 +152,29 @@ export function InquiryForm() {
     // A failed save shouldn't lose the lead: the WhatsApp hand-off carries the
     // full inquiry either way.
     setSaveFailed(failed);
-    setWhatsappHref(whatsappLink(message));
+    const href = whatsappLink(message);
+    setWhatsappHref(href);
     setStatus("success");
     if (!failed) {
       clear();
       if (!session) setDetails(initialDetails);
       else setDetails((d) => ({ ...d, start_date: "", notes: "", tasting: false }));
     }
+    // Straight into WhatsApp with the inquiry filled in: one tap, not two.
+    if (!isPreview) window.location.assign(href);
   }
 
   if (status === "success") {
     return (
       <div className="inquiry-success">
-        <p className="eyebrow">{saveFailed ? "One more step" : "Inquiry received"}</p>
-        <h3>{saveFailed ? "Send it to us on WhatsApp." : "Thank you, we'll be in touch."}</h3>
+        <p className="eyebrow">Almost done</p>
+        <h3>Tap Send in WhatsApp.</h3>
         <p>
           {saveFailed
-            ? "We couldn't save your inquiry on our side just now. Tap below to send the same details straight to our team on WhatsApp."
-            : "Our team will come back to you with pricing, minimums and a delivery schedule. For a faster reply, send the same details on WhatsApp too."}
+            ? "We couldn't save your inquiry on our side just now, so the WhatsApp message is your inquiry. Tap Send there."
+            : "We've opened WhatsApp with your inquiry filled in. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule."}
         </p>
+        <p className="field-hint">WhatsApp didn't open?</p>
         {whatsappHref ? (
           <a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
             Send on WhatsApp <span aria-hidden="true">↗</span>
