@@ -13,7 +13,7 @@ import {
   mixedBoxSlug,
   otherAreaLabel,
 } from "../data/prices";
-import { asset, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
+import { asset, benefitPayIban, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
 import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
@@ -219,15 +219,21 @@ export function Order() {
               </a>
             ) : null}
             <p className="field-hint">Or message us directly on {whatsappNumberDisplay}.</p>
-            {paid?.method === "benefitpay" && benefitPayNumber ? (
+            {paid?.method === "benefitpay" && (benefitPayNumber || benefitPayIban) ? (
               <div className="pay-box">
                 <h4>Pay with BenefitPay</h4>
                 <p>
                   <span>Send</span> <strong>{paid.amount === null ? "the amount we confirm" : formatBD(paid.amount)}</strong> <span>to</span>{" "}
-                  <strong>{benefitPayNumber}</strong>
+                  <strong>{benefitPayNumber ?? benefitPayIban}</strong>
                 </p>
+                {benefitPayNumber && benefitPayIban ? (
+                  <p>
+                    <span>or IBAN</span> <strong>{benefitPayIban}</strong>
+                  </p>
+                ) : null}
                 <div className="button-row">
-                  <CopyButton text={benefitPayNumber} label="Copy number" />
+                  {benefitPayNumber ? <CopyButton text={benefitPayNumber} label="Copy number" /> : null}
+                  {benefitPayIban ? <CopyButton text={benefitPayIban.replace(/\s/g, "")} label="Copy IBAN" /> : null}
                   {paid.amount !== null ? <CopyButton text={paid.amount.toFixed(3)} label="Copy amount" /> : null}
                 </div>
               </div>

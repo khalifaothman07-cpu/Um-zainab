@@ -516,6 +516,8 @@ export const ar: Record<string, string> = {
   "the amount we confirm": "المبلغ الذي نؤكده",
   "Copy number": "انسخ الرقم",
   "Copy amount": "انسخ المبلغ",
+  "Copy IBAN": "انسخ الآيبان",
+  "or IBAN": "أو الآيبان",
   "✓ Copied": "✓ تم النسخ",
 
   // ---- arrows flip in Arabic ----
