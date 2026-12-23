@@ -545,6 +545,10 @@ export const ar: Record<string, string> = {
   ", depending on your area": " حسب منطقتك",
   ", free over": "، ومجاني للطلبات فوق",
 
+  // ---- allergens ----
+  "Gluten (wheat), Eggs, Milk": "الغلوتين (القمح)، البيض، الحليب",
+  "Gluten (wheat), Eggs, Milk, Tree nuts (walnuts)": "الغلوتين (القمح)، البيض، الحليب، المكسرات (الجوز)",
+
   // ---- one-tap WhatsApp & BenefitPay ----
   "Order sent to WhatsApp": "أُرسل طلبك إلى واتساب",
   "Inquiry sent to WhatsApp": "أُرسل استفسارك إلى واتساب",

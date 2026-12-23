@@ -15,16 +15,21 @@ export type ProductDetails = {
 
 const empty = (): ProductDetails => ({ allergens: null, portion: null, shelfLife: null, storage: null });
 
+// Every dessert uses the same base ingredients (flour, eggs, butter, milk,
+// sugar, chocolate…), from the owner's ingredient sheet, Dec 23.
+const baseAllergens = ["Gluten (wheat)", "Eggs", "Milk"];
+const withBase = (extra: string[] = []): ProductDetails => ({ ...empty(), allergens: [...baseAllergens, ...extra] });
+
 export const productDetails: Record<string, ProductDetails> = {
-  "blueberry-cheesecake": empty(),
-  "san-sebastian-cheesecake": empty(),
-  "chocolate-cupcake": empty(),
-  "blue-velvet-cupcake": empty(),
-  "carrot-walnut-cake": empty(),
-  "fudge-brownie": empty(),
-  "chocolate-chip-cookie": empty(),
-  "cream-puff-pastry": empty(),
-  "classic-tiramisu": empty(),
+  "blueberry-cheesecake": withBase(),
+  "san-sebastian-cheesecake": withBase(),
+  "chocolate-cupcake": withBase(),
+  "blue-velvet-cupcake": withBase(),
+  "carrot-walnut-cake": withBase(["Tree nuts (walnuts)"]),
+  "fudge-brownie": withBase(),
+  "chocolate-chip-cookie": withBase(),
+  "cream-puff-pastry": withBase(),
+  "classic-tiramisu": withBase(),
 };
 
 export function detailsFor(slug: string): ProductDetails {
