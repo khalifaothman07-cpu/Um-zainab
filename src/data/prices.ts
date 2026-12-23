@@ -85,24 +85,30 @@ export function unitWord(slug: string): string {
 // delivery_fees table in Supabase, which works out the fee on each order.
 export const freeDeliveryOver: number | null = 15;
 export const deliveryRings: { fee: number; areas: string[] }[] = [
-  { fee: 0.5, areas: ["Riffa"] },
-  { fee: 1, areas: ["Isa Town", "A'ali", "Awali", "Hamad Town", "Sanad", "Askar"] },
-  { fee: 1.5, areas: ["Tubli", "Sitra", "Salmabad", "Jaw", "Zallaq", "Buri"] },
+  { fee: 0.5, areas: ["East Riffa", "West Riffa", "Riffa Views", "Bukuwara", "Hajiyat", "Al Hunainiyah"] },
+  {
+    fee: 1,
+    areas: ["Isa Town", "A'ali", "Awali", "Hamad Town", "Sanad", "Askar", "Eker", "Nuwaidrat", "Ma'ameer", "Jurdab", "Salmabad"],
+  },
+  { fee: 1.5, areas: ["Tubli", "Sitra", "Jaw", "Zallaq", "Sakhir", "Buri", "Dar Kulaib", "Shahrakan", "Jid Ali", "Kawarah"] },
   {
     fee: 2,
-    areas: ["Manama", "Adliya", "Juffair", "Seef", "Sanabis", "Saar", "Janabiya", "Budaiya", "Muharraq", "Hidd", "Busaiteen"],
+    areas: [
+      "Manama", "Adliya", "Juffair", "Seef", "Hoora", "Gudaibiya", "Zinj", "Mahooz", "Umm Al Hassam", "Gufool",
+      "Salmaniya", "Bilad Al Qadeem", "Sanabis", "Jidhafs", "Karbabad", "Karranah", "Saar", "Janabiya", "Budaiya",
+      "Barbar", "Bani Jamra", "Diraz", "Hamala", "Muharraq", "Arad", "Hidd", "Busaiteen",
+    ],
   },
-  { fee: 2.5, areas: ["Diyar Al Muharraq", "Durrat Al Bahrain", "Amwaj", "Galali"] },
+  { fee: 2.5, areas: ["Diyar Al Muharraq", "Durrat Al Bahrain", "Amwaj", "Galali", "Samaheej", "Al Dair", "Dilmunia"] },
 ];
-export const deliveryAreas: { area: string; fee: number }[] = deliveryRings.flatMap((r) =>
-  r.areas.map((area) => ({ area, fee: r.fee })),
-);
+/** Every area, A to Z, for the checkout list. */
+export const deliveryAreas: { area: string; fee: number }[] = deliveryRings
+  .flatMap((r) => r.areas.map((area) => ({ area, fee: r.fee })))
+  .sort((a, b) => a.area.localeCompare(b.area));
 export const lowestDeliveryFee = Math.min(...deliveryRings.map((r) => r.fee));
-export const otherAreaLabel = "Other area";
 
-/** null for "Other area" (confirmed on WhatsApp). */
+/** null until an area is picked. */
 export function deliveryFeeFor(area: string, dessertsTotal: number, allPriced: boolean): number | null {
-  if (area === otherAreaLabel) return null;
   const fee = deliveryAreas.find((a) => a.area === area)?.fee;
   if (fee === undefined) return null;
   if (allPriced && freeDeliveryOver !== null && dessertsTotal >= freeDeliveryOver) return 0;

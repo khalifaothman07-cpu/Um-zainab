@@ -42,7 +42,7 @@ const individualSteps = [
   },
   {
     title: "Collect or get it delivered",
-    copy: "We confirm the total and time, and you pay by cash or BenefitPay.",
+    copy: "We confirm the time, and you pay by cash or BenefitPay.",
   },
 ];
 

@@ -11,7 +11,6 @@ import {
   lowestDeliveryFee,
   individualMinimumOrderBD,
   mixedBoxSlug,
-  otherAreaLabel,
 } from "../data/prices";
 import { asset, benefitPayIban, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
@@ -260,7 +259,7 @@ export function Order() {
           <h1>Ready when you are.</h1>
           <p>
             Check your desserts, add your details and place your order. It opens
-            WhatsApp with everything filled in, and we confirm the total and time
+            WhatsApp with everything filled in, and we confirm the time
             there. We take cash and BenefitPay.
           </p>
         </div>
@@ -321,7 +320,7 @@ export function Order() {
                 {details.method === "delivery" ? (
                   <div>
                     <dt>Delivery{details.area ? ` to ${details.area}` : ""}</dt>
-                    <dd>{deliveryFee === null ? "Confirmed on WhatsApp" : formatBD(deliveryFee)}</dd>
+                    <dd>{deliveryFee === null ? "Choose your area" : formatBD(deliveryFee)}</dd>
                   </div>
                 ) : null}
                 {details.isGift && details.giftBox ? (
@@ -396,7 +395,6 @@ export function Order() {
                           {a.area} · {formatBD(a.fee)}
                         </option>
                       ))}
-                      <option value={otherAreaLabel}>{otherAreaLabel}</option>
                     </select>
                   </label>
                   <label>
@@ -479,7 +477,7 @@ export function Order() {
         <aside className="essentials">
           <article>
             <h3>How it works</h3>
-            <p>Place your order here and it opens WhatsApp with everything filled in. We reply to confirm the total and time.</p>
+            <p>Place your order here and it opens WhatsApp with everything filled in. We reply to confirm the time.</p>
           </article>
           <article>
             <h3>Pay your way</h3>
