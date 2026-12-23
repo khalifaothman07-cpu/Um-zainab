@@ -2,6 +2,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, formatBD, type Order } from "../lib/supabase";
 import { BusinessAccounts, TradePricesEditor } from "../components/AdminExtras";
+import { useNavigate } from "react-router-dom";
+import { isPreview } from "../lib/env";
+import { sampleOrders } from "../data/adminSample";
 
 type OrderItemRow = {
   id: string;
@@ -11,6 +14,15 @@ type OrderItemRow = {
   unit_price_bd: number;
   line_total_bd: number;
   selected_options: { group: string; label: string; price_delta_bd: number }[];
+};
+
+const STATUS_LABELS: Record<Order["order_status"], string> = {
+  new: "New",
+  confirmed: "Confirmed",
+  preparing: "Preparing",
+  ready: "Ready",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
 };
 
 const ORDER_STATUSES: Order["order_status"][] = [
@@ -23,6 +35,17 @@ const ORDER_STATUSES: Order["order_status"][] = [
 ];
 
 export function Admin() {
+  if (isPreview) {
+    return (
+      <main id="main-content" className="admin-page">
+        <OrderDashboard />
+      </main>
+    );
+  }
+  return <LiveAdmin />;
+}
+
+function LiveAdmin() {
   const [session, setSession] = useState<Session | null>(null);
   const [loadingSession, setLoadingSession] = useState(true);
 
@@ -123,12 +146,17 @@ function LoginForm() {
 
 function OrderDashboard() {
   const [view, setView] = useState<"orders" | "businesses" | "prices">("orders");
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<Order[]>(isPreview ? sampleOrders : []);
   const [itemsByOrder, setItemsByOrder] = useState<Record<string, OrderItemRow[]>>({});
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isPreview);
   const [filter, setFilter] = useState<"all" | Order["order_status"]>("all");
 
   async function loadOrders() {
+    if (isPreview) {
+      setOrders(sampleOrders);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const { data, error } = await supabase
       .from("orders")
@@ -152,6 +180,7 @@ function OrderDashboard() {
 
   useEffect(() => {
     loadOrders();
+    if (isPreview) return;
     const channel = supabase
       .channel("orders-changes")
       .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => {
@@ -165,9 +194,11 @@ function OrderDashboard() {
 
   async function updateOrder(id: string, patch: Partial<Order>) {
     setOrders((current) => current.map((o) => (o.id === id ? { ...o, ...patch } : o)));
+    if (isPreview) return;
     await supabase.from("orders").update(patch).eq("id", id);
   }
 
+  const navigate = useNavigate();
   const visibleOrders = filter === "all" ? orders : orders.filter((o) => o.order_status === filter);
 
   return (
@@ -180,11 +211,17 @@ function OrderDashboard() {
         <button
           type="button"
           className="text-link"
-          onClick={() => supabase.auth.signOut()}
+          onClick={() => (isPreview ? navigate("/") : void supabase.auth.signOut())}
         >
-          Sign out
+          {isPreview ? "Back to the site" : "Sign out"}
         </button>
       </div>
+
+      {isPreview ? (
+        <p className="admin-sample-note">
+          Sample orders for the preview. The names and amounts are made up, and changes here aren't saved.
+        </p>
+      ) : null}
 
       <div className="admin-filter-row admin-views">
         <button className={view === "orders" ? "is-active" : ""} onClick={() => setView("orders")}>
@@ -216,7 +253,7 @@ function OrderDashboard() {
             className={filter === status ? "is-active" : ""}
             onClick={() => setFilter(status)}
           >
-            {status} ({orders.filter((o) => o.order_status === status).length})
+            {STATUS_LABELS[status]} ({orders.filter((o) => o.order_status === status).length})
           </button>
         ))}
       </div>
@@ -233,12 +270,19 @@ function OrderDashboard() {
                 <div>
                   <h3>{order.customer_name}</h3>
                   <p className="admin-order-meta">
-                    {order.phone} · {new Date(order.created_at).toLocaleString()}
+                    {order.phone} · {new Date(order.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                   </p>
                 </div>
-                <span className={`admin-status-pill status-${order.order_status}`}>
-                  {order.order_status}
-                </span>
+                <div className="admin-pills">
+                  {order.account_type ? (
+                    <span className={`admin-kind-pill kind-${order.account_type}`}>
+                      {order.account_type === "business" ? "Business" : "Individual"}
+                    </span>
+                  ) : null}
+                  <span className={`admin-status-pill status-${order.order_status}`}>
+                    {STATUS_LABELS[order.order_status]}
+                  </span>
+                </div>
               </div>
 
               <dl className="admin-order-details">
@@ -267,41 +311,42 @@ function OrderDashboard() {
                 )}
                 {order.subtotal_bd != null ? (
                   <div>
-                    <dt>Order total</dt>
+                    <dt>Total</dt>
                     <dd>
-                      {formatBD(order.subtotal_bd)} + {formatBD(order.delivery_fee_bd)} delivery ={" "}
+                      {order.delivery_method === "pickup"
+                        ? null
+                        : `${formatBD(order.subtotal_bd)} + ${order.delivery_fee_bd ? `${formatBD(order.delivery_fee_bd)} delivery` : "free delivery"} = `}
                       <strong>{formatBD(order.total_bd ?? order.subtotal_bd)}</strong>
                     </dd>
                   </div>
                 ) : null}
                 {order.occasion ? (
                   <div>
-                    <dt>Occasion</dt>
+                    <dt>Type</dt>
                     <dd>{order.occasion}</dd>
                   </div>
                 ) : null}
                 {order.needed_by ? (
                   <div>
-                    <dt>Needed by</dt>
-                    <dd>{order.needed_by}</dd>
+                    <dt>Needed on</dt>
+                    <dd>{new Date(`${order.needed_by}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</dd>
                   </div>
                 ) : null}
                 <div>
-                  <dt>Fulfillment</dt>
-                  <dd>
-                    {order.delivery_method}
-                    {order.delivery_address ? ` — ${order.delivery_address}` : ""}
-                  </dd>
+                  <dt>{order.delivery_method === "pickup" ? "Pickup" : "Delivery"}</dt>
+                  <dd>{order.delivery_method === "pickup" ? "Collecting from us" : order.delivery_address || "Address on WhatsApp"}</dd>
                 </div>
+                {order.account_type !== "business" ? (
                 <div>
                   <dt>Payment</dt>
                   <dd>
-                    {order.payment_method} ·{" "}
+                    {order.payment_method === "benefitpay" ? "BenefitPay" : "Cash"} ·{" "}
                     <span className={`payment-pill status-${order.payment_status}`}>
-                      {order.payment_status}
+                      {order.payment_status === "confirmed" ? "Paid" : "Not paid yet"}
                     </span>
                   </dd>
                 </div>
+                ) : null}
                 {order.notes ? (
                   <div>
                     <dt>Notes</dt>
@@ -323,7 +368,7 @@ function OrderDashboard() {
                   >
                     {ORDER_STATUSES.map((status) => (
                       <option key={status} value={status}>
-                        {status}
+                        {STATUS_LABELS[status]}
                       </option>
                     ))}
                   </select>
@@ -338,12 +383,13 @@ function OrderDashboard() {
                       })
                     }
                   >
-                    <option value="pending">Pending</option>
-                    <option value="confirmed">Confirmed</option>
+                    <option value="pending">Not paid yet</option>
+                    <option value="confirmed">Paid</option>
                   </select>
                 </label>
+                {order.account_type === "business" ? (
                 <label>
-                  <span>Quoted amount (BD)</span>
+                  <span>Quote (BD)</span>
                   <input
                     type="number"
                     step="0.001"
@@ -355,6 +401,7 @@ function OrderDashboard() {
                     }
                   />
                 </label>
+                ) : null}
               </div>
             </article>
           ))}

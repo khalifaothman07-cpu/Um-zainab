@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { products } from "../data/site";
 import { supabase } from "../lib/supabase";
+import { isPreview } from "../lib/env";
+import { sampleApproved, sampleBusinesses } from "../data/adminSample";
 
 type BusinessRow = {
   id: string;
@@ -19,6 +21,12 @@ export function BusinessAccounts() {
   const [loading, setLoading] = useState(true);
 
   async function load() {
+    if (isPreview) {
+      setRows(sampleBusinesses);
+      setApproved((a) => (a.size ? a : new Set(sampleApproved)));
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const [{ data: profiles }, { data: approvals }] = await Promise.all([
       supabase.from("customer_profiles").select("id, business_name, full_name, phone, email, business_type, location").eq("account_type", "business"),
@@ -34,6 +42,15 @@ export function BusinessAccounts() {
   }, []);
 
   async function setApproval(id: string, on: boolean) {
+    if (isPreview) {
+      setApproved((a) => {
+        const next = new Set(a);
+        if (on) next.add(id);
+        else next.delete(id);
+        return next;
+      });
+      return;
+    }
     if (on) await supabase.from("approved_businesses").insert({ user_id: id });
     else await supabase.from("approved_businesses").delete().eq("user_id", id);
     await load();
@@ -55,7 +72,7 @@ export function BusinessAccounts() {
                   {[b.full_name, b.phone, b.email, b.business_type, b.location].filter(Boolean).join(" · ")}
                 </p>
               </div>
-              <span className={`admin-status-pill ${on ? "status-confirmed" : "status-new"}`}>{on ? "approved" : "not approved"}</span>
+              <span className={`admin-status-pill ${on ? "status-confirmed" : "status-new"}`}>{on ? "Approved" : "Not approved"}</span>
             </div>
             <div className="admin-order-actions">
               <button type="button" className="button button-primary" onClick={() => void setApproval(b.id, !on)}>
@@ -77,6 +94,13 @@ export function TradePricesEditor() {
   const [status, setStatus] = useState<"loading" | "idle" | "saving" | "saved" | "error">("loading");
 
   useEffect(() => {
+    if (isPreview) {
+      const map: Record<string, PriceRow> = {};
+      for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: "per piece", min_qty: "" };
+      setRows(map);
+      setStatus("idle");
+      return;
+    }
     supabase
       .from("trade_prices")
       .select("slug, price_bd, unit_label, min_qty")
@@ -97,6 +121,10 @@ export function TradePricesEditor() {
   };
 
   async function save() {
+    if (isPreview) {
+      setStatus("saved");
+      return;
+    }
     setStatus("saving");
     const filled = Object.values(rows).filter((r) => r.price_bd.trim() !== "");
     const empty = Object.values(rows).filter((r) => r.price_bd.trim() === "").map((r) => r.slug);

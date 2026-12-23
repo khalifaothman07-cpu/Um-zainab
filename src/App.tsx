@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { AudienceProvider, useAudience, useMode } from "./lib/audience";
 import { InquiryProvider } from "./lib/inquiry";
@@ -82,7 +82,18 @@ function AccountAudienceSync() {
 }
 
 function PreviewBanner() {
-  return isPreview ? <p className="preview-banner">Preview only. Orders here go to the real WhatsApp number, so send a test only if you mean to.</p> : null;
+  const navigate = useNavigate();
+  const location = useLocation();
+  if (!isPreview) return null;
+  const onAdmin = location.pathname === "/admin";
+  return (
+    <p className="preview-banner">
+      <span>Preview only. Orders here go to the real WhatsApp number, so send a test only if you mean to.</span>{" "}
+      <button type="button" className="preview-banner-link" onClick={() => navigate(onAdmin ? "/" : "/admin")}>
+        {onAdmin ? "Back to the site" : "See the admin view"}
+      </button>
+    </p>
+  );
 }
 
 function Shell() {
