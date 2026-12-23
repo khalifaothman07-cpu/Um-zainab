@@ -80,7 +80,7 @@ export function Products() {
         </div>
         <p className="range-note">
           {mode === "individual"
-            ? "Planning a party or a gift? Add a note to your order, or ask us on WhatsApp."
+            ? "Planning a party? Add a note to your order, or ask us on WhatsApp."
             : "Need something that isn't listed, such as custom flavours, event sizes or branded packaging? Mention it in your inquiry."}
         </p>
         {mode === "business" ? (

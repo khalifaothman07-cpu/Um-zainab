@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { useInquiry } from "../lib/inquiry";
 import { isPreview } from "../lib/env";
+import { openWhatsApp } from "../lib/whatsapp";
 import { useAuth } from "../lib/auth";
 import { useTrade } from "../lib/trade";
 import { formatBD } from "../data/prices";
@@ -103,6 +104,9 @@ export function InquiryForm() {
     event.preventDefault();
     setStatus("submitting");
     const message = buildMessage();
+    const href = whatsappLink(message);
+    // One tap: WhatsApp opens from the Send tap itself, before the save.
+    const opened = openWhatsApp(href);
 
     if (session && saveToAccount) {
       void saveProfile({
@@ -152,7 +156,6 @@ export function InquiryForm() {
     // A failed save shouldn't lose the lead: the WhatsApp hand-off carries the
     // full inquiry either way.
     setSaveFailed(failed);
-    const href = whatsappLink(message);
     setWhatsappHref(href);
     setStatus("success");
     if (!failed) {
@@ -160,25 +163,23 @@ export function InquiryForm() {
       if (!session) setDetails(initialDetails);
       else setDetails((d) => ({ ...d, start_date: "", notes: "", tasting: false }));
     }
-    // Straight into WhatsApp with the inquiry filled in: one tap, not two.
-    if (!isPreview) window.location.assign(href);
+    // If the browser blocked the new tab, go to WhatsApp in this one instead.
+    if (!opened && !isPreview) window.location.assign(href);
   }
 
   if (status === "success") {
     return (
       <div className="inquiry-success">
-        <p className="eyebrow">Almost done</p>
-        <h3>Tap Send in WhatsApp.</h3>
-        <p>
-          {saveFailed
-            ? "We couldn't save your inquiry on our side just now, so the WhatsApp message is your inquiry. Tap Send there."
-            : "We've opened WhatsApp with your inquiry filled in. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule."}
-        </p>
-        <p className="field-hint">WhatsApp didn't open?</p>
+        <p className="eyebrow">Inquiry sent to WhatsApp</p>
+        <h3>Thank you, we'll be in touch.</h3>
+        <p>Your inquiry is in WhatsApp, ready to send. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule.</p>
         {whatsappHref ? (
-          <a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-            Send on WhatsApp <span aria-hidden="true">↗</span>
-          </a>
+          <p className="field-hint">
+            <span>WhatsApp didn't open?</span>{" "}
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              Open it again
+            </a>
+          </p>
         ) : null}
         <button type="button" className="text-link" onClick={() => setStatus("idle")}>
           {saveFailed ? "Back to the form" : "Send another inquiry"}

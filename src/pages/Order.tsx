@@ -7,13 +7,13 @@ import {
   earliestOrderDate,
   formatBD,
   freeDeliveryOver,
-  giftBoxPrice,
   lowestDeliveryFee,
   individualMinimumOrderBD,
   mixedBoxSlug,
 } from "../data/prices";
 import { asset, benefitPayIban, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
+import { openWhatsApp } from "../lib/whatsapp";
 import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -27,11 +27,6 @@ type Details = {
   date: string;
   payment: "cash" | "benefitpay";
   notes: string;
-  isGift: boolean;
-  giftBox: boolean;
-  giftMessage: string;
-  recipientName: string;
-  recipientPhone: string;
 };
 
 const initialDetails: Details = {
@@ -43,11 +38,6 @@ const initialDetails: Details = {
   date: "",
   payment: "cash",
   notes: "",
-  isGift: false,
-  giftBox: false,
-  giftMessage: "",
-  recipientName: "",
-  recipientPhone: "",
 };
 
 function lineImage(slug: string) {
@@ -59,7 +49,6 @@ export function Order() {
   const { lines, setQuantity, remove, clear, subtotal, hasUnpriced } = useOrder();
   const [details, setDetails] = useState<Details>(initialDetails);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
-  const [saveFailed, setSaveFailed] = useState(false);
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
   const [paid, setPaid] = useState<{ method: Details["payment"]; amount: number | null } | null>(null);
   const { available, session, profile, saveProfile } = useAuth();
@@ -85,9 +74,8 @@ export function Order() {
 
   const belowMinimum = lines.length > 0 && !hasUnpriced && subtotal < individualMinimumOrderBD;
   const deliveryFee = details.method === "delivery" ? (details.area ? deliveryFeeFor(details.area, subtotal, !hasUnpriced) : null) : 0;
-  const giftFee = details.isGift && details.giftBox ? giftBoxPrice : 0;
-  const extrasUnknown = deliveryFee === null || giftFee === null;
-  const total = subtotal + (deliveryFee ?? 0) + (giftFee ?? 0);
+  const extrasUnknown = deliveryFee === null;
+  const total = subtotal + (deliveryFee ?? 0);
 
   function update<K extends keyof Details>(key: K, value: Details[K]) {
     setDetails((current) => ({ ...current, [key]: value }));
@@ -105,7 +93,6 @@ export function Order() {
     if (hasUnpriced) return "Total: to be confirmed";
     const pending: string[] = [];
     if (details.method === "delivery" && deliveryFee === null) pending.push("delivery fee");
-    if (details.isGift && details.giftBox && giftFee === null) pending.push("gift box");
     return `Total: ${formatBD(total)}${pending.length ? ` + ${pending.join(" and ")} to confirm` : ""}`;
   }
 
@@ -127,10 +114,6 @@ export function Order() {
       where,
       details.date ? `Needed on: ${details.date}` : null,
       `Payment: ${details.payment === "cash" ? "Cash" : "BenefitPay"}`,
-      details.isGift ? "" : null,
-      details.isGift ? `🎁 This is a gift${details.giftBox ? ", in a gift box" : ""}` : null,
-      details.isGift && details.recipientName ? `For: ${details.recipientName}${details.recipientPhone ? ` (${details.recipientPhone})` : ""}` : null,
-      details.isGift && details.giftMessage ? `Card message: ${details.giftMessage}` : null,
       details.notes ? "" : null,
       details.notes ? `Notes: ${details.notes}` : null,
     ]
@@ -143,6 +126,9 @@ export function Order() {
     if (!lines.length || belowMinimum) return;
     setStatus("submitting");
     const message = buildMessage();
+    const href = whatsappLink(message);
+    // One tap: WhatsApp opens from the Place order tap itself, before the save.
+    const opened = openWhatsApp(href);
 
     if (session && saveToAccount) {
       void saveProfile({
@@ -165,14 +151,11 @@ export function Order() {
           delivery_address: details.method === "delivery" ? [details.area, details.address].filter(Boolean).join(", ") || null : null,
           order_type: "menu_item",
           items_requested: itemLines().join("\n"),
-          occasion: details.isGift ? "Individual order · gift" : "Individual order",
+          occasion: "Individual order",
           needed_by: details.date || null,
           notes:
             [
               totalLine(),
-              details.isGift
-                ? `Gift${details.giftBox ? " (gift box)" : ""}${details.recipientName ? ` for ${details.recipientName}` : ""}${details.recipientPhone ? ` (${details.recipientPhone})` : ""}${details.giftMessage ? ` · card: ${details.giftMessage}` : ""}`
-                : null,
               details.notes || null,
             ]
               .filter(Boolean)
@@ -191,14 +174,12 @@ export function Order() {
 
     // The WhatsApp message carries the whole order either way, so a failed
     // save never loses it.
-    setSaveFailed(failed);
-    const href = whatsappLink(message);
     setWhatsappHref(href);
     setPaid({ method: details.payment, amount: hasUnpriced || extrasUnknown ? null : total });
     setStatus("success");
     if (!failed) clear();
-    // Straight into WhatsApp with the order filled in: one tap, not two.
-    if (!isPreview) window.location.assign(href);
+    // If the browser blocked the new tab, go to WhatsApp in this one instead.
+    if (!opened && !isPreview) window.location.assign(href);
   }
 
   if (status === "success") {
@@ -206,20 +187,17 @@ export function Order() {
       <main id="main-content">
         <section className="section-shell section-pad order-page">
           <div className="inquiry-success">
-            <p className="eyebrow">Almost done</p>
-            <h3>Tap Send in WhatsApp.</h3>
-            <p>
-              {saveFailed
-                ? "We couldn't save your order on our side just now, so the WhatsApp message is your order. Tap Send there."
-                : "We've opened WhatsApp with your order filled in. Tap Send there and we'll confirm the time."}
-            </p>
-            <p className="field-hint">WhatsApp didn't open?</p>
+            <p className="eyebrow">Order sent to WhatsApp</p>
+            <h3>Thank you, we'll be in touch.</h3>
+            <p>Your order is in WhatsApp, ready to send. Tap Send there and we'll confirm the time.</p>
             {whatsappHref ? (
-              <a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                Send order on WhatsApp <span aria-hidden="true">↗</span>
-              </a>
+              <p className="field-hint">
+                <span>WhatsApp didn't open?</span>{" "}
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                  Open it again
+                </a>
+              </p>
             ) : null}
-            <p className="field-hint">Or message us directly on {whatsappNumberDisplay}.</p>
             {paid?.method === "benefitpay" && (benefitPayNumber || benefitPayIban) ? (
               <div className="pay-box">
                 <h4>Pay with BenefitPay</h4>
@@ -323,12 +301,6 @@ export function Order() {
                     <dd>{deliveryFee === null ? "Choose your area" : formatBD(deliveryFee)}</dd>
                   </div>
                 ) : null}
-                {details.isGift && details.giftBox ? (
-                  <div>
-                    <dt>Gift box</dt>
-                    <dd>{giftFee === null ? "Confirmed on WhatsApp" : formatBD(giftFee)}</dd>
-                  </div>
-                ) : null}
               </dl>
               <p className="order-total">
                 <span>{hasUnpriced || extrasUnknown ? "Estimated total" : "Total"}</span>
@@ -417,33 +389,6 @@ export function Order() {
                 </select>
               </label>
 
-              <label className="save-details span-2">
-                <input type="checkbox" checked={details.isGift} onChange={(e) => update("isGift", e.target.checked)} />
-                <span>This is a gift</span>
-              </label>
-              {details.isGift ? (
-                <>
-                  <label>
-                    <span>Recipient's name</span>
-                    <input value={details.recipientName} onChange={(e) => update("recipientName", e.target.value)} />
-                  </label>
-                  <label>
-                    <span>Recipient's phone</span>
-                    <input type="tel" placeholder="+973" value={details.recipientPhone} onChange={(e) => update("recipientPhone", e.target.value)} />
-                  </label>
-                  <label className="span-2">
-                    <span>Card message</span>
-                    <textarea rows={2} maxLength={200} value={details.giftMessage} onChange={(e) => update("giftMessage", e.target.value)} />
-                  </label>
-                  <label className="save-details span-2">
-                    <input type="checkbox" checked={details.giftBox} onChange={(e) => update("giftBox", e.target.checked)} />
-                    <span>Add a gift box{giftBoxPrice === null ? "" : ` (${formatBD(giftBoxPrice)})`}</span>
-                  </label>
-                  {details.method === "delivery" ? (
-                    <p className="field-hint span-2">Put the recipient's address in the delivery address above.</p>
-                  ) : null}
-                </>
-              ) : null}
 
               <label className="span-2">
                 <span>Notes</span>

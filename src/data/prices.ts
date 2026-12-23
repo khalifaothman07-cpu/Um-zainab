@@ -118,9 +118,6 @@ export function deliveryFeeFor(area: string, dessertsTotal: number, allPriced: b
 // ---- Notice: the earliest day an order can be for (1 = tomorrow). ----
 export const orderNoticeDays = 1;
 
-// ---- Gift box add-on (BD). null = "price confirmed on WhatsApp". ----
-export const giftBoxPrice: number | null = null;
-
 // ---- Mixed box of cookies and brownies, charged at the per-piece prices. ----
 export const mixedBoxSlug = "mixed-box";
 export const mixedBoxSizes = [6, 12];

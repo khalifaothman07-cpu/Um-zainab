@@ -546,6 +546,13 @@ export const ar: Record<string, string> = {
   ", free over": "، ومجاني للطلبات فوق",
 
   // ---- one-tap WhatsApp & BenefitPay ----
+  "Order sent to WhatsApp": "أُرسل طلبك إلى واتساب",
+  "Inquiry sent to WhatsApp": "أُرسل استفسارك إلى واتساب",
+  "Your order is in WhatsApp, ready to send. Tap Send there and we'll confirm the time.": "طلبك جاهز في واتساب. اضغط إرسال هناك وسنؤكد الموعد.",
+  "Your inquiry is in WhatsApp, ready to send. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule.": "استفسارك جاهز في واتساب. اضغط إرسال هناك وسنعود إليك بالأسعار والحد الأدنى وجدول التوصيل.",
+  "WhatsApp didn't open?": "لم يُفتح واتساب؟",
+  "Open it again": "افتحه مرة أخرى",
+  "Planning a party? Add a note to your order, or ask us on WhatsApp.": "تخطط لحفلة؟ أضف ملاحظة إلى طلبك، أو اسألنا عبر واتساب.",
   "Tap Send in WhatsApp.": "اضغط إرسال في واتساب.",
   "We've opened WhatsApp with your order filled in. Tap Send there and we'll confirm the time.":
     "فتحنا واتساب وطلبك مكتوب. اضغط إرسال هناك وسنؤكد الموعد.",
@@ -555,7 +562,6 @@ export const ar: Record<string, string> = {
     "فتحنا واتساب واستفسارك مكتوب. اضغط إرسال هناك وسنعود إليك بالأسعار والحد الأدنى وجدول التوصيل.",
   "We couldn't save your inquiry on our side just now, so the WhatsApp message is your inquiry. Tap Send there.":
     "لم نتمكن من حفظ استفسارك لدينا الآن، لذا رسالة واتساب هي استفسارك. اضغط إرسال هناك.",
-  "WhatsApp didn't open?": "لم يُفتح واتساب؟",
   "Pay with BenefitPay": "ادفع عبر بنفت باي",
   Send: "أرسل",
   to: "إلى",
