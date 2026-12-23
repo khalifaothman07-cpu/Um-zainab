@@ -472,6 +472,16 @@ export const ar: Record<string, string> = {
   Sitra: "سترة",
   Zallaq: "الزلاق",
   Awali: "عوالي",
+  Sanad: "سند",
+  Askar: "عسكر",
+  Salmabad: "سلماباد",
+  Jaw: "جو",
+  Buri: "بوري",
+  Sanabis: "السنابس",
+  Busaiteen: "البسيتين",
+  "Diyar Al Muharraq": "ديار المحرق",
+  "Durrat Al Bahrain": "درة البحرين",
+  Galali: "قلالي",
 
   // ---- photo descriptions (for screen readers) ----
   "Individual cheesecake with a biscuit base and thick blueberry compote topping.": "تشيز كيك فردية بقاعدة بسكويت وطبقة كثيفة من كومبوت التوت الأزرق.",
@@ -497,6 +507,8 @@ export const ar: Record<string, string> = {
   "View this post on Instagram": "شاهد هذا المنشور على إنستغرام",
   "Enjoyed it? Tag us on Instagram": "أعجبك؟ أشِر إلينا على إنستغرام",
   "Delivery is": "التوصيل",
+  "Delivery from": "التوصيل من",
+  ", depending on your area": " حسب منطقتك",
   ", free over": "، ومجاني للطلبات فوق",
 
   // ---- one-tap WhatsApp & BenefitPay ----

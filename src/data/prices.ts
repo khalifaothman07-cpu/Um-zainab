@@ -79,38 +79,34 @@ export function unitWord(slug: string): string {
 }
 
 // ---- Delivery fees (BD) ----
-// Every area pays the standard fee unless it has its own fee below, and
-// delivery is free once the desserts come to the free-delivery amount.
-// (2 BD, free over 15 BD: carried over from the old site's order rules.)
-export const standardDeliveryFee = 2;
-export const freeDeliveryOver = 15;
-export const deliveryAreas: { area: string; fee: number | null }[] = [
-  { area: "Manama", fee: null },
-  { area: "Seef", fee: null },
-  { area: "Juffair", fee: null },
-  { area: "Adliya", fee: null },
-  { area: "Muharraq", fee: null },
-  { area: "Amwaj", fee: null },
-  { area: "Hidd", fee: null },
-  { area: "Isa Town", fee: null },
-  { area: "Riffa", fee: null },
-  { area: "Hamad Town", fee: null },
-  { area: "A'ali", fee: null },
-  { area: "Saar", fee: null },
-  { area: "Budaiya", fee: null },
-  { area: "Janabiya", fee: null },
-  { area: "Tubli", fee: null },
-  { area: "Sitra", fee: null },
-  { area: "Zallaq", fee: null },
-  { area: "Awali", fee: null },
+// From Riffa: 0.5 BD inside Riffa, then 0.5 BD more for each ring of areas
+// further out (the owner's rule, Dec 23). Delivery is free once the desserts
+// come to the free-delivery amount. Keep these in step with the
+// delivery_fees table in Supabase, which works out the fee on each order.
+export const freeDeliveryOver: number | null = 15;
+export const deliveryRings: { fee: number; areas: string[] }[] = [
+  { fee: 0.5, areas: ["Riffa"] },
+  { fee: 1, areas: ["Isa Town", "A'ali", "Awali", "Hamad Town", "Sanad", "Askar"] },
+  { fee: 1.5, areas: ["Tubli", "Sitra", "Salmabad", "Jaw", "Zallaq", "Buri"] },
+  {
+    fee: 2,
+    areas: ["Manama", "Adliya", "Juffair", "Seef", "Sanabis", "Saar", "Janabiya", "Budaiya", "Muharraq", "Hidd", "Busaiteen"],
+  },
+  { fee: 2.5, areas: ["Diyar Al Muharraq", "Durrat Al Bahrain", "Amwaj", "Galali"] },
 ];
+export const deliveryAreas: { area: string; fee: number }[] = deliveryRings.flatMap((r) =>
+  r.areas.map((area) => ({ area, fee: r.fee })),
+);
+export const lowestDeliveryFee = Math.min(...deliveryRings.map((r) => r.fee));
 export const otherAreaLabel = "Other area";
 
 /** null for "Other area" (confirmed on WhatsApp). */
 export function deliveryFeeFor(area: string, dessertsTotal: number, allPriced: boolean): number | null {
   if (area === otherAreaLabel) return null;
-  if (allPriced && dessertsTotal >= freeDeliveryOver) return 0;
-  return deliveryAreas.find((a) => a.area === area)?.fee ?? standardDeliveryFee;
+  const fee = deliveryAreas.find((a) => a.area === area)?.fee;
+  if (fee === undefined) return null;
+  if (allPriced && freeDeliveryOver !== null && dessertsTotal >= freeDeliveryOver) return 0;
+  return fee;
 }
 
 // ---- Notice: the earliest day an order can be for (1 = tomorrow). ----

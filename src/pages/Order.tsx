@@ -8,7 +8,7 @@ import {
   formatBD,
   freeDeliveryOver,
   giftBoxPrice,
-  standardDeliveryFee,
+  lowestDeliveryFee,
   individualMinimumOrderBD,
   mixedBoxSlug,
   otherAreaLabel,
@@ -180,6 +180,8 @@ export function Order() {
               .join("\n") || null,
           payment_method: details.payment,
           account_type: "individual",
+          delivery_area: details.method === "delivery" ? details.area || null : null,
+          subtotal_bd: hasUnpriced ? null : subtotal,
           order_lines: lines.map(({ slug, quantity, mix }) => ({ slug, quantity, mix: mix ?? null })),
         });
         failed = Boolean(error);
@@ -340,8 +342,14 @@ export function Order() {
               ) : (
                 <p className="field-hint">
                   <span>Minimum order</span> <span>{formatBD(individualMinimumOrderBD)}</span>
-                  <span>, before delivery.</span> <span>Delivery is</span> <span>{formatBD(standardDeliveryFee)}</span>
-                  <span>, free over</span> <span>{formatBD(freeDeliveryOver)}</span>.
+                  <span>, before delivery.</span> <span>Delivery from</span> <span>{formatBD(lowestDeliveryFee)}</span>
+                  <span>, depending on your area</span>
+                  {freeDeliveryOver !== null ? (
+                    <>
+                      <span>, free over</span> <span>{formatBD(freeDeliveryOver)}</span>
+                    </>
+                  ) : null}
+                  .
                 </p>
               )}
               <Link className="text-link" to="/mixed-box">
@@ -385,8 +393,7 @@ export function Order() {
                       </option>
                       {deliveryAreas.map((a) => (
                         <option key={a.area} value={a.area}>
-                          {a.area}
-
+                          {a.area} · {formatBD(a.fee)}
                         </option>
                       ))}
                       <option value={otherAreaLabel}>{otherAreaLabel}</option>

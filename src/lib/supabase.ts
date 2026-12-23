@@ -28,6 +28,7 @@ export type Order = OrderInsert & {
   admin_notes: string | null;
   subtotal_bd: number | null;
   delivery_fee_bd: number;
+  delivery_area?: string | null;
   total_bd: number | null;
   meets_minimum: boolean;
 };
