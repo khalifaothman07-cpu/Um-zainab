@@ -8,6 +8,11 @@ import {
   formatBD,
   freeDeliveryOver,
   lowestDeliveryFee,
+  farDeliveryAreas,
+  farDeliveryFee,
+  standardDeliveryFee,
+  vatLive,
+  vatRate,
   individualMinimumOrderBD,
   mixedBoxSlug,
 } from "../data/prices";
@@ -25,6 +30,7 @@ type Details = {
   area: string;
   address: string;
   date: string;
+  time: string;
   payment: "cash" | "benefitpay";
   notes: string;
 };
@@ -36,6 +42,7 @@ const initialDetails: Details = {
   area: "",
   address: "",
   date: "",
+  time: "",
   payment: "cash",
   notes: "",
 };
@@ -75,10 +82,17 @@ export function Order() {
   const belowMinimum = lines.length > 0 && !hasUnpriced && subtotal < individualMinimumOrderBD;
   const deliveryFee = details.method === "delivery" ? (details.area ? deliveryFeeFor(details.area, subtotal, !hasUnpriced) : null) : 0;
   const extrasUnknown = deliveryFee === null;
-  const total = subtotal + (deliveryFee ?? 0);
+  const showVat = vatLive || isPreview;
+  const vat = showVat ? Math.round((subtotal + (deliveryFee ?? 0)) * vatRate * 1000) / 1000 : 0;
+  const total = subtotal + (deliveryFee ?? 0) + vat;
 
   function update<K extends keyof Details>(key: K, value: Details[K]) {
-    setDetails((current) => ({ ...current, [key]: value }));
+    setDetails((current) => {
+      const next = { ...current, [key]: value };
+      // Delivery orders are paid by BenefitPay only.
+      if (next.method === "delivery") next.payment = "benefitpay";
+      return next;
+    });
   }
 
   function itemLines(): string[] {
@@ -93,7 +107,8 @@ export function Order() {
     if (hasUnpriced) return "Total: to be confirmed";
     const pending: string[] = [];
     if (details.method === "delivery" && deliveryFee === null) pending.push("delivery fee");
-    return `Total: ${formatBD(total)}${pending.length ? ` + ${pending.join(" and ")} to confirm` : ""}`;
+    const vatPart = showVat ? ` (incl. ${formatBD(vat)} VAT)` : "";
+    return `Total: ${formatBD(total)}${vatPart}${pending.length ? ` + ${pending.join(" and ")} to confirm` : ""}`;
   }
 
   // Individual-order WhatsApp message (business inquiries use their own, in InquiryForm).
@@ -112,7 +127,7 @@ export function Order() {
       `Name: ${details.name}`,
       `Phone: ${details.phone}`,
       where,
-      details.date ? `Needed on: ${details.date}` : null,
+      details.date ? `Needed on: ${details.date}${details.time ? ` at ${details.time}` : ""}` : null,
       `Payment: ${details.payment === "cash" ? "Cash" : "BenefitPay"}`,
       details.notes ? "" : null,
       details.notes ? `Notes: ${details.notes}` : null,
@@ -156,6 +171,7 @@ export function Order() {
           notes:
             [
               totalLine(),
+              details.time ? `Time: ${details.time}` : null,
               details.notes || null,
             ]
               .filter(Boolean)
@@ -238,7 +254,7 @@ export function Order() {
           <p>
             Check your desserts, add your details and place your order. It opens
             WhatsApp with everything filled in, and we confirm the time
-            there. We take cash and BenefitPay.
+            there. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.
           </p>
         </div>
       </section>
@@ -301,6 +317,12 @@ export function Order() {
                     <dd>{deliveryFee === null ? "Choose your area" : formatBD(deliveryFee)}</dd>
                   </div>
                 ) : null}
+                {showVat ? (
+                  <div>
+                    <dt>VAT ({Math.round(vatRate * 100)}%)</dt>
+                    <dd>{hasUnpriced ? "Worked out with your total" : formatBD(vat)}</dd>
+                  </div>
+                ) : null}
               </dl>
               <p className="order-total">
                 <span>{hasUnpriced || extrasUnknown ? "Estimated total" : "Total"}</span>
@@ -311,17 +333,21 @@ export function Order() {
                   The minimum order is {formatBD(individualMinimumOrderBD)}. Add {formatBD(individualMinimumOrderBD - subtotal)} more to place it.
                 </p>
               ) : (
-                <p className="field-hint">
-                  <span>Minimum order</span> <span>{formatBD(individualMinimumOrderBD)}</span>
-                  <span>, before delivery.</span> <span>Delivery from</span> <span>{formatBD(lowestDeliveryFee)}</span>
-                  <span>, depending on your area</span>
+                <ul className="order-rules">
+                  <li>
+                    <span>Minimum order</span> <span>{formatBD(individualMinimumOrderBD)}</span><span>, before delivery.</span>
+                  </li>
+                  <li>
+                    <span>Delivery</span> <span>{formatBD(standardDeliveryFee)}</span><span>, or</span> <span>{formatBD(farDeliveryFee)}</span>{" "}
+                    <span>to</span> <span>{farDeliveryAreas.join(" and ")}</span>.
+                  </li>
                   {freeDeliveryOver !== null ? (
-                    <>
-                      <span>, free over</span> <span>{formatBD(freeDeliveryOver)}</span>
-                    </>
+                    <li>
+                      <span>Free delivery over</span> <span>{formatBD(freeDeliveryOver)}</span>.
+                    </li>
                   ) : null}
-                  .
-                </p>
+                  <li>Delivery orders are paid by BenefitPay.</li>
+                </ul>
               )}
               <Link className="text-link" to="/mixed-box">
                 + Add a mixed box of cookies and brownies
@@ -354,6 +380,10 @@ export function Order() {
                 <span>Date needed</span>
                 <input type="date" min={minDate} value={details.date} onChange={(e) => update("date", e.target.value)} />
               </label>
+              <label>
+                <span>Time</span>
+                <input type="time" step={1800} value={details.time} onChange={(e) => update("time", e.target.value)} />
+              </label>
               {details.method === "delivery" ? (
                 <>
                   <label>
@@ -384,7 +414,7 @@ export function Order() {
               <label className="span-2">
                 <span>Payment *</span>
                 <select value={details.payment} onChange={(e) => update("payment", e.target.value as Details["payment"])}>
-                  <option value="cash">Cash</option>
+                  {details.method === "pickup" ? <option value="cash">Cash</option> : null}
                   <option value="benefitpay">BenefitPay</option>
                 </select>
               </label>
@@ -394,7 +424,7 @@ export function Order() {
                 <span>Notes</span>
                 <textarea
                   rows={3}
-                  placeholder="Allergies, a preferred time…"
+                  placeholder="Anything we should know about your order"
                   value={details.notes}
                   onChange={(e) => update("notes", e.target.value)}
                 />
@@ -426,7 +456,7 @@ export function Order() {
           </article>
           <article>
             <h3>Pay your way</h3>
-            <p>Cash or BenefitPay, settled when we confirm your order.</p>
+            <p>BenefitPay for delivery, cash or BenefitPay for pickup.</p>
           </article>
           <article>
             <h3>Made fresh</h3>

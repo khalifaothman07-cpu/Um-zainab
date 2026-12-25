@@ -75,7 +75,7 @@ export const ar: Record<string, string> = {
   "Place your order": "أكمل طلبك",
   "It opens WhatsApp with your order filled in, ready to send to us.": "يفتح واتساب وطلبك مكتوب وجاهز للإرسال إلينا.",
   "Collect or get it delivered": "استلم أو اطلب التوصيل",
-  "We confirm the time, and you pay by cash or BenefitPay.": "نؤكد الموعد، وتدفع نقدًا أو عبر بنفت باي.",
+  "We confirm the time. Pay by BenefitPay, or cash on pickup.": "نؤكد الموعد. الدفع عبر بنفت باي، أو نقدًا عند الاستلام.",
   "Order now": "اطلب الآن",
   "Something sweet, soon.": "شيء حلو، قريبًا.",
   "Pick your desserts, place your order and we'll confirm it on WhatsApp.": "اختر حلوياتك وأكمل طلبك وسنؤكده على واتساب.",
@@ -226,8 +226,8 @@ export const ar: Record<string, string> = {
 
   // ---- order page ----
   "Ready when you are.": "جاهزون متى ما كنت جاهزًا.",
-  "Check your desserts, add your details and place your order. It opens WhatsApp with everything filled in, and we confirm the time there. We take cash and BenefitPay.":
-    "راجع حلوياتك وأضف بياناتك وأكمل طلبك. سيفتح واتساب وكل شيء مكتوب، ونؤكد الموعد هناك. نقبل النقد وبنفت باي.",
+  "Check your desserts, add your details and place your order. It opens WhatsApp with everything filled in, and we confirm the time there. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.":
+    "راجع حلوياتك وأضف بياناتك وأكمل طلبك. سيفتح واتساب وكل شيء مكتوب، ونؤكد الموعد هناك. الدفع عبر بنفت باي للتوصيل، ونقدًا أو عبر بنفت باي للاستلام.",
   "Your desserts": "حلوياتك",
   Remove: "إزالة",
   Desserts: "الحلويات",
@@ -278,7 +278,7 @@ export const ar: Record<string, string> = {
   "Place your order here and it opens WhatsApp with everything filled in. We reply to confirm the time.":
     "أكمل طلبك هنا وسيفتح واتساب وكل شيء مكتوب. نرد عليك لتأكيد الموعد.",
   "Pay your way": "ادفع كما تشاء",
-  "Cash or BenefitPay, settled when we confirm your order.": "نقدًا أو بنفت باي، عند تأكيد طلبك.",
+  "BenefitPay for delivery, cash or BenefitPay for pickup.": "بنفت باي للتوصيل، ونقدًا أو بنفت باي للاستلام.",
   "Made fresh": "تُحضّر طازجة",
   "Everything is baked for your order, so orders are for tomorrow onwards.": "كل شيء يُخبز لطلبك، لذا تكون الطلبات من الغد فصاعدًا.",
   "Almost done": "اقتربنا",
@@ -549,6 +549,24 @@ export const ar: Record<string, string> = {
   "Gluten (wheat), Eggs, Milk": "الغلوتين (القمح)، البيض، الحليب",
   "Gluten (wheat), Eggs, Milk, Tree nuts (walnuts)": "الغلوتين (القمح)، البيض، الحليب، المكسرات (الجوز)",
 
+  // ---- Dec 25 checkout changes ----
+  "Time": "الوقت",
+  ", or": "، أو",
+  to: "إلى",
+  "Diyar Al Muharraq and Durrat Al Bahrain": "ديار المحرق ودرة البحرين",
+  "Free delivery over": "توصيل مجاني للطلبات فوق",
+  "Delivery orders are paid by BenefitPay.": "طلبات التوصيل تُدفع عبر بنفت باي.",
+  "Anything we should know about your order": "أي شيء تود إخبارنا به عن طلبك",
+  "VAT (10%)": "ضريبة القيمة المضافة (10%)",
+  "Worked out with your total": "تُحسب مع المبلغ الإجمالي",
+  Weight: "الوزن",
+  "per delivery": "لكل توصيلة",
+  "These are our standard prices. For bulk or repeat orders, message us on": "هذه أسعارنا العادية. للطلبات الكبيرة أو المتكررة، راسلنا على",
+  "Orders are confirmed by us on WhatsApp, including the pickup or delivery time.": "نؤكد الطلبات عبر واتساب، بما في ذلك موعد الاستلام أو التوصيل.",
+  "The minimum order is 6 BD, before delivery.": "الحد الأدنى للطلب 6 د.ب، قبل التوصيل.",
+  "Delivery is 1 BD, or 2.5 BD to Diyar Al Muharraq and Durrat Al Bahrain, and free on orders over 15 BD.": "التوصيل 1 د.ب، أو 2.5 د.ب إلى ديار المحرق ودرة البحرين، ومجاني للطلبات فوق 15 د.ب.",
+  "Delivery orders are paid by BenefitPay. Pickup orders can be paid in cash or by BenefitPay.": "طلبات التوصيل تُدفع عبر بنفت باي. وطلبات الاستلام نقدًا أو عبر بنفت باي.",
+
   // ---- one-tap WhatsApp & BenefitPay ----
   "Order sent to WhatsApp": "أُرسل طلبك إلى واتساب",
   "Inquiry sent to WhatsApp": "أُرسل استفسارك إلى واتساب",
@@ -570,7 +588,6 @@ export const ar: Record<string, string> = {
     "لم نتمكن من حفظ استفسارك لدينا الآن، لذا رسالة واتساب هي استفسارك. اضغط إرسال هناك.",
   "Pay with BenefitPay": "ادفع عبر بنفت باي",
   Send: "أرسل",
-  to: "إلى",
   "the amount we confirm": "المبلغ الذي نؤكده",
   "Copy number": "انسخ الرقم",
   "Copy amount": "انسخ المبلغ",

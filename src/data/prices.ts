@@ -79,33 +79,33 @@ export function unitWord(slug: string): string {
 }
 
 // ---- Delivery fees (BD) ----
-// From Riffa: 0.5 BD inside Riffa, then 0.5 BD more for each ring of areas
-// further out (the owner's rule, Dec 23). Delivery is free once the desserts
-// come to the free-delivery amount. Keep these in step with the
-// delivery_fees table in Supabase, which works out the fee on each order.
+// 1 BD everywhere, 2.5 BD to Diyar Al Muharraq and Durrat Al Bahrain (the
+// owner's rule, Dec 25). Delivery is free once the desserts come to the
+// free-delivery amount. Keep these in step with the delivery_fees table in
+// Supabase, which works out the fee on each order.
 export const freeDeliveryOver: number | null = 15;
+export const standardDeliveryFee = 1;
 export const deliveryRings: { fee: number; areas: string[] }[] = [
-  { fee: 0.5, areas: ["East Riffa", "West Riffa", "Riffa Views", "Bukuwara", "Hajiyat", "Al Hunainiyah"] },
-  {
-    fee: 1,
-    areas: ["Isa Town", "A'ali", "Awali", "Hamad Town", "Sanad", "Askar", "Eker", "Nuwaidrat", "Ma'ameer", "Jurdab", "Salmabad"],
-  },
-  { fee: 1.5, areas: ["Tubli", "Sitra", "Jaw", "Zallaq", "Sakhir", "Buri", "Dar Kulaib", "Shahrakan", "Jid Ali", "Kawarah"] },
-  {
-    fee: 2,
-    areas: [
-      "Manama", "Adliya", "Juffair", "Seef", "Hoora", "Gudaibiya", "Zinj", "Mahooz", "Umm Al Hassam", "Gufool",
-      "Salmaniya", "Bilad Al Qadeem", "Sanabis", "Jidhafs", "Karbabad", "Karranah", "Saar", "Janabiya", "Budaiya",
-      "Barbar", "Bani Jamra", "Diraz", "Hamala", "Muharraq", "Arad", "Hidd", "Busaiteen",
-    ],
-  },
-  { fee: 2.5, areas: ["Diyar Al Muharraq", "Durrat Al Bahrain", "Amwaj", "Galali", "Samaheej", "Al Dair", "Dilmunia"] },
+  { fee: 1, areas: ["East Riffa", "West Riffa", "Riffa Views", "Bukuwara", "Hajiyat", "Al Hunainiyah", "Isa Town", "A'ali", "Awali", "Hamad Town", "Sanad", "Askar", "Eker", "Nuwaidrat", "Ma'ameer", "Jurdab", "Salmabad", "Tubli", "Sitra", "Jaw", "Zallaq", "Sakhir", "Buri", "Dar Kulaib", "Shahrakan", "Jid Ali", "Kawarah", "Manama", "Adliya", "Juffair", "Seef", "Hoora", "Gudaibiya", "Zinj", "Mahooz", "Umm Al Hassam", "Gufool", "Salmaniya", "Bilad Al Qadeem", "Sanabis", "Jidhafs", "Karbabad", "Karranah", "Saar", "Janabiya", "Budaiya", "Barbar", "Bani Jamra", "Diraz", "Hamala", "Muharraq", "Arad", "Hidd", "Busaiteen", "Amwaj", "Galali", "Samaheej", "Al Dair", "Dilmunia"] },
+  { fee: 2.5, areas: ["Diyar Al Muharraq", "Durrat Al Bahrain"] },
 ];
 /** Every area, A to Z, for the checkout list. */
 export const deliveryAreas: { area: string; fee: number }[] = deliveryRings
   .flatMap((r) => r.areas.map((area) => ({ area, fee: r.fee })))
   .sort((a, b) => a.area.localeCompare(b.area));
 export const lowestDeliveryFee = Math.min(...deliveryRings.map((r) => r.fee));
+export const farDeliveryFee = Math.max(...deliveryRings.map((r) => r.fee));
+export const farDeliveryAreas = deliveryRings.find((r) => r.fee === farDeliveryFee)?.areas ?? [];
+
+// ---- VAT ----
+// Bahrain VAT, worked out on the desserts plus delivery. Shown in the preview
+// only until vatLive is switched on (the owner asked to hold it, Dec 25).
+export const vatRate = 0.1;
+export const vatLive = false;
+
+// ---- Business inquiry quantities (lists to pick from) ----
+export const businessPieceOptions = [12, 24, 36, 48, 60, 100, 150, 200];
+export const businessGramOptions = [1000, 2000, 3000, 5000, 10000];
 
 /** null until an area is picked. */
 export function deliveryFeeFor(area: string, dessertsTotal: number, allPriced: boolean): number | null {

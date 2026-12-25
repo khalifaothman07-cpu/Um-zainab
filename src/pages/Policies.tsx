@@ -61,10 +61,11 @@ export function Policies() {
       <section className="policy-section">
         <h2>Individual orders</h2>
         <ul>
-          <li>Orders are confirmed by us on WhatsApp, including the final total and pickup or delivery time.</li>
+          <li>Orders are confirmed by us on WhatsApp, including the pickup or delivery time.</li>
           <li>Cookies and brownies are priced per piece; other desserts are priced by weight. Prices are in Bahraini Dinar.</li>
-          <li>The minimum order is 6 BD. Any delivery charge is confirmed with your order.</li>
-          <li>We accept cash and BenefitPay only.</li>
+          <li>The minimum order is 6 BD, before delivery.</li>
+          <li>Delivery is 1 BD, or 2.5 BD to Diyar Al Muharraq and Durrat Al Bahrain, and free on orders over 15 BD.</li>
+          <li>Delivery orders are paid by BenefitPay. Pickup orders can be paid in cash or by BenefitPay.</li>
         </ul>
       </section>
 

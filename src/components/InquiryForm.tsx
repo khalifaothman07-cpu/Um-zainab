@@ -6,8 +6,8 @@ import { isPreview } from "../lib/env";
 import { openWhatsApp } from "../lib/whatsapp";
 import { useAuth } from "../lib/auth";
 import { useTrade } from "../lib/trade";
-import { formatBD } from "../data/prices";
-import { businessTypes, products, whatsappLink } from "../data/site";
+import { businessGramOptions, businessPieceOptions, formatBD, pricingFor, quantityLabel, unitPriceLabel } from "../data/prices";
+import { businessTypes, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 
 const frequencies = ["One-off order", "Weekly", "Twice a week", "Daily"] as const;
 const weekdays = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"] as const;
@@ -73,7 +73,7 @@ export function InquiryForm() {
   const chosen = products.filter((p) => selected.includes(p.slug));
   const productLines = chosen.map((p) => {
     const q = quantities[p.slug];
-    return `• ${p.name}${q ? `: ${q} pcs${regular ? " per delivery" : ""}` : ""}`;
+    return `• ${p.name}${q ? `: ${quantityLabel(p.slug, Number(q))}${regular ? " per delivery" : ""}` : ""}`;
   });
 
   // Business-inquiry WhatsApp message (individual orders use their own, in Order.tsx).
@@ -218,24 +218,31 @@ export function InquiryForm() {
                 <li key={p.slug}>
                   <span>
                     {p.name}
-                    {trade ? <small> · {formatBD(trade.price_bd)} {trade.unit_label}</small> : null}
+                    <small> · {trade ? `${formatBD(trade.price_bd)} ${trade.unit_label}` : unitPriceLabel(p.slug)}</small>
                   </span>
                   <label>
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      min={trade?.min_qty ?? 1}
-                      placeholder={trade?.min_qty ? `min ${trade.min_qty}` : "Qty"}
-                      value={quantities[p.slug] ?? ""}
-                      onChange={(e) => setQuantityFor(p.slug, e.target.value)}
-                    />
-                    <span>pcs{regular ? " / delivery" : ""}</span>
+                    <select value={quantities[p.slug] ?? ""} onChange={(e) => setQuantityFor(p.slug, e.target.value)}>
+                      <option value="">{pricingFor(p.slug).unit === "piece" ? "Pieces" : "Weight"}</option>
+                      {(pricingFor(p.slug).unit === "piece" ? businessPieceOptions : businessGramOptions).map((n) => (
+                        <option key={n} value={String(n)}>
+                          {quantityLabel(p.slug, n)}
+                        </option>
+                      ))}
+                    </select>
+                    {regular ? <span>per delivery</span> : null}
                   </label>
                 </li>
               );
             })}
           </ul>
         ) : null}
+        <p className="field-hint">
+          <span>These are our standard prices. For bulk or repeat orders, message us on</span>{" "}
+          <a href={whatsappLink("Hello Dessora, I'd like to ask about bulk or repeat orders.")} target="_blank" rel="noopener noreferrer">
+            {whatsappNumberDisplay}
+          </a>
+          .
+        </p>
       </fieldset>
 
       {available && !session ? (
