@@ -1,5 +1,5 @@
--- Hardening for go-live. Not applied yet: apply together with
--- 20261223000000_delivery_fees_by_area.sql when the new site goes live.
+-- Hardening. Applied to the live database on Dec 25, 2026 (16:43 Bahrain) at Khalifa's request,
+-- ahead of go-live. Safe for the current live site, which never inserts order_items.
 
 -- 1. Size limits on what a customer can type, so nobody can stuff huge text
 --    into an order. NOT VALID keeps existing rows as they are.
