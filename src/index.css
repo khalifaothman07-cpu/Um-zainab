@@ -994,3 +994,4 @@ html[dir="rtl"] .product-card-category, html[dir="rtl"] .hero-photo-label { left
 .order-rules { margin: 0.4rem 0 0.8rem; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; list-style: disc; color: var(--maroon); font-size: 0.92rem; }
 .order-rules li::marker { color: var(--maroon); }
 .inquiry-quantities select { min-width: 7.5rem; padding: 0.45rem 0.7rem; border: 1.5px solid var(--maroon); border-radius: 999px; background: #fff; color: var(--maroon); font: inherit; font-weight: 600; }
+.form-grid-full { grid-column: 1 / -1; margin: 0; }

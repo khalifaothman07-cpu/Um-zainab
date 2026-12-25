@@ -642,4 +642,11 @@ export const arTitles: Record<string, string> = {
   "Mixed Box | Dessora": "العلبة المشكّلة | Dessora",
   "Spec Sheet | Dessora": "ورقة المواصفات | Dessora",
   "Dashboard | Dessora": "لوحة التحكم | Dessora",
+  "Orders need 24 hours' notice.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة.",
+  "Orders need 24 hours' notice. Pick tomorrow or later.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة. اختر الغد أو بعده.",
+  "Orders need 24 hours' notice. Pick a later time.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة. اختر وقتًا لاحقًا.",
+  "Pick the date you need your order.": "اختر تاريخ استلام طلبك.",
+  "Date needed *": "تاريخ الطلب *",
+  "You already have a mixed box in your order. Changes here update that box.": "لديك علبة مشكّلة في طلبك. أي تغيير هنا يحدّث نفس العلبة.",
+  "Update box and place order": "حدّث العلبة وأكمل الطلب",
 };

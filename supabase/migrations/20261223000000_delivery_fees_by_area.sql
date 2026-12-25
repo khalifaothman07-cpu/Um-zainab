@@ -99,6 +99,11 @@ begin
     new.admin_notes := null;
     new.user_id := auth.uid();
 
+    -- Orders need 24 hours' notice: the earliest date is tomorrow, Bahrain time.
+    if new.needed_by is not null and new.needed_by < (now() at time zone 'Asia/Bahrain')::date + 1 then
+      raise exception 'Orders need 24 hours notice';
+    end if;
+
     if new.delivery_method = 'pickup' then
       new.delivery_fee_bd := 0;
     elsif new.delivery_area is not null then

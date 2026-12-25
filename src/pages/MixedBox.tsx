@@ -7,10 +7,12 @@ import { useOrder } from "../lib/order";
 // Build a box of cookies and brownies, charged at the per-piece prices.
 export function MixedBox() {
   const navigate = useNavigate();
-  const { add } = useOrder();
-  const [size, setSize] = useState(mixedBoxSizes[0]);
+  const { add, lines } = useOrder();
+  // One mixed box per order: if there's one already, this page edits it.
+  const existing = lines.find((l) => l.slug === mixedBoxSlug);
+  const [size, setSize] = useState(existing?.quantity ?? mixedBoxSizes[0]);
   const [mix, setMix] = useState<Record<string, number>>(() =>
-    Object.fromEntries(mixedBoxFlavours.map((slug, i) => [slug, i === 0 ? mixedBoxSizes[0] / 2 : mixedBoxSizes[0] / 2]))
+    existing?.mix ? { ...existing.mix } : Object.fromEntries(mixedBoxFlavours.map((slug) => [slug, mixedBoxSizes[0] / 2]))
   );
   const count = Object.values(mix).reduce((a, b) => a + b, 0);
   const left = size - count;
@@ -47,6 +49,7 @@ export function MixedBox() {
             <p className="eyebrow">Mix and match</p>
             <h1>Mixed box</h1>
             <p className="product-page-desc">Cookies and brownies in one box, as many of each as you like. Priced per piece.</p>
+            {existing ? <p className="field-hint">You already have a mixed box in your order. Changes here update that box.</p> : null}
             <div className="order-panel">
               <div className="chip-row" role="group" aria-label="Box size">
                 {mixedBoxSizes.map((s) => (
@@ -86,7 +89,7 @@ export function MixedBox() {
                   navigate("/order");
                 }}
               >
-                Add box and place order <span aria-hidden="true">→</span>
+                {existing ? "Update box and place order" : "Add box and place order"} <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>

@@ -41,11 +41,22 @@ const initialDetails: Details = {
   method: "pickup",
   area: "",
   address: "",
-  date: "",
+  date: earliestOrderDate(),
   time: "",
   payment: "cash",
   notes: "",
 };
+
+/** Orders need 24 hours' notice. Returns what's wrong, or null when the date and time are fine. */
+function noticeProblem(date: string, time: string): string | null {
+  if (!date) return "Pick the date you need your order.";
+  if (date < earliestOrderDate()) return "Orders need 24 hours' notice. Pick tomorrow or later.";
+  const needed = new Date(`${date}T${time || "23:59"}`);
+  if (!Number.isNaN(needed.getTime()) && needed.getTime() - Date.now() < 24 * 60 * 60 * 1000) {
+    return "Orders need 24 hours' notice. Pick a later time.";
+  }
+  return null;
+}
 
 function lineImage(slug: string) {
   if (slug === mixedBoxSlug) return asset("images/products/chocolate-chip-cookie.jpg");
@@ -61,6 +72,8 @@ export function Order() {
   const { available, session, profile, saveProfile } = useAuth();
   const [saveToAccount, setSaveToAccount] = useState(true);
   const minDate = earliestOrderDate();
+  const hasMixedBox = lines.some((l) => l.slug === mixedBoxSlug);
+  const [dateError, setDateError] = useState<string | null>(null);
 
   // Signed-in customers get their saved details filled in (once, so their
   // edits aren't overwritten).
@@ -87,6 +100,7 @@ export function Order() {
   const total = subtotal + (deliveryFee ?? 0) + vat;
 
   function update<K extends keyof Details>(key: K, value: Details[K]) {
+    if (key === "date" || key === "time") setDateError(null);
     setDetails((current) => {
       const next = { ...current, [key]: value };
       // Delivery orders are paid by BenefitPay only.
@@ -139,6 +153,11 @@ export function Order() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!lines.length || belowMinimum) return;
+    const problem = noticeProblem(details.date, details.time);
+    if (problem) {
+      setDateError(problem);
+      return;
+    }
     setStatus("submitting");
     const message = buildMessage();
     const href = whatsappLink(message);
@@ -347,11 +366,14 @@ export function Order() {
                     </li>
                   ) : null}
                   <li>Delivery orders are paid by BenefitPay.</li>
+                  <li>Orders need 24 hours' notice.</li>
                 </ul>
               )}
-              <Link className="text-link" to="/mixed-box">
-                + Add a mixed box of cookies and brownies
-              </Link>
+              {hasMixedBox ? null : (
+                <Link className="text-link" to="/mixed-box">
+                  + Add a mixed box of cookies and brownies
+                </Link>
+              )}
             </fieldset>
 
             {available && !session ? (
@@ -377,13 +399,14 @@ export function Order() {
                 </select>
               </label>
               <label>
-                <span>Date needed</span>
-                <input type="date" min={minDate} value={details.date} onChange={(e) => update("date", e.target.value)} />
+                <span>Date needed *</span>
+                <input type="date" required min={minDate} value={details.date} onChange={(e) => update("date", e.target.value)} />
               </label>
               <label>
                 <span>Time</span>
                 <input type="time" step={1800} value={details.time} onChange={(e) => update("time", e.target.value)} />
               </label>
+              {dateError ? <p className="order-form-error form-grid-full">{dateError}</p> : null}
               {details.method === "delivery" ? (
                 <>
                   <label>

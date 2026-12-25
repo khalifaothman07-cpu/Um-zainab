@@ -77,6 +77,11 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   }
 
   const addOne = (current: OrderLine[], slug: string, quantity: number, mix?: Record<string, number>) => {
+    // One mixed box per order: a new box replaces the one already there.
+    if (slug === mixedBoxSlug) {
+      const existing = current.find((l) => l.slug === mixedBoxSlug);
+      if (existing) return current.map((l) => (l.id === existing.id ? { ...l, quantity, mix } : l));
+    }
     if (!mix) {
       const existing = current.find((l) => l.slug === slug && !l.mix);
       if (existing) return current.map((l) => (l.id === existing.id ? { ...l, quantity: l.quantity + quantity } : l));
