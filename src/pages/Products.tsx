@@ -22,8 +22,9 @@ export function Products() {
               <p className="eyebrow">The menu</p>
               <h1>Pick your favourites.</h1>
               <p>
-                Cookies and brownies are sold by the piece; cheesecakes, cupcakes,
-                cakes, pastries and tiramisu are sold by weight. Tap a dessert to
+                Cookies, brownies, cupcakes, pastries, mini cakes and individual
+                cheesecakes are sold by the piece. San Sebastián cheesecake and
+                tiramisu are sold by weight. Tap a dessert to
                 choose how much. Minimum order {formatBD(individualMinimumOrderBD)}.
               </p>
             </>

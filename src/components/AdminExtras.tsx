@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { products } from "../data/site";
+import { pricingFor } from "../data/prices";
 import { supabase } from "../lib/supabase";
 import { isPreview } from "../lib/env";
 import { sampleApproved, sampleBusinesses } from "../data/adminSample";
@@ -96,7 +97,7 @@ export function TradePricesEditor() {
   useEffect(() => {
     if (isPreview) {
       const map: Record<string, PriceRow> = {};
-      for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: "per piece", min_qty: "" };
+      for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: pricingFor(p.slug).unit === "piece" ? "per piece" : "per kg", min_qty: "" };
       setRows(map);
       setStatus("idle");
       return;
@@ -106,7 +107,7 @@ export function TradePricesEditor() {
       .select("slug, price_bd, unit_label, min_qty")
       .then(({ data }) => {
         const map: Record<string, PriceRow> = {};
-        for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: "per piece", min_qty: "" };
+        for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: pricingFor(p.slug).unit === "piece" ? "per piece" : "per kg", min_qty: "" };
         for (const r of (data as { slug: string; price_bd: number; unit_label: string; min_qty: number | null }[]) ?? []) {
           map[r.slug] = { slug: r.slug, price_bd: String(r.price_bd), unit_label: r.unit_label, min_qty: r.min_qty ? String(r.min_qty) : "" };
         }

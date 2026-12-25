@@ -4,7 +4,7 @@ import { linePrice, mixPrice, mixedBoxSlug, quantityLabel } from "../data/prices
 
 // The individual customer's order: product + quantity (pieces or grams), or a
 // mixed box with its contents. Stored on this device only until they order.
-const STORAGE_KEY = "dessora-order-v1";
+const STORAGE_KEY = "dessora-order-v2";
 const validSlugs = new Set([...products.map((p) => p.slug), mixedBoxSlug]);
 
 export type OrderLine = { id: string; slug: string; quantity: number; mix?: Record<string, number> };

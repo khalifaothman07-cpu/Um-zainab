@@ -11,8 +11,8 @@ export const ar: Record<string, string> = {
   "For my business": "لعملي التجاري",
   Business: "الأعمال",
   "Shopping for": "أتسوّق لـ",
-  "Cookies and brownies by the piece, cakes and desserts by weight. Order for yourself, your family or a gathering.":
-    "الكوكيز والبراونيز بالقطعة، والكيك والحلويات بالوزن. اطلب لنفسك أو لعائلتك أو لمناسبتك.",
+  "Single desserts by the piece, cheesecake and tiramisu by weight. Order for yourself, your family or a gathering.":
+    "الحلويات الفردية بالقطعة، والتشيز كيك والتيراميسو بالوزن. اطلب لنفسك أو لعائلتك أو لمناسبة.",
   "Wholesale supply for cafés, restaurants, hotels and offices. Send an inquiry and we'll send you pricing.":
     "توريد بالجملة للمقاهي والمطاعم والفنادق والمكاتب. أرسل استفسارك وسنرسل لك الأسعار.",
   "Shop desserts": "تسوّق الحلويات",
@@ -59,8 +59,8 @@ export const ar: Record<string, string> = {
   // ---- individual home ----
   "Fresh desserts · Bahrain": "حلويات طازجة · البحرين",
   "Baked fresh, made to order.": "تُخبز طازجة، حسب طلبك.",
-  "Cookies and brownies by the piece, cheesecakes, cakes and tiramisu by weight. Choose what you'd like and place your order on WhatsApp.":
-    "الكوكيز والبراونيز بالقطعة، والتشيز كيك والكيك والتيراميسو بالوزن. اختر ما تحب وأكمل طلبك عبر واتساب.",
+  "Cookies, brownies, cupcakes and pastries by the piece, San Sebastián cheesecake and tiramisu by weight. Choose what you'd like and place your order on WhatsApp.":
+    "الكوكيز والبراونيز والكب كيك والمعجنات بالقطعة، وتشيز كيك سان سيباستيان والتيراميسو بالوزن. اختر ما تحب وأكمل طلبك عبر واتساب.",
   "See the menu": "شاهد القائمة",
   "Ask us on WhatsApp": "اسألنا على واتساب",
   Favourites: "المفضّلة",
@@ -70,8 +70,8 @@ export const ar: Record<string, string> = {
   "How it works": "كيف يعمل",
   "Three steps to dessert.": "ثلاث خطوات إلى الحلوى.",
   "Pick your desserts": "اختر حلوياتك",
-  "Cookies and brownies by the piece, cheesecakes, cakes and tiramisu by weight.":
-    "الكوكيز والبراونيز بالقطعة، والتشيز كيك والكيك والتيراميسو بالوزن.",
+  "Cookies, brownies, cupcakes and pastries by the piece. San Sebastián cheesecake and tiramisu by weight.":
+    "الكوكيز والبراونيز والكب كيك والمعجنات بالقطعة. تشيز كيك سان سيباستيان والتيراميسو بالوزن.",
   "Place your order": "أكمل طلبك",
   "It opens WhatsApp with your order filled in, ready to send to us.": "يفتح واتساب وطلبك مكتوب وجاهز للإرسال إلينا.",
   "Collect or get it delivered": "استلم أو اطلب التوصيل",
@@ -125,8 +125,8 @@ export const ar: Record<string, string> = {
   // ---- products ----
   "The menu": "القائمة",
   "Pick your favourites.": "اختر ما تحب.",
-  "Cookies and brownies are sold by the piece; cheesecakes, cupcakes, cakes, pastries and tiramisu are sold by weight. Tap a dessert to choose how much. Minimum order":
-    "الكوكيز والبراونيز تُباع بالقطعة، والتشيز كيك والكب كيك والكيك والمعجنات والتيراميسو تُباع بالوزن. اضغط على الحلوى لتختار الكمية. الحد الأدنى للطلب",
+  "Cookies, brownies, cupcakes, pastries, mini cakes and individual cheesecakes are sold by the piece. San Sebastián cheesecake and tiramisu are sold by weight. Tap a dessert to choose how much. Minimum order":
+    "الكوكيز والبراونيز والكب كيك والمعجنات والكيك الصغير والتشيز كيك الفردي تُباع بالقطعة. وتشيز كيك سان سيباستيان والتيراميسو يُباعان بالوزن. اضغط على الحلوى لتختار الكمية. الحد الأدنى للطلب",
   "The Dessora range": "منتجات Dessora",
   "Ready to serve. Built to sell.": "جاهزة للتقديم. مصممة للبيع.",
   "Every dessert is individually portioned and finished to the same standard, batch after batch. Add the ones that fit your menu to your inquiry and we'll quote on exactly those.":
@@ -550,6 +550,7 @@ export const ar: Record<string, string> = {
   "Gluten (wheat), Eggs, Milk, Tree nuts (walnuts)": "الغلوتين (القمح)، البيض، الحليب، المكسرات (الجوز)",
 
   // ---- Dec 25 checkout changes ----
+  "Single-serve desserts are priced per piece. San Sebastián cheesecake and tiramisu are priced by weight. Prices are in Bahraini Dinar.": "الحلويات الفردية تُسعَّر بالقطعة، وتشيز كيك سان سيباستيان والتيراميسو بالوزن. الأسعار بالدينار البحريني.",
   "Time": "الوقت",
   ", or": "، أو",
   to: "إلى",

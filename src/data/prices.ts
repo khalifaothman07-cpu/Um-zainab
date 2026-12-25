@@ -12,17 +12,17 @@ export type Pricing =
   | { unit: "gram"; pricePerKg: number | null };
 
 export const individualPricing: Record<string, Pricing> = {
-  // ---- per piece ----
+  // ---- per piece: single-serve items ----
   "chocolate-chip-cookie": { unit: "piece", pricePerPiece: null },
   "fudge-brownie": { unit: "piece", pricePerPiece: null },
+  "chocolate-cupcake": { unit: "piece", pricePerPiece: null },
+  "blue-velvet-cupcake": { unit: "piece", pricePerPiece: null },
+  "cream-puff-pastry": { unit: "piece", pricePerPiece: null },
+  "blueberry-cheesecake": { unit: "piece", pricePerPiece: null }, // individual cheesecake
+  "carrot-walnut-cake": { unit: "piece", pricePerPiece: null }, // mini two-layer cake
 
-  // ---- by weight (price per kilogram; 500 g costs half) ----
-  "blueberry-cheesecake": { unit: "gram", pricePerKg: null },
+  // ---- by weight (price per kilogram; 500 g costs half): cut from a whole cake or tray ----
   "san-sebastian-cheesecake": { unit: "gram", pricePerKg: null },
-  "chocolate-cupcake": { unit: "gram", pricePerKg: null },
-  "blue-velvet-cupcake": { unit: "gram", pricePerKg: null },
-  "carrot-walnut-cake": { unit: "gram", pricePerKg: null },
-  "cream-puff-pastry": { unit: "gram", pricePerKg: null },
   "classic-tiramisu": { unit: "gram", pricePerKg: null },
 };
 

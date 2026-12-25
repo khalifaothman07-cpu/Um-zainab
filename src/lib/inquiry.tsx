@@ -4,7 +4,7 @@ import { products } from "../data/site";
 // The "inquiry list": products a business has shortlisted while browsing,
 // carried into the wholesale inquiry form. Stored on-device only.
 const STORAGE_KEY = "dessora-inquiry-v1";
-const QTY_KEY = "dessora-inquiry-qty-v1";
+const QTY_KEY = "dessora-inquiry-qty-v2";
 const validSlugs = new Set(products.map((p) => p.slug));
 
 type InquiryContextValue = {

@@ -34,7 +34,7 @@ const individualFeatured = ["chocolate-chip-cookie", "fudge-brownie", "san-sebas
 const individualSteps = [
   {
     title: "Pick your desserts",
-    copy: "Cookies and brownies by the piece, cheesecakes, cakes and tiramisu by weight.",
+    copy: "Cookies, brownies, cupcakes and pastries by the piece. San Sebastián cheesecake and tiramisu by weight.",
   },
   {
     title: "Place your order",
@@ -55,8 +55,8 @@ function IndividualHome() {
             <p className="eyebrow">Fresh desserts · Bahrain</p>
             <h1>Baked fresh, made to order.</h1>
             <p className="hero-lede">
-              Cookies and brownies by the piece, cheesecakes, cakes and tiramisu
-              by weight. Choose what you'd like and place your order on WhatsApp.
+              Cookies, brownies, cupcakes and pastries by the piece, San Sebastián
+              cheesecake and tiramisu by weight. Choose what you'd like and place your order on WhatsApp.
             </p>
             <div className="button-row">
               <Link className="button button-primary" to="/products">

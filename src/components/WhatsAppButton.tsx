@@ -54,7 +54,7 @@ export function InquiryBar() {
           </span>
           <span>
             <small>
-              {count} item{count === 1 ? "" : "s"}
+              {`${count} item${count === 1 ? "" : "s"}`}
               {subtotal > 0 ? ` · ${formatBD(subtotal)}${hasUnpriced ? "+" : ""}` : ""}
             </small>
             <strong>Place order</strong>

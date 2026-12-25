@@ -7,7 +7,7 @@ const options: { value: Audience; title: string; copy: string; action: string; p
   {
     value: "individual",
     title: "For me",
-    copy: "Cookies and brownies by the piece, cakes and desserts by weight. Order for yourself, your family or a gathering.",
+    copy: "Single desserts by the piece, cheesecake and tiramisu by weight. Order for yourself, your family or a gathering.",
     action: "Shop desserts",
     photo: "chocolate-chip-cookie",
   },
