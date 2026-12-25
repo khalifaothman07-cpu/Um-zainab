@@ -1000,3 +1000,4 @@ html[dir="rtl"] .product-card-category, html[dir="rtl"] .hero-photo-label { left
 .admin-order-ref { letter-spacing: .04em; }
 .admin-wa-button { margin-top: .5rem; display: inline-flex; }
 .admin-wa-button { padding: .45rem .9rem; font-size: .85rem; border: 1.5px solid currentColor; border-radius: 999px; text-decoration: none; gap: .35rem; }
+.admin-wa-button.is-primary { background: var(--maroon); color: var(--butter-pale); border-color: transparent; }

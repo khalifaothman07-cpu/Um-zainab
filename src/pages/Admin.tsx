@@ -293,11 +293,22 @@ function OrderDashboard() {
                   </p>
                   {(() => {
                     const href = customerWhatsAppLink(order.phone, confirmationMessage(order));
-                    return href ? (
-                      <a className="button button-small admin-wa-button" href={href} target="_blank" rel="noopener noreferrer">
-                        Message on WhatsApp <span aria-hidden="true">↗</span>
+                    if (!href) return null;
+                    const isNew = order.order_status === "new";
+                    return (
+                      <a
+                        className={`button button-small admin-wa-button${isNew ? " is-primary" : ""}`}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        // One tap: marks the order confirmed and opens WhatsApp with the message ready.
+                        onClick={() => {
+                          if (isNew) void updateOrder(order.id, { order_status: "confirmed" });
+                        }}
+                      >
+                        {isNew ? "Confirm on WhatsApp" : "Message on WhatsApp"} <span aria-hidden="true">↗</span>
                       </a>
-                    ) : null;
+                    );
                   })()}
                 </div>
                 <div className="admin-pills">
