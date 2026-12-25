@@ -126,7 +126,7 @@ function BusinessHome() {
             <p className="hero-lede">
               Dessora supplies cafés, restaurants, hotels and businesses with
               ready-to-serve cheesecakes, cupcakes, bakes and classics, made in
-              small batches and delivered fresh.
+              batches and delivered fresh.
             </p>
             <div className="button-row">
               <InquiryCta />

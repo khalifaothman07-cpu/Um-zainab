@@ -83,8 +83,8 @@ export const ar: Record<string, string> = {
 
   // ---- business home ----
   "Wholesale desserts · Bahrain": "حلويات بالجملة · البحرين",
-  "Dessora supplies cafés, restaurants, hotels and businesses with ready-to-serve cheesecakes, cupcakes, bakes and classics, made in small batches and delivered fresh.":
-    "تورّد Dessora للمقاهي والمطاعم والفنادق والأعمال تشيز كيك وكب كيك ومخبوزات وحلويات كلاسيكية جاهزة للتقديم، تُحضّر بدفعات صغيرة وتصل طازجة.",
+  "Dessora supplies cafés, restaurants, hotels and businesses with ready-to-serve cheesecakes, cupcakes, bakes and classics, made in batches and delivered fresh.":
+    "تورّد Dessora للمقاهي والمطاعم والفنادق والأعمال تشيز كيك وكب كيك ومخبوزات وحلويات كلاسيكية جاهزة للتقديم، تُحضّر على دفعات وتصل طازجة.",
   "View the range": "شاهد المنتجات",
   "Our range": "منتجاتنا",
   "The range": "المنتجات",
@@ -415,14 +415,14 @@ export const ar: Record<string, string> = {
   // ---- about ----
   "About · Est.": "من نحن · تأسست",
   "The Aura of Desserts": "هالة الحلويات",
-  "Dessora is a Bahraini dessert kitchen. We bake in small batches and make every order fresh, whether it's a box of cookies for tonight or a cheesecake for the weekend.":
-    "Dessora مطبخ حلويات بحريني. نخبز بدفعات صغيرة ونحضّر كل طلب طازجًا، سواء كان علبة كوكيز لليلة أو تشيز كيك لعطلة نهاية الأسبوع.",
+  "Dessora is a Bahraini dessert kitchen. We bake in batches and make every order fresh, whether it's a box of cookies for tonight or a cheesecake for the weekend.":
+    "Dessora مطبخ حلويات بحريني. نخبز على دفعات ونحضّر كل طلب طازجًا، سواء كان علبة كوكيز لليلة أو تشيز كيك لعطلة نهاية الأسبوع.",
   "Dessora is a Bahraini dessert supplier. We bake for the businesses that serve them, so every café, restaurant and hotel we work with can offer desserts worth talking about.":
     "Dessora مورّد حلويات بحريني. نخبز للأعمال التي تقدّمها، ليقدّم كل مقهى ومطعم وفندق نعمل معه حلويات تستحق الحديث عنها.",
   "Our story": "قصتنا",
-  "Small-batch roots. Supplier standards.": "جذور الدفعات الصغيرة. معايير المورّدين.",
-  "Dessora grew out of a small-batch kitchen in Bahrain, where every dessert was made to order and finished by hand. As more businesses asked to stock what we made, we built Dessora around them.":
-    "نشأت Dessora من مطبخ صغير في البحرين، حيث كانت كل حلوى تُحضّر حسب الطلب وتُزيّن يدويًا. ومع طلب المزيد من الأعمال لمنتجاتنا، بنينا Dessora من أجلهم.",
+  "Batch-baked roots. Supplier standards.": "جذور الخَبز على دفعات. معايير المورّدين.",
+  "Dessora grew out of a batch-baking kitchen in Bahrain, where every dessert was made to order and finished by hand. As more businesses asked to stock what we made, we built Dessora around them.":
+    "نشأت Dessora من مطبخ يخبز على دفعات في البحرين، حيث كانت كل حلوى تُحضّر حسب الطلب وتُزيّن يدويًا. ومع طلب المزيد من الأعمال لمنتجاتنا، بنينا Dessora من أجلهم.",
   "Today our range is designed for trade: individually portioned, consistently finished and ready to serve the moment it arrives. The care stayed the same. The scale is what changed.":
     "اليوم صُممت منتجاتنا للتجارة: حصص فردية بجودة ثابتة وجاهزة للتقديم فور وصولها. بقي الاهتمام كما هو، وتغيّر الحجم فقط.",
   "What we stand for": "ما نؤمن به",
@@ -431,7 +431,7 @@ export const ar: Record<string, string> = {
   "Consistency you can plan around": "جودة ثابتة يمكنك الاعتماد عليها",
   "The same recipe, portion and finish every time, so what's on your counter matches what's on your menu.":
     "نفس الوصفة والحصة والتزيين في كل مرة، ليتطابق ما في عرضك مع ما في قائمتك.",
-  "Small-batch quality at trade scale": "جودة الدفعات الصغيرة بحجم تجاري",
+  "Batch-baked quality at trade scale": "جودة الخَبز على دفعات بحجم تجاري",
   "We still bake in considered batches. Volume never comes at the cost of flavour or texture.":
     "ما زلنا نخبز بدفعات مدروسة. الكمية لا تأتي أبدًا على حساب النكهة أو القوام.",
   "A partner, not just a supplier": "شريك، لا مجرد مورّد",

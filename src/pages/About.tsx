@@ -9,7 +9,7 @@ const values = [
     copy: "The same recipe, portion and finish every time, so what's on your counter matches what's on your menu.",
   },
   {
-    title: "Small-batch quality at trade scale",
+    title: "Batch-baked quality at trade scale",
     copy: "We still bake in considered batches. Volume never comes at the cost of flavour or texture.",
   },
   {
@@ -28,7 +28,7 @@ export function About() {
           <h1>{brand.tagline}.</h1>
           <p>
             {mode === "individual"
-              ? "Dessora is a Bahraini dessert kitchen. We bake in small batches and make every order fresh, whether it's a box of cookies for tonight or a cheesecake for the weekend."
+              ? "Dessora is a Bahraini dessert kitchen. We bake in batches and make every order fresh, whether it's a box of cookies for tonight or a cheesecake for the weekend."
               : "Dessora is a Bahraini dessert supplier. We bake for the businesses that serve them, so every café, restaurant and hotel we work with can offer desserts worth talking about."}
           </p>
         </div>
@@ -37,11 +37,11 @@ export function About() {
       <section className="section-shell section-pad about-story">
         <div>
           <p className="eyebrow">Our story</p>
-          <h2>Small-batch roots. Supplier standards.</h2>
+          <h2>Batch-baked roots. Supplier standards.</h2>
         </div>
         <div className="about-story-copy">
           <p>
-            Dessora grew out of a small-batch kitchen in Bahrain, where every
+            Dessora grew out of a batch-baking kitchen in Bahrain, where every
             dessert was made to order and finished by hand. As more businesses
             asked to stock what we made, we built Dessora around them.
           </p>
