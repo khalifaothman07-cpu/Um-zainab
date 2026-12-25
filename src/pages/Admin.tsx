@@ -37,7 +37,7 @@ const ORDER_STATUSES: Order["order_status"][] = [
 export function Admin() {
   if (isPreview) {
     return (
-      <main id="main-content" className="admin-page">
+      <main id="main-content" className="admin-page" data-no-translate dir="ltr" lang="en">
         <OrderDashboard />
       </main>
     );
@@ -62,14 +62,14 @@ function LiveAdmin() {
 
   if (loadingSession) {
     return (
-      <main id="main-content" className="admin-page">
+      <main id="main-content" className="admin-page" data-no-translate dir="ltr" lang="en">
         <p>Loading…</p>
       </main>
     );
   }
 
   return (
-    <main id="main-content" className="admin-page">
+    <main id="main-content" className="admin-page" data-no-translate dir="ltr" lang="en">
       {session ? <AdminGate /> : <LoginForm />}
     </main>
   );

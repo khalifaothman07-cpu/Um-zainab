@@ -55,8 +55,23 @@ function InquiryLink() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [menuTop, setMenuTop] = useState<number | undefined>(undefined);
   const mode = useMode();
   const navigation = navigationFor[mode];
+
+  // The phone menu opens right under the header, wherever the header sits.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const place = () => setMenuTop(Math.max(0, headerRef.current?.getBoundingClientRect().bottom ?? 0));
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, { passive: true });
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
@@ -74,7 +89,7 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="header-inner section-shell">
         <NavLink className="brand" to="/" aria-label="Dessora home" onClick={() => setMenuOpen(false)}>
           <Logo />
@@ -119,7 +134,12 @@ export function SiteHeader() {
         </button>
       </div>
 
-      <div className={`mobile-menu ${menuOpen ? "is-open" : ""}`} id="mobile-navigation" aria-hidden={!menuOpen}>
+      <div
+        className={`mobile-menu ${menuOpen ? "is-open" : ""}`}
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        style={menuTop !== undefined ? { top: menuTop } : undefined}
+      >
         <nav aria-label="Mobile navigation">
           {navigation.map((item) => (
             <NavLink

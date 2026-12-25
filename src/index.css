@@ -121,11 +121,17 @@ main { overflow: clip; }
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 250, 236, 0.92);
-  backdrop-filter: blur(12px);
   border-bottom: 2px solid var(--maroon);
 }
-.header-inner { display: flex; align-items: center; gap: 1.5rem; height: 84px; }
+/* The blur sits on a layer behind the header, not on the header itself:
+   a blur on the header traps the full-screen phone menu inside it. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(255, 250, 236, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.header-inner { position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5rem; height: 84px; }
 .brand { display: inline-flex; flex-shrink: 0; }
 .brand .logo { width: 150px; height: auto; }
 
@@ -166,7 +172,7 @@ main { overflow: clip; }
 .menu-toggle[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
 
 .mobile-menu {
-  position: fixed; inset: 84px 0 0; z-index: 49;
+  position: fixed; inset: 84px 0 0; z-index: 1; overflow-y: auto;
   display: flex; flex-direction: column; gap: 2rem; padding: 2.5rem 32px;
   background: var(--sky);
   visibility: hidden; opacity: 0; transform: translateY(-12px);

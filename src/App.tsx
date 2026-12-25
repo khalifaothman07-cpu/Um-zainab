@@ -17,7 +17,7 @@ import { Account } from "./pages/Account";
 import { MixedBox } from "./pages/MixedBox";
 import { SpecSheet } from "./pages/SpecSheet";
 import { TradeProvider } from "./lib/trade";
-import { LanguageProvider } from "./lib/i18n";
+import { LanguageProvider, titleFor, useLang } from "./lib/i18n";
 import { Wholesale } from "./pages/Wholesale";
 import { Admin } from "./pages/Admin";
 import { Policies } from "./pages/Policies";
@@ -50,17 +50,21 @@ function ScrollAndTitleManager() {
   const location = useLocation();
   const mode = useMode();
   const { audience } = useAudience();
+  const { lang } = useLang();
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [location.pathname]);
+  useEffect(() => {
     const path = location.pathname;
     const product = path.startsWith("/products/") ? products.find((p) => `/products/${p.slug}` === path) : undefined;
     const titles: Record<string, string> = { ...pageTitles.shared, ...pageTitles[mode] };
-    document.title = !audience
+    const title = !audience
       ? "Dessora | Desserts in Bahrain"
       : product
         ? `${product.name} | Dessora`
         : titles[path] ?? "Dessora | The Aura of Desserts";
-  }, [location.pathname, mode, audience]);
+    document.title = titleFor(title, lang);
+  }, [location.pathname, mode, audience, lang]);
   return null;
 }
 

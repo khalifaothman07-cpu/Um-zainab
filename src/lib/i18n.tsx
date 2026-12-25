@@ -39,6 +39,7 @@ const originals = new WeakMap<Node, string>();
 
 function translateNode(node: Node) {
   if (node.nodeType === Node.TEXT_NODE) {
+    if (node.parentElement?.closest("[data-no-translate], script, style")) return;
     const value = node.nodeValue ?? "";
     const out = translate(value);
     if (out !== null) {
@@ -50,6 +51,12 @@ function translateNode(node: Node) {
   if (node.nodeType !== Node.ELEMENT_NODE) return;
   const el = node as Element;
   if (el.closest("[data-no-translate]")) return;
+  translateAttrs(el);
+  el.childNodes.forEach(translateNode);
+}
+
+function translateAttrs(el: Element) {
+  if (el.nodeType !== Node.ELEMENT_NODE || el.closest("[data-no-translate]")) return;
   for (const attr of ATTRS) {
     const v = el.getAttribute(attr);
     if (v === null) continue;
@@ -59,7 +66,6 @@ function translateNode(node: Node) {
       el.setAttribute(attr, out);
     }
   }
-  el.childNodes.forEach(translateNode);
 }
 
 function restore(root: Element) {
@@ -74,6 +80,15 @@ function restore(root: Element) {
       el.removeAttribute(`data-en-${attr}`);
     });
   }
+}
+
+/** The page title in the current language. */
+export function titleFor(title: string, lang: Lang): string {
+  if (lang !== "ar") return title;
+  const direct = translate(title);
+  if (direct) return direct;
+  const m = title.match(/^(.+) \| Dessora$/);
+  return m && ar[m[1]] ? `${ar[m[1]]} | Dessora` : title;
 }
 
 type LangContextValue = { lang: Lang; setLang: (l: Lang) => void };
@@ -96,29 +111,30 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       restore(root);
       return;
     }
-    translateNode(root);
-    const titleOut = translate(document.title);
-    if (titleOut) document.title = titleOut;
+    const opts: MutationObserverInit = {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: [...ATTRS],
+    };
+    // The observer stops watching while it writes its own changes, so the
+    // Arabic it puts in never sets it off again.
     const observer = new MutationObserver((records) => {
-      for (const r of records) {
-        if (r.type === "characterData") translateNode(r.target);
-        else if (r.type === "attributes") translateNode(r.target);
-        else r.addedNodes.forEach(translateNode);
+      observer.disconnect();
+      try {
+        for (const r of records) {
+          if (r.type === "characterData") translateNode(r.target);
+          else if (r.type === "attributes") translateAttrs(r.target as Element);
+          else r.addedNodes.forEach(translateNode);
+        }
+      } finally {
+        observer.observe(root, opts);
       }
     });
-    observer.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
-    const titleEl = document.querySelector("title");
-    const titleObserver = titleEl
-      ? new MutationObserver(() => {
-          const out = translate(document.title);
-          if (out) document.title = out;
-        })
-      : null;
-    if (titleEl && titleObserver) titleObserver.observe(titleEl, { childList: true, characterData: true, subtree: true });
-    return () => {
-      observer.disconnect();
-      titleObserver?.disconnect();
-    };
+    translateNode(root);
+    observer.observe(root, opts);
+    return () => observer.disconnect();
   }, [lang]);
 
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
