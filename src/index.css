@@ -995,3 +995,8 @@ html[dir="rtl"] .product-card-category, html[dir="rtl"] .hero-photo-label { left
 .order-rules li::marker { color: var(--maroon); }
 .inquiry-quantities select { min-width: 7.5rem; padding: 0.45rem 0.7rem; border: 1.5px solid var(--maroon); border-radius: 999px; background: #fff; color: var(--maroon); font: inherit; font-weight: 600; }
 .form-grid-full { grid-column: 1 / -1; margin: 0; }
+.order-ref { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font-size: 1.05rem; }
+.order-ref strong { font-size: 1.5rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.admin-order-ref { letter-spacing: .04em; }
+.admin-wa-button { margin-top: .5rem; display: inline-flex; }
+.admin-wa-button { padding: .45rem .9rem; font-size: .85rem; border: 1.5px solid currentColor; border-radius: 999px; text-decoration: none; gap: .35rem; }

@@ -38,7 +38,7 @@ const individualSteps = [
   },
   {
     title: "Place your order",
-    copy: "It opens WhatsApp with your order filled in, ready to send to us.",
+    copy: "You get an order number straight away, and we confirm it with you on WhatsApp.",
   },
   {
     title: "Collect or get it delivered",
@@ -56,7 +56,7 @@ function IndividualHome() {
             <h1>Baked fresh, made to order.</h1>
             <p className="hero-lede">
               Cookies, brownies, cupcakes and pastries by the piece, San Sebastián
-              cheesecake and tiramisu by weight. Choose what you'd like and place your order on WhatsApp.
+              cheesecake and tiramisu by weight. Choose what you'd like and place your order in a minute.
             </p>
             <div className="button-row">
               <Link className="button button-primary" to="/products">

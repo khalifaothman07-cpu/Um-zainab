@@ -5,6 +5,7 @@ import { BusinessAccounts, TradePricesEditor } from "../components/AdminExtras";
 import { useNavigate } from "react-router-dom";
 import { isPreview } from "../lib/env";
 import { sampleOrders } from "../data/adminSample";
+import { customerWhatsAppLink } from "../lib/orderRef";
 
 type OrderItemRow = {
   id: string;
@@ -15,6 +16,22 @@ type OrderItemRow = {
   line_total_bd: number;
   selected_options: { group: string; label: string; price_delta_bd: number }[];
 };
+
+/** The confirmation your mom sends from Dessora's WhatsApp, filled in. */
+function confirmationMessage(order: Order): string {
+  const first = order.customer_name.trim().split(/\s+/)[0] || "there";
+  const when = order.needed_by
+    ? ` for ${new Date(`${order.needed_by}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}`
+    : "";
+  const amount = order.quoted_amount_bd ?? order.total_bd;
+  const pay =
+    order.payment_method === "benefitpay"
+      ? amount
+        ? ` Please pay ${formatBD(amount)} by BenefitPay.`
+        : " We'll send the total to pay by BenefitPay."
+      : "";
+  return `Hi ${first}, this is Dessora. Your order ${order.order_ref ?? ""}`.trimEnd() + ` is confirmed${when}.${pay} Thank you!`;
+}
 
 const STATUS_LABELS: Record<Order["order_status"], string> = {
   new: "New",
@@ -270,8 +287,18 @@ function OrderDashboard() {
                 <div>
                   <h3>{order.customer_name}</h3>
                   <p className="admin-order-meta">
+                    {order.order_ref ? <strong className="admin-order-ref">{order.order_ref}</strong> : null}
+                    {order.order_ref ? " · " : null}
                     {order.phone} · {new Date(order.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                   </p>
+                  {(() => {
+                    const href = customerWhatsAppLink(order.phone, confirmationMessage(order));
+                    return href ? (
+                      <a className="button button-small admin-wa-button" href={href} target="_blank" rel="noopener noreferrer">
+                        Message on WhatsApp <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null;
+                  })()}
                 </div>
                 <div className="admin-pills">
                   {order.account_type ? (

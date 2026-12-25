@@ -20,6 +20,7 @@ export const sampleOrders: Order[] = [
   {
     ...base,
     id: "s1",
+    order_ref: "DS-7K3QP",
     created_at: at(0.3),
     customer_name: "Sara M.",
     phone: "+973 3300 0001",
@@ -36,12 +37,13 @@ export const sampleOrders: Order[] = [
     payment_status: "pending",
     order_status: "new",
     subtotal_bd: 10,
-    delivery_fee_bd: 0.5,
-    total_bd: 10.5,
+    delivery_fee_bd: 0,
+    total_bd: 10,
   },
   {
     ...base,
     id: "s2",
+    order_ref: "DS-M4X9T",
     created_at: at(2),
     customer_name: "Noor A.",
     phone: "+973 3300 0002",
@@ -63,6 +65,7 @@ export const sampleOrders: Order[] = [
   {
     ...base,
     id: "s3",
+    order_ref: "DS-2HRWB",
     created_at: at(5),
     customer_name: "Yousef H. · Corner Café",
     phone: "+973 3300 0003",
@@ -84,6 +87,7 @@ export const sampleOrders: Order[] = [
   {
     ...base,
     id: "s4",
+    order_ref: "DS-QP6ZN",
     created_at: at(26),
     customer_name: "Huda K.",
     phone: "+973 3300 0004",
@@ -106,6 +110,7 @@ export const sampleOrders: Order[] = [
   {
     ...base,
     id: "s5",
+    order_ref: "DS-9TCVA",
     created_at: at(50),
     customer_name: "Ali R.",
     phone: "+973 3300 0005",

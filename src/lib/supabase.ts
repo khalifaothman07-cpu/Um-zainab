@@ -16,6 +16,7 @@ export type OrderInsert = {
   needed_by?: string | null;
   notes?: string | null;
   payment_method: "cash" | "benefitpay";
+  order_ref?: string | null;
 };
 
 export type Order = OrderInsert & {

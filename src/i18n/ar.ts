@@ -17,8 +17,8 @@ export const ar: Record<string, string> = {
     "توريد بالجملة للمقاهي والمطاعم والفنادق والمكاتب. أرسل استفسارك وسنرسل لك الأسعار.",
   "Shop desserts": "تسوّق الحلويات",
   "Wholesale inquiry": "استفسار جملة",
-  "Preview only. Orders here go to the real WhatsApp number, so send a test only if you mean to.":
-    "معاينة فقط. الطلبات هنا تصل إلى رقم واتساب الحقيقي، فلا ترسل إلا إذا كنت تقصد ذلك.",
+  "Preview only. Orders you place here aren't saved or sent anywhere.":
+    "نسخة تجريبية فقط. الطلبات هنا لا تُحفظ ولا تُرسل إلى أي مكان.",
 
   // ---- navigation, header, footer ----
   "Skip to content": "انتقل إلى المحتوى",
@@ -59,8 +59,8 @@ export const ar: Record<string, string> = {
   // ---- individual home ----
   "Fresh desserts · Bahrain": "حلويات طازجة · البحرين",
   "Baked fresh, made to order.": "تُخبز طازجة، حسب طلبك.",
-  "Cookies, brownies, cupcakes and pastries by the piece, San Sebastián cheesecake and tiramisu by weight. Choose what you'd like and place your order on WhatsApp.":
-    "الكوكيز والبراونيز والكب كيك والمعجنات بالقطعة، وتشيز كيك سان سيباستيان والتيراميسو بالوزن. اختر ما تحب وأكمل طلبك عبر واتساب.",
+  "Cookies, brownies, cupcakes and pastries by the piece, San Sebastián cheesecake and tiramisu by weight. Choose what you'd like and place your order in a minute.":
+    "الكوكيز والبراونيز والكب كيك والمعجنات بالقطعة، وتشيز كيك سان سيباستيان والتيراميسو بالوزن. اختر ما تحب وأكمل طلبك في دقيقة.",
   "See the menu": "شاهد القائمة",
   "Ask us on WhatsApp": "اسألنا على واتساب",
   Favourites: "المفضّلة",
@@ -649,4 +649,14 @@ export const arTitles: Record<string, string> = {
   "Date needed *": "تاريخ الطلب *",
   "You already have a mixed box in your order. Changes here update that box.": "لديك علبة مشكّلة في طلبك. أي تغيير هنا يحدّث نفس العلبة.",
   "Update box and place order": "حدّث العلبة وأكمل الطلب",
+  "We couldn't save your order just now.": "لم نتمكن من حفظ طلبك الآن.",
+  "Send it to us on WhatsApp instead. Everything is filled in, including your order number.": "أرسله لنا عبر واتساب بدلًا من ذلك. كل التفاصيل جاهزة، ومعها رقم طلبك.",
+  "Order received": "تم استلام الطلب",
+  "Thank you, your order is in.": "شكرًا لك، وصلنا طلبك.",
+  "Your order number": "رقم طلبك",
+  "We'll message you on WhatsApp to confirm your order and the time. Keep your order number in case you need to ask about it.": "سنراسلك عبر واتساب لتأكيد طلبك والموعد. احتفظ برقم طلبك في حال أردت السؤال عنه.",
+  "Pay once we've confirmed your order on WhatsApp.": "ادفع بعد أن نؤكد طلبك عبر واتساب.",
+  "Check your desserts, add your details and place your order. You get an order number straight away, and we confirm the time on WhatsApp. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.": "راجع حلوياتك، أضف بياناتك وأكمل طلبك. ستحصل على رقم الطلب فورًا، ونؤكد الموعد عبر واتساب. التوصيل يُدفع عبر بنفت باي، والاستلام نقدًا أو عبر بنفت باي.",
+  "Place your order here and you get an order number straight away. We message you on WhatsApp to confirm the time.": "أكمل طلبك هنا وستحصل على رقم الطلب فورًا. ونراسلك عبر واتساب لتأكيد الموعد.",
+  "You get an order number straight away, and we confirm it with you on WhatsApp.": "تحصل على رقم الطلب فورًا، ونؤكده معك عبر واتساب.",
 };

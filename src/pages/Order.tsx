@@ -18,7 +18,7 @@ import {
 } from "../data/prices";
 import { asset, benefitPayIban, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 import { isPreview } from "../lib/env";
-import { openWhatsApp } from "../lib/whatsapp";
+import { newOrderRef } from "../lib/orderRef";
 import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -68,6 +68,8 @@ export function Order() {
   const [details, setDetails] = useState<Details>(initialDetails);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
+  const [orderRef, setOrderRef] = useState<string | null>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [paid, setPaid] = useState<{ method: Details["payment"]; amount: number | null } | null>(null);
   const { available, session, profile, saveProfile } = useAuth();
   const [saveToAccount, setSaveToAccount] = useState(true);
@@ -126,13 +128,13 @@ export function Order() {
   }
 
   // Individual-order WhatsApp message (business inquiries use their own, in InquiryForm).
-  function buildMessage(): string {
+  function buildMessage(ref: string): string {
     const where =
       details.method === "delivery"
         ? `Delivery to: ${details.area ? `${details.area}, ` : ""}${details.address}`
         : "Pickup";
     return [
-      "Hello Dessora, I'd like to place an order:",
+      `Hello Dessora, I'd like to place an order (${ref}):`,
       "",
       ...itemLines(),
       "",
@@ -159,10 +161,6 @@ export function Order() {
       return;
     }
     setStatus("submitting");
-    const message = buildMessage();
-    const href = whatsappLink(message);
-    // One tap: WhatsApp opens from the Place order tap itself, before the save.
-    const opened = openWhatsApp(href);
 
     if (session && saveToAccount) {
       void saveProfile({
@@ -175,46 +173,57 @@ export function Order() {
       });
     }
 
+    // The customer gets an order number on the spot. Dessora confirms on
+    // WhatsApp from their side, so nothing opens on the customer's phone.
+    let ref = newOrderRef();
     let failed = false;
     if (!isPreview) {
-      try {
-        const { error } = await supabase.from("orders").insert({
-          customer_name: details.name,
-          phone: details.phone,
-          delivery_method: details.method,
-          delivery_address: details.method === "delivery" ? [details.area, details.address].filter(Boolean).join(", ") || null : null,
-          order_type: "menu_item",
-          items_requested: itemLines().join("\n"),
-          occasion: "Individual order",
-          needed_by: details.date || null,
-          notes:
-            [
-              totalLine(),
-              details.time ? `Time: ${details.time}` : null,
-              details.notes || null,
-            ]
-              .filter(Boolean)
-              .join("\n") || null,
-          payment_method: details.payment,
-          account_type: "individual",
-          delivery_area: details.method === "delivery" ? details.area || null : null,
-          subtotal_bd: hasUnpriced ? null : subtotal,
-          order_lines: lines.map(({ slug, quantity, mix }) => ({ slug, quantity, mix: mix ?? null })),
-        });
-        failed = Boolean(error);
-      } catch {
-        failed = true;
+      failed = true;
+      // Two tries: a clash on the order number gets a fresh one.
+      for (let attempt = 0; attempt < 2 && failed; attempt++) {
+        try {
+          const { error } = await supabase.from("orders").insert({
+            order_ref: ref,
+            customer_name: details.name,
+            phone: details.phone,
+            delivery_method: details.method,
+            delivery_address: details.method === "delivery" ? [details.area, details.address].filter(Boolean).join(", ") || null : null,
+            order_type: "menu_item",
+            items_requested: itemLines().join("\n"),
+            occasion: "Individual order",
+            needed_by: details.date || null,
+            notes:
+              [
+                totalLine(),
+                details.time ? `Time: ${details.time}` : null,
+                details.notes || null,
+              ]
+                .filter(Boolean)
+                .join("\n") || null,
+            payment_method: details.payment,
+            account_type: "individual",
+            delivery_area: details.method === "delivery" ? details.area || null : null,
+            subtotal_bd: hasUnpriced ? null : subtotal,
+            order_lines: lines.map(({ slug, quantity, mix }) => ({ slug, quantity, mix: mix ?? null })),
+          });
+          failed = Boolean(error);
+          if (error?.code === "23505") ref = newOrderRef();
+          else if (error) break;
+        } catch {
+          failed = true;
+          break;
+        }
       }
     }
 
-    // The WhatsApp message carries the whole order either way, so a failed
-    // save never loses it.
-    setWhatsappHref(href);
+    // If the save fails, the customer can still send the whole order on
+    // WhatsApp, so it's never lost.
+    setOrderRef(ref);
+    setSaveFailed(failed);
+    setWhatsappHref(failed ? whatsappLink(buildMessage(ref)) : null);
     setPaid({ method: details.payment, amount: hasUnpriced || extrasUnknown ? null : total });
     setStatus("success");
     if (!failed) clear();
-    // If the browser blocked the new tab, go to WhatsApp in this one instead.
-    if (!opened && !isPreview) window.location.assign(href);
   }
 
   if (status === "success") {
@@ -222,20 +231,31 @@ export function Order() {
       <main id="main-content">
         <section className="section-shell section-pad order-page">
           <div className="inquiry-success">
-            <p className="eyebrow">Order sent to WhatsApp</p>
-            <h3>Thank you, we'll be in touch.</h3>
-            <p>Your order is in WhatsApp, ready to send. Tap Send there and we'll confirm the time.</p>
-            {whatsappHref ? (
-              <p className="field-hint">
-                <span>WhatsApp didn't open?</span>{" "}
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  Open it again
-                </a>
-              </p>
-            ) : null}
+            {saveFailed ? (
+              <>
+                <p className="eyebrow">One more step</p>
+                <h3>We couldn't save your order just now.</h3>
+                <p>Send it to us on WhatsApp instead. Everything is filled in, including your order number.</p>
+                {whatsappHref ? (
+                  <a className="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                    Send on WhatsApp <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <p className="eyebrow">Order received</p>
+                <h3>Thank you, your order is in.</h3>
+                <p className="order-ref">
+                  <span>Your order number</span> <strong data-no-translate>{orderRef}</strong>
+                </p>
+                <p>We'll message you on WhatsApp to confirm your order and the time. Keep your order number in case you need to ask about it.</p>
+              </>
+            )}
             {paid?.method === "benefitpay" && (benefitPayNumber || benefitPayIban) ? (
               <div className="pay-box">
                 <h4>Pay with BenefitPay</h4>
+                <p className="field-hint">Pay once we've confirmed your order on WhatsApp.</p>
                 <p>
                   <span>Send</span> <strong>{paid.amount === null ? "the amount we confirm" : formatBD(paid.amount)}</strong> <span>to</span>{" "}
                   <strong>{benefitPayNumber ?? benefitPayIban}</strong>
@@ -271,9 +291,9 @@ export function Order() {
           <p className="eyebrow">Your order</p>
           <h1>Ready when you are.</h1>
           <p>
-            Check your desserts, add your details and place your order. It opens
-            WhatsApp with everything filled in, and we confirm the time
-            there. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.
+            Check your desserts, add your details and place your order. You get an
+            order number straight away, and we confirm the time on WhatsApp.
+            Delivery is paid by BenefitPay, pickup by cash or BenefitPay.
           </p>
         </div>
       </section>
@@ -475,7 +495,7 @@ export function Order() {
         <aside className="essentials">
           <article>
             <h3>How it works</h3>
-            <p>Place your order here and it opens WhatsApp with everything filled in. We reply to confirm the time.</p>
+            <p>Place your order here and you get an order number straight away. We message you on WhatsApp to confirm the time.</p>
           </article>
           <article>
             <h3>Pay your way</h3>
