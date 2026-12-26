@@ -11,7 +11,23 @@ export type Pricing =
   | { unit: "piece"; pricePerPiece: number | null }
   | { unit: "gram"; pricePerKg: number | null };
 
-export const individualPricing: Record<string, Pricing> = {
+import { isPreview } from "../lib/env";
+
+// Made-up prices used ONLY in the preview and demo file, so the totals and VAT
+// can be shown working. The live site never uses these.
+const samplePricing: Record<string, Pricing> = {
+  "chocolate-chip-cookie": { unit: "piece", pricePerPiece: 0.5 },
+  "fudge-brownie": { unit: "piece", pricePerPiece: 0.75 },
+  "chocolate-cupcake": { unit: "piece", pricePerPiece: 0.8 },
+  "blue-velvet-cupcake": { unit: "piece", pricePerPiece: 0.8 },
+  "cream-puff-pastry": { unit: "piece", pricePerPiece: 0.6 },
+  "blueberry-cheesecake": { unit: "piece", pricePerPiece: 1.5 },
+  "carrot-walnut-cake": { unit: "piece", pricePerPiece: 1.8 },
+  "san-sebastian-cheesecake": { unit: "gram", pricePerKg: 12 },
+  "classic-tiramisu": { unit: "gram", pricePerKg: 10 },
+};
+
+const realPricing: Record<string, Pricing> = {
   // ---- per piece: single-serve items ----
   "chocolate-chip-cookie": { unit: "piece", pricePerPiece: null },
   "fudge-brownie": { unit: "piece", pricePerPiece: null },
@@ -25,6 +41,8 @@ export const individualPricing: Record<string, Pricing> = {
   "san-sebastian-cheesecake": { unit: "gram", pricePerKg: null },
   "classic-tiramisu": { unit: "gram", pricePerKg: null },
 };
+
+export const individualPricing: Record<string, Pricing> = isPreview ? samplePricing : realPricing;
 
 // Smallest total an individual order can be placed for (only checked once
 // every item in the order has a price).

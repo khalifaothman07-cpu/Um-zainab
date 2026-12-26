@@ -352,13 +352,13 @@ export function Order() {
                 </div>
                 {details.method === "delivery" ? (
                   <div>
-                    <dt>Delivery{details.area ? ` to ${details.area}` : ""}</dt>
+                    <dt>{details.area ? `Delivery to ${details.area}` : "Delivery"}</dt>
                     <dd>{deliveryFee === null ? "Choose your area" : formatBD(deliveryFee)}</dd>
                   </div>
                 ) : null}
                 {showVat ? (
                   <div>
-                    <dt>VAT ({Math.round(vatRate * 100)}%)</dt>
+                    <dt>{`VAT (${Math.round(vatRate * 100)}%)`}</dt>
                     <dd>{hasUnpriced ? "Worked out with your total" : formatBD(vat)}</dd>
                   </div>
                 ) : null}

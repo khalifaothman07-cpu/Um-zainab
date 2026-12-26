@@ -92,7 +92,7 @@ function PreviewBanner() {
   const onAdmin = location.pathname === "/admin";
   return (
     <p className="preview-banner">
-      <span>Preview only. Orders you place here aren't saved or sent anywhere.</span>{" "}
+      <span>Preview only. Prices are samples, and orders you place here aren't saved or sent anywhere.</span>{" "}
       <button type="button" className="preview-banner-link" onClick={() => navigate(onAdmin ? "/" : "/admin")}>
         {onAdmin ? "Back to the site" : "See the admin view"}
       </button>

@@ -17,8 +17,8 @@ export const ar: Record<string, string> = {
     "توريد بالجملة للمقاهي والمطاعم والفنادق والمكاتب. أرسل استفسارك وسنرسل لك الأسعار.",
   "Shop desserts": "تسوّق الحلويات",
   "Wholesale inquiry": "استفسار جملة",
-  "Preview only. Orders you place here aren't saved or sent anywhere.":
-    "نسخة تجريبية فقط. الطلبات هنا لا تُحفظ ولا تُرسل إلى أي مكان.",
+  "Preview only. Prices are samples, and orders you place here aren't saved or sent anywhere.":
+    "نسخة تجريبية فقط. الأسعار للتجربة، والطلبات هنا لا تُحفظ ولا تُرسل إلى أي مكان.",
 
   // ---- navigation, header, footer ----
   "Skip to content": "انتقل إلى المحتوى",
@@ -604,6 +604,7 @@ export const ar: Record<string, string> = {
 // Wording with numbers in it.
 export const arPatterns: [RegExp, (...m: string[]) => string][] = [
   [/^(\d+(?:\.\d+)?) BD$/, (_, n) => `${n} د.ب`],
+  [/^VAT \((\d+)%\)$/, (_, n) => `ضريبة القيمة المضافة (${n}%)`],
   [/^(\d+(?:\.\d+)?) BD \/ piece$/, (_, n) => `${n} د.ب / للقطعة`],
   [/^(\d+(?:\.\d+)?) BD \/ kg$/, (_, n) => `${n} د.ب / للكيلو`],
   [/^(\d+(?:\.\d+)?) BD \+ more$/, (_, n) => `${n} د.ب + المزيد`],
