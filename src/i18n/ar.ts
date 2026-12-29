@@ -657,6 +657,22 @@ export const ar: Record<string, string> = {
     "أكمل طلبك هنا وستحصل على رقم الطلب فورًا. ونراسلك عبر واتساب لتأكيد الموعد.",
   "You get an order number straight away, and we confirm it with you on WhatsApp.":
     "تحصل على رقم الطلب فورًا، ونؤكده معك عبر واتساب.",
+  "At least 10 characters": "10 أحرف على الأقل",
+  "A capital letter": "حرف كبير",
+  "A small letter": "حرف صغير",
+  "A number": "رقم",
+  "Your password doesn't meet all the rules yet.": "كلمة المرور لا تستوفي كل الشروط بعد.",
+  "Change password": "تغيير كلمة المرور",
+  "Type it again *": "اكتبها مرة أخرى *",
+  "The two passwords don't match.": "كلمتا المرور غير متطابقتين.",
+  "Your password is changed.": "تم تغيير كلمة المرور.",
+  "Save new password": "احفظ كلمة المرور الجديدة",
+  Cancel: "إلغاء",
+  "Your password needs at least 10 characters, with a capital letter, a small letter and a number.":
+    "كلمة المرور تحتاج 10 أحرف على الأقل، مع حرف كبير وحرف صغير ورقم.",
+  "For safety, sign out and back in, then change your password.":
+    "للأمان، سجّل الخروج ثم الدخول مرة أخرى، ثم غيّر كلمة المرور.",
+  "Pick a password you haven't used here before.": "اختر كلمة مرور لم تستخدمها هنا من قبل.",
 };
 
 // Wording with numbers in it.

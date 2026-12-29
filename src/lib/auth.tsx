@@ -58,7 +58,10 @@ function friendly(message: string): string {
   if (/already registered/i.test(message)) return "There's already an account with that email. Sign in instead.";
   if (/email not confirmed/i.test(message)) return "Please confirm your email first. The link is in your inbox.";
   if (/rate limit/i.test(message)) return "Too many tries just now. Please wait a few minutes and try again.";
-  if (/password/i.test(message) && /6/.test(message)) return "Your password needs at least 6 characters.";
+  if (/weak|password should|characters/i.test(message))
+    return "Your password needs at least 10 characters, with a capital letter, a small letter and a number.";
+  if (/reauthenticat|recent/i.test(message)) return "For safety, sign out and back in, then change your password.";
+  if (/same.*password|different from the old/i.test(message)) return "Pick a password you haven't used here before.";
   return message;
 }
 

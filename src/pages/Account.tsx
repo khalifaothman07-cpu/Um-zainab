@@ -1,3 +1,4 @@
+import { PasswordChecklist, passwordOk } from "../components/PasswordRules";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { businessTypes, signInOptions } from "../data/site";
@@ -71,6 +72,8 @@ function SignInOrUp() {
       const err = await sendReset(email);
       if (err) setError(err);
       else setNotice("If there's an account with that email, a reset link is on its way.");
+    } else if (!passwordOk(password)) {
+      setError("Your password doesn't meet all the rules yet.");
     } else {
       const fields: Partial<ProfileFields> = {
         account_type: accountType,
@@ -158,11 +161,12 @@ function SignInOrUp() {
             <input
               type="password"
               required
-              minLength={6}
+              minLength={tab === "up" ? 10 : undefined}
               autoComplete={tab === "up" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            {tab === "up" ? <PasswordChecklist password={password} /> : null}
           </label>
         ) : null}
       </div>
@@ -341,6 +345,7 @@ function SignedIn() {
           </button>
         </div>
       </form>
+      <ChangePasswordForm />
       <OrderHistory />
     </>
   );
@@ -498,6 +503,10 @@ function NewPasswordForm() {
       className="inquiry-form account-form"
       onSubmit={async (e) => {
         e.preventDefault();
+        if (!passwordOk(password)) {
+          setError("Your password doesn't meet all the rules yet.");
+          return;
+        }
         setError(await setNewPassword(password));
       }}
     >
@@ -508,17 +517,102 @@ function NewPasswordForm() {
           <input
             type="password"
             required
-            minLength={6}
+            minLength={10}
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          <PasswordChecklist password={password} />
         </label>
       </div>
       {error ? <p className="order-form-error">{error}</p> : null}
       <button type="submit" className="button button-primary">
         Save password
       </button>
+    </form>
+  );
+}
+
+/** Change the password while signed in, without going through email. */
+function ChangePasswordForm() {
+  const { setNewPassword } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  if (!open) {
+    return (
+      <p className="account-hint">
+        <button type="button" className="text-link" onClick={() => setOpen(true)}>
+          Change password
+        </button>
+      </p>
+    );
+  }
+  return (
+    <form
+      className="inquiry-form account-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setError(null);
+        if (!passwordOk(password)) return setError("Your password doesn't meet all the rules yet.");
+        if (password !== confirm) return setError("The two passwords don't match.");
+        setBusy(true);
+        const err = await setNewPassword(password);
+        setBusy(false);
+        if (err) setError(err);
+        else {
+          setDone(true);
+          setPassword("");
+          setConfirm("");
+        }
+      }}
+    >
+      <h3>Change password</h3>
+      <div className="form-grid">
+        <label className="span-2">
+          <span>New password *</span>
+          <input
+            type="password"
+            required
+            minLength={10}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setDone(false);
+            }}
+          />
+          <PasswordChecklist password={password} />
+        </label>
+        <label className="span-2">
+          <span>Type it again *</span>
+          <input
+            type="password"
+            required
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+        </label>
+      </div>
+      {error ? <p className="order-form-error">{error}</p> : null}
+      {done ? (
+        <p className="account-notice" role="status">
+          Your password is changed.
+        </p>
+      ) : null}
+      <div className="button-row account-actions">
+        <button type="submit" className="button button-primary" disabled={busy}>
+          {busy ? "Saving…" : "Save new password"}
+        </button>
+        <button type="button" className="text-link" onClick={() => setOpen(false)}>
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }

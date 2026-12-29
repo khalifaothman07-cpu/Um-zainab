@@ -2481,3 +2481,27 @@ html[dir="rtl"] .hero-photo-label {
   color: var(--butter-pale);
   border-color: transparent;
 }
+.password-rules {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.password-rules li.is-met {
+  color: #2f7a46;
+  font-weight: 600;
+}
+.admin-2fa-qr {
+  display: block;
+  margin: 1rem 0;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 12px;
+}
+.admin-2fa-secret {
+  word-break: break-all;
+  font-size: 0.85rem;
+}

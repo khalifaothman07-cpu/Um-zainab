@@ -89,14 +89,26 @@ function LiveAdmin() {
 }
 
 // Customers can have accounts too, so being signed in isn't enough: only
-// accounts on the admins list see the dashboard.
+// accounts on the admins list get in, and only after a second step with an
+// authenticator app (2FA). The database enforces the same rule: is_admin()
+// is only true once the sign-in has passed 2FA, so skipping this page gets
+// nothing.
 function AdminGate() {
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [isAdminAccount, setIsAdminAccount] = useState<boolean | null>(null);
+  const [level, setLevel] = useState<"aal1" | "aal2" | null>(null);
+
+  async function checkLevel() {
+    const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    setLevel(data?.currentLevel === "aal2" ? "aal2" : "aal1");
+  }
+
   useEffect(() => {
-    supabase.rpc("is_admin").then(({ data, error }) => setIsAdmin(!error && data === true));
+    supabase.rpc("is_admin_account").then(({ data, error }) => setIsAdminAccount(!error && data === true));
+    void checkLevel();
   }, []);
-  if (isAdmin === null) return <p>Loading…</p>;
-  if (!isAdmin) {
+
+  if (isAdminAccount === null || level === null) return <p>Loading…</p>;
+  if (!isAdminAccount) {
     return (
       <div className="admin-login">
         <h1>Order dashboard</h1>
@@ -107,7 +119,106 @@ function AdminGate() {
       </div>
     );
   }
+  if (level !== "aal2") return <TwoStep onDone={() => void checkLevel()} />;
   return <OrderDashboard />;
+}
+
+/** Sets up 2FA the first time, then asks for the 6-digit code at each sign-in. */
+function TwoStep({ onDone }: { onDone: () => void }) {
+  const [factorId, setFactorId] = useState<string | null>(null);
+  const [setup, setSetup] = useState<{ qr: string; secret: string } | null>(null);
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) {
+        setError(error.message);
+        setReady(true);
+        return;
+      }
+      const verified = data.totp.find((f) => f.status === "verified");
+      if (verified) {
+        setFactorId(verified.id);
+        setReady(true);
+        return;
+      }
+      // Clear any half-finished setup, then start a fresh one.
+      for (const f of data.all.filter((f) => f.status !== "verified")) {
+        await supabase.auth.mfa.unenroll({ factorId: f.id });
+      }
+      const enrolled = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "Dessora admin" });
+      if (enrolled.error) setError(enrolled.error.message);
+      else {
+        setFactorId(enrolled.data.id);
+        setSetup({ qr: enrolled.data.totp.qr_code, secret: enrolled.data.totp.secret });
+      }
+      setReady(true);
+    })();
+  }, []);
+
+  async function verify(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!factorId) return;
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code: code.replace(/\s/g, "") });
+    setBusy(false);
+    if (error) setError("That code didn't work. Check the app and try the newest code.");
+    else onDone();
+  }
+
+  if (!ready) return <p>Loading…</p>;
+  return (
+    <div className="admin-login">
+      <p className="eyebrow">Dessora</p>
+      <h1>{setup ? "Set up two-step sign-in" : "Enter your code"}</h1>
+      {setup ? (
+        <>
+          <p>
+            Open an authenticator app (Google Authenticator or Microsoft Authenticator), tap <strong>+</strong>, and
+            scan this code. You only do this once.
+          </p>
+          <img
+            className="admin-2fa-qr"
+            src={setup.qr}
+            alt="Code to scan with your authenticator app"
+            width={200}
+            height={200}
+          />
+          <p className="field-hint">
+            Can't scan it? Type this key into the app instead: <code className="admin-2fa-secret">{setup.secret}</code>
+          </p>
+          <p>Then type the 6-digit code the app shows.</p>
+        </>
+      ) : (
+        <p>Open your authenticator app and type the 6-digit code for Dessora.</p>
+      )}
+      <form onSubmit={verify} className="admin-login-form">
+        <label>
+          <span>6-digit code</span>
+          <input
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9 ]{6,7}"
+            required
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+          />
+        </label>
+        {error ? <p className="order-form-error">{error}</p> : null}
+        <button type="submit" className="button button-primary" disabled={busy || !factorId}>
+          {busy ? "Checking…" : "Continue"}
+        </button>
+        <button type="button" className="text-link" onClick={() => supabase.auth.signOut()}>
+          Sign out
+        </button>
+      </form>
+    </div>
+  );
 }
 
 function LoginForm() {

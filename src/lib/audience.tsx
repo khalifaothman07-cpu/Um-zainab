@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-// Who the visitor is shopping as. Chosen on the start page, remembered on
-// this device, and switchable from the header at any time.
+// Who the visitor is shopping as. Chosen on the start page each visit (kept
+// while the tab stays open), and switchable from the header at any time.
 export type Audience = "individual" | "business";
 const STORAGE_KEY = "dessora-audience-v1";
 
@@ -11,7 +11,7 @@ function readInitial(): Audience | null {
     // shared on Instagram or sent to a café).
     const param = new URLSearchParams(window.location.search).get("for");
     if (param === "business" || param === "individual") return param;
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = sessionStorage.getItem(STORAGE_KEY);
     return stored === "business" || stored === "individual" ? stored : null;
   } catch {
     return null;
@@ -31,7 +31,7 @@ export function AudienceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!audience) return;
     try {
-      localStorage.setItem(STORAGE_KEY, audience);
+      sessionStorage.setItem(STORAGE_KEY, audience);
     } catch {
       // storage unavailable: they'll just be asked again next visit
     }
