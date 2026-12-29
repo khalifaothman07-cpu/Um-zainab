@@ -63,21 +63,18 @@ Project: `um-zainab-confectionery`. Every table has row-level security on.
 - `approved_businesses`, `trade_prices`: managed by admins; approved businesses read trade prices.
 - `admins`: who can use `/admin`. Add someone by their user id after they sign up.
 
-Migrations up to and including `20261225000000_order_hardening.sql` are applied to the live database. **Apply these when the new site launches, not before:**
-
-- `20261223000000_delivery_fees_by_area.sql`: delivery fee by area, and the 24-hour notice check
-- `20261225000100_order_reference.sql`: order numbers like DS-7K3QP
+All migrations in `supabase/migrations/` are applied to the live database (the last two on Dec 29, 2026, at launch).
 
 `supabase/functions/notify-new-order` is an email alert that isn't switched on.
 
 ## Going live checklist
 
-1. Merge the work branch into `main` (Vercel deploys it).
-2. Apply the two pending migrations above.
+1. Done Dec 29, 2026: work branch merged into `main` and all migrations applied.
+2. Done Dec 29, 2026: a live test order saved and was removed.
 3. In Supabase, Authentication, URL Configuration: set the Site URL to `https://umzainab.shop`.
 4. The owner signs up at `/account` with admin@umzainab.shop; insert her user id into `public.admins`.
 5. Fill in real prices in `src/data/prices.ts` and the BenefitPay details in `src/data/site.ts`.
-6. Place a test order and check it shows in `/admin`.
+6. Choose how the owner hears about new orders (see Known limits).
 
 ## Known limits
 

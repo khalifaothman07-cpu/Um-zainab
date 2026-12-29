@@ -1,3 +1,4 @@
+-- Applied to the live database on Dec 29, 2026, at launch.
 -- Order numbers customers see on the site (like DS-7K3QP). Not applied yet:
 -- apply at go-live with the other pending migrations.
 alter table public.orders add column if not exists order_ref text;

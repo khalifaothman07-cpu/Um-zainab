@@ -1,3 +1,4 @@
+-- Applied to the live database on Dec 29, 2026, at launch.
 -- Delivery fees by area: 1 BD everywhere, 2.5 BD to Diyar Al Muharraq and
 -- Durrat Al Bahrain (owner's rule, Dec 25). The site sends the area; the
 -- database works out the fee so a browser can't set its own.
