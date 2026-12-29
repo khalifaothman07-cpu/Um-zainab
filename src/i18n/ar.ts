@@ -673,6 +673,7 @@ export const ar: Record<string, string> = {
   "For safety, sign out and back in, then change your password.":
     "للأمان، سجّل الخروج ثم الدخول مرة أخرى، ثم غيّر كلمة المرور.",
   "Pick a password you haven't used here before.": "اختر كلمة مرور لم تستخدمها هنا من قبل.",
+  "Open the order dashboard →": "افتح لوحة الطلبات ←",
 };
 
 // Wording with numbers in it.
