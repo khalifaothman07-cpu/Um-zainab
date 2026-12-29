@@ -40,7 +40,9 @@ export function SpecSheet() {
                   <td data-l="Portion">{d.portion ?? soon}</td>
                   <td data-l="Shelf life">{d.shelfLife ?? soon}</td>
                   <td data-l="Storage">{d.storage ?? soon}</td>
-                  <td data-l="Allergens">{d.allergens ? d.allergens.join(", ") || "None of the main allergens" : soon}</td>
+                  <td data-l="Allergens">
+                    {d.allergens ? d.allergens.join(", ") || "None of the main allergens" : soon}
+                  </td>
                 </tr>
               );
             })}
@@ -48,7 +50,8 @@ export function SpecSheet() {
         </table>
       </div>
       <p className="field-hint">
-        {brand.name} · CR {brand.cr} · WhatsApp {whatsappNumberDisplay}. Our kitchen handles nuts, dairy, gluten and eggs.
+        {brand.name} · CR {brand.cr} · WhatsApp {whatsappNumberDisplay}. Our kitchen handles nuts, dairy, gluten and
+        eggs.
       </p>
     </main>
   );

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Slogan } from "../components/Logo";
 import { ProductCard } from "../components/ProductCard";
 import { SectionHeading } from "../components/SectionHeading";
@@ -7,8 +7,9 @@ import { useMode } from "../lib/audience";
 import { InstagramSection } from "../components/InstagramSection";
 import { featuredSlugs, products, segments } from "../data/site";
 
-const heroPhotos = ["san-sebastian-cheesecake", "blue-velvet-cupcake", "classic-tiramisu"]
-  .map((slug) => products.find((p) => p.slug === slug)!);
+const heroPhotos = ["san-sebastian-cheesecake", "blue-velvet-cupcake", "classic-tiramisu"].map((slug) =>
+  products.find((p) => p.slug === slug)!
+);
 
 const steps = [
   {
@@ -55,8 +56,8 @@ function IndividualHome() {
             <p className="eyebrow">Fresh desserts · Bahrain</p>
             <h1>Baked fresh, made to order.</h1>
             <p className="hero-lede">
-              Cookies, brownies, cupcakes and pastries by the piece, San Sebastián
-              cheesecake and tiramisu by weight. Choose what you'd like and place your order in a minute.
+              Cookies, brownies, cupcakes and pastries by the piece, San Sebastián cheesecake and tiramisu by weight.
+              Choose what you'd like and place your order in a minute.
             </p>
             <div className="button-row">
               <Link className="button button-primary" to="/products">
@@ -69,8 +70,19 @@ function IndividualHome() {
             {["chocolate-chip-cookie", "fudge-brownie", "classic-tiramisu"].map((slug, i) => {
               const p = products.find((x) => x.slug === slug)!;
               return (
-                <Link to={`/products/${p.slug}`} className={`hero-photo hero-photo-${i + 1}`} key={p.slug} aria-label={`Order ${p.name}`}>
-                  <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} fetchPriority={i === 0 ? "high" : undefined} />
+                <Link
+                  to={`/products/${p.slug}`}
+                  className={`hero-photo hero-photo-${i + 1}`}
+                  key={p.slug}
+                  aria-label={`Order ${p.name}`}
+                >
+                  <img
+                    src={p.image.src}
+                    alt=""
+                    width={p.image.width}
+                    height={p.image.height}
+                    fetchPriority={i === 0 ? "high" : undefined}
+                  />
                   <span className="hero-photo-label">{p.name}</span>
                 </Link>
               );
@@ -124,9 +136,8 @@ function BusinessHome() {
               <Slogan className="hero-slogan" />
             </h1>
             <p className="hero-lede">
-              Dessora supplies cafés, restaurants, hotels and businesses with
-              ready-to-serve cheesecakes, cupcakes, bakes and classics, made in
-              batches and delivered fresh.
+              Dessora supplies cafés, restaurants, hotels and businesses with ready-to-serve cheesecakes, cupcakes,
+              bakes and classics, made in batches and delivered fresh.
             </p>
             <div className="button-row">
               <InquiryCta />
@@ -137,8 +148,19 @@ function BusinessHome() {
           </div>
           <div className="hero-collage">
             {heroPhotos.map((p, i) => (
-              <Link to={`/products/${p.slug}`} className={`hero-photo hero-photo-${i + 1}`} key={p.slug} aria-label={p.name}>
-                <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} fetchPriority={i === 0 ? "high" : undefined} />
+              <Link
+                to={`/products/${p.slug}`}
+                className={`hero-photo hero-photo-${i + 1}`}
+                key={p.slug}
+                aria-label={p.name}
+              >
+                <img
+                  src={p.image.src}
+                  alt=""
+                  width={p.image.width}
+                  height={p.image.height}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                />
                 <span className="hero-photo-label">{p.name}</span>
               </Link>
             ))}

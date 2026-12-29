@@ -32,7 +32,9 @@ export function AudienceChooser() {
           <LanguageSwitch />
         </div>
         <h1>Who are you ordering for?</h1>
-        <p className="chooser-lede">Pick one and we'll show you the right prices and ordering. You can switch any time from the top of the page.</p>
+        <p className="chooser-lede">
+          Pick one and we'll show you the right prices and ordering. You can switch any time from the top of the page.
+        </p>
         <div className="chooser-options">
           {options.map((option) => {
             const product = products.find((p) => p.slug === option.photo)!;

@@ -60,9 +60,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
     selected,
     isSelected: (slug) => selected.includes(slug),
     toggle: (slug) =>
-      setSelectedState((current) =>
-        current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug]
-      ),
+      setSelectedState((current) => (current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug])),
     setSelected: (slugs) => setSelectedState(slugs.filter((s) => validSlugs.has(s))),
     clear: () => {
       setSelectedState([]);

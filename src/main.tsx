@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, MemoryRouter } from "react-router-dom";
+import { BrowserRouter, MemoryRouter } from "react-router";
 import App from "./App";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { isPreview } from "./lib/env";
 import "./index.css";
 
@@ -11,8 +12,10 @@ const Router = isPreview ? MemoryRouter : BrowserRouter;
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Router>
-      <App />
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <App />
+      </Router>
+    </ErrorBoundary>
   </React.StrictMode>
 );

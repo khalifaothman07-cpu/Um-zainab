@@ -75,10 +75,12 @@ export const ar: Record<string, string> = {
   "Place your order": "أكمل طلبك",
   "It opens WhatsApp with your order filled in, ready to send to us.": "يفتح واتساب وطلبك مكتوب وجاهز للإرسال إلينا.",
   "Collect or get it delivered": "استلم أو اطلب التوصيل",
-  "We confirm the time. Pay by BenefitPay, or cash on pickup.": "نؤكد الموعد. الدفع عبر بنفت باي، أو نقدًا عند الاستلام.",
+  "We confirm the time. Pay by BenefitPay, or cash on pickup.":
+    "نؤكد الموعد. الدفع عبر بنفت باي، أو نقدًا عند الاستلام.",
   "Order now": "اطلب الآن",
   "Something sweet, soon.": "شيء حلو، قريبًا.",
-  "Pick your desserts, place your order and we'll confirm it on WhatsApp.": "اختر حلوياتك وأكمل طلبك وسنؤكده على واتساب.",
+  "Pick your desserts, place your order and we'll confirm it on WhatsApp.":
+    "اختر حلوياتك وأكمل طلبك وسنؤكده على واتساب.",
   "Message us on WhatsApp": "راسلنا على واتساب",
 
   // ---- business home ----
@@ -148,7 +150,8 @@ export const ar: Record<string, string> = {
     "تخطط لحفلة أو هدية؟ أضف ملاحظة إلى طلبك أو اسألنا على واتساب.",
   "Need something that isn't listed, such as custom flavours, event sizes or branded packaging? Mention it in your inquiry.":
     "تحتاج شيئًا غير موجود، مثل نكهات خاصة أو أحجام للمناسبات أو تغليف بعلامتك؟ اذكره في استفسارك.",
-  "Need portion sizes, shelf life and allergens for your team?": "تحتاج أحجام الحصص ومدة الصلاحية ومسببات الحساسية لفريقك؟",
+  "Need portion sizes, shelf life and allergens for your team?":
+    "تحتاج أحجام الحصص ومدة الصلاحية ومسببات الحساسية لفريقك؟",
   "Open the spec sheet": "افتح ورقة المواصفات",
   Order: "اطلب",
   "Price coming soon": "السعر قريبًا",
@@ -280,7 +283,8 @@ export const ar: Record<string, string> = {
   "Pay your way": "ادفع كما تشاء",
   "BenefitPay for delivery, cash or BenefitPay for pickup.": "بنفت باي للتوصيل، ونقدًا أو بنفت باي للاستلام.",
   "Made fresh": "تُحضّر طازجة",
-  "Everything is baked for your order, so orders are for tomorrow onwards.": "كل شيء يُخبز لطلبك، لذا تكون الطلبات من الغد فصاعدًا.",
+  "Everything is baked for your order, so orders are for tomorrow onwards.":
+    "كل شيء يُخبز لطلبك، لذا تكون الطلبات من الغد فصاعدًا.",
   "Almost done": "اقتربنا",
   "One more step": "خطوة أخيرة",
   "Send your order on WhatsApp.": "أرسل طلبك عبر واتساب.",
@@ -297,14 +301,14 @@ export const ar: Record<string, string> = {
     "أخبرنا عن عملك وما تريد توفيره. سنرد بالأسعار والحد الأدنى وجدول التوصيل. تفضّل المحادثة؟ نحن على واتساب على",
   "Chat on WhatsApp": "تحدث معنا على واتساب",
   "Product spec sheet": "ورقة مواصفات المنتجات",
-  "Pricing": "الأسعار",
+  Pricing: "الأسعار",
   "Pricing is quoted per account, based on the products you choose and your volumes.":
     "تُسعّر لكل حساب حسب المنتجات التي تختارها والكميات.",
   "Delivered in Bahrain": "توصيل داخل البحرين",
   "We supply businesses across the Kingdom, with delivery days agreed in your quote.":
     "نورّد للأعمال في أنحاء المملكة، بأيام توصيل نتفق عليها في عرض السعر.",
   "Try before you commit": "جرّب قبل أن تلتزم",
-  'Tick "Send us a tasting box first" and we\'ll arrange samples of the products you\'ve picked.':
+  "Tick \"Send us a tasting box first\" and we'll arrange samples of the products you've picked.":
     "اختر «أرسلوا لنا علبة تذوق أولًا» وسنجهّز عينات من المنتجات التي اخترتها.",
   "Custom requests": "طلبات خاصة",
   "Custom flavours, event quantities and packaging can be discussed on request.":
@@ -399,7 +403,8 @@ export const ar: Record<string, string> = {
   "✓ Saved": "✓ تم الحفظ",
   "Sign out": "تسجيل الخروج",
   "Your orders": "طلباتك",
-  "Orders and inquiries you send while signed in will show here.": "ستظهر هنا الطلبات والاستفسارات التي ترسلها أثناء تسجيل الدخول.",
+  "Orders and inquiries you send while signed in will show here.":
+    "ستظهر هنا الطلبات والاستفسارات التي ترسلها أثناء تسجيل الدخول.",
   "Order again": "اطلب مرة أخرى",
   "Send this inquiry again": "أرسل هذا الاستفسار مرة أخرى",
   "Choose a new password": "اختر كلمة مرور جديدة",
@@ -409,8 +414,10 @@ export const ar: Record<string, string> = {
   "Continue with Google": "المتابعة عبر Google",
   "Text me a code": "أرسل لي رمزًا",
   Code: "الرمز",
-  "Almost there. Open the link we've emailed you, then sign in here.": "اقتربنا. افتح الرابط الذي أرسلناه إلى بريدك، ثم سجّل الدخول هنا.",
-  "If there's an account with that email, a reset link is on its way.": "إن وُجد حساب بهذا البريد، فرابط إعادة التعيين في طريقه إليك.",
+  "Almost there. Open the link we've emailed you, then sign in here.":
+    "اقتربنا. افتح الرابط الذي أرسلناه إلى بريدك، ثم سجّل الدخول هنا.",
+  "If there's an account with that email, a reset link is on its way.":
+    "إن وُجد حساب بهذا البريد، فرابط إعادة التعيين في طريقه إليك.",
 
   // ---- about ----
   "About · Est.": "من نحن · تأسست",
@@ -450,7 +457,8 @@ export const ar: Record<string, string> = {
 
   // ---- not found ----
   "We couldn't find that page.": "لم نجد هذه الصفحة.",
-  "The page you're looking for may have moved or no longer exists.": "ربما نُقلت الصفحة التي تبحث عنها أو لم تعد موجودة.",
+  "The page you're looking for may have moved or no longer exists.":
+    "ربما نُقلت الصفحة التي تبحث عنها أو لم تعد موجودة.",
   "Back to home": "العودة إلى الرئيسية",
 
   // ---- delivery areas ----
@@ -518,15 +526,24 @@ export const ar: Record<string, string> = {
   Galali: "قلالي",
 
   // ---- photo descriptions (for screen readers) ----
-  "Individual cheesecake with a biscuit base and thick blueberry compote topping.": "تشيز كيك فردية بقاعدة بسكويت وطبقة كثيفة من كومبوت التوت الأزرق.",
-  "Slice of burnt San Sebastián cheesecake covered in glossy chocolate sauce.": "شريحة تشيز كيك سان سيباستيان مغطاة بصلصة شوكولاتة لامعة.",
-  "Chocolate cupcake with a piped milk chocolate frosting swirl and chocolate sprinkles.": "كب كيك شوكولاتة بكريمة شوكولاتة بالحليب ورشّات شوكولاتة.",
-  "Blue velvet cupcake with white cream cheese frosting and blue cake crumbs.": "كب كيك بلو فيلفت بكريمة الجبن البيضاء وفتات الكيك الأزرق.",
-  "Two-layer mini carrot cake with piped cream cheese frosting and a walnut on top.": "كيكة جزر صغيرة من طبقتين بكريمة الجبن وحبة جوز في الأعلى.",
-  "Square fudge brownie with piped chocolate frosting and a chocolate square on top.": "براوني فدج مربع بكريمة الشوكولاتة وقطعة شوكولاتة في الأعلى.",
-  "Thick chocolate chip cookie broken in half to show a soft, chocolate-studded centre.": "كوكيز سميكة مقسومة نصفين يظهر قلبها الطري المليء بالشوكولاتة.",
-  "Layered puff pastry with a cream swirl, powdered sugar and a single blueberry on top.": "باف باستري بطبقات وكريمة وسكر بودرة وحبة توت أزرق في الأعلى.",
-  "Square slice of layered tiramisu with a cocoa-dusted rose stencil on top.": "قطعة تيراميسو مربعة برسمة وردة من الكاكاو.",
+  "Individual cheesecake with a biscuit base and thick blueberry compote topping.":
+    "تشيز كيك فردية بقاعدة بسكويت وطبقة كثيفة من كومبوت التوت الأزرق.",
+  "Slice of burnt San Sebastián cheesecake covered in glossy chocolate sauce.":
+    "شريحة تشيز كيك سان سيباستيان مغطاة بصلصة شوكولاتة لامعة.",
+  "Chocolate cupcake with a piped milk chocolate frosting swirl and chocolate sprinkles.":
+    "كب كيك شوكولاتة بكريمة شوكولاتة بالحليب ورشّات شوكولاتة.",
+  "Blue velvet cupcake with white cream cheese frosting and blue cake crumbs.":
+    "كب كيك بلو فيلفت بكريمة الجبن البيضاء وفتات الكيك الأزرق.",
+  "Two-layer mini carrot cake with piped cream cheese frosting and a walnut on top.":
+    "كيكة جزر صغيرة من طبقتين بكريمة الجبن وحبة جوز في الأعلى.",
+  "Square fudge brownie with piped chocolate frosting and a chocolate square on top.":
+    "براوني فدج مربع بكريمة الشوكولاتة وقطعة شوكولاتة في الأعلى.",
+  "Thick chocolate chip cookie broken in half to show a soft, chocolate-studded centre.":
+    "كوكيز سميكة مقسومة نصفين يظهر قلبها الطري المليء بالشوكولاتة.",
+  "Layered puff pastry with a cream swirl, powdered sugar and a single blueberry on top.":
+    "باف باستري بطبقات وكريمة وسكر بودرة وحبة توت أزرق في الأعلى.",
+  "Square slice of layered tiramisu with a cocoa-dusted rose stencil on top.":
+    "قطعة تيراميسو مربعة برسمة وردة من الكاكاو.",
   "Box of": "علبة من",
   item: "صنف",
   items: "أصناف",
@@ -534,8 +551,10 @@ export const ar: Record<string, string> = {
   // ---- Instagram ----
   "On Instagram": "على إنستغرام",
   "Instagram · @": "إنستغرام · @",
-  "New flavours, today's bakes and occasion boxes show up there first.": "النكهات الجديدة ومخبوزات اليوم وعلب المناسبات تظهر هناك أولًا.",
-  "See the range on display, new products and what we're baking this week.": "شاهد منتجاتنا والجديد وما نخبزه هذا الأسبوع.",
+  "New flavours, today's bakes and occasion boxes show up there first.":
+    "النكهات الجديدة ومخبوزات اليوم وعلب المناسبات تظهر هناك أولًا.",
+  "See the range on display, new products and what we're baking this week.":
+    "شاهد منتجاتنا والجديد وما نخبزه هذا الأسبوع.",
   "Follow us": "تابعنا",
   "Message us on Instagram": "راسلنا على إنستغرام",
   "View this post on Instagram": "شاهد هذا المنشور على إنستغرام",
@@ -550,8 +569,9 @@ export const ar: Record<string, string> = {
   "Gluten (wheat), Eggs, Milk, Tree nuts (walnuts)": "الغلوتين (القمح)، البيض، الحليب، المكسرات (الجوز)",
 
   // ---- Dec 25 checkout changes ----
-  "Single-serve desserts are priced per piece. San Sebastián cheesecake and tiramisu are priced by weight. Prices are in Bahraini Dinar.": "الحلويات الفردية تُسعَّر بالقطعة، وتشيز كيك سان سيباستيان والتيراميسو بالوزن. الأسعار بالدينار البحريني.",
-  "Time": "الوقت",
+  "Single-serve desserts are priced per piece. San Sebastián cheesecake and tiramisu are priced by weight. Prices are in Bahraini Dinar.":
+    "الحلويات الفردية تُسعَّر بالقطعة، وتشيز كيك سان سيباستيان والتيراميسو بالوزن. الأسعار بالدينار البحريني.",
+  Time: "الوقت",
   ", or": "، أو",
   to: "إلى",
   "Diyar Al Muharraq and Durrat Al Bahrain": "ديار المحرق ودرة البحرين",
@@ -562,22 +582,29 @@ export const ar: Record<string, string> = {
   "Worked out with your total": "تُحسب مع المبلغ الإجمالي",
   Weight: "الوزن",
   "per delivery": "لكل توصيلة",
-  "These are our standard prices. For bulk or repeat orders, message us on": "هذه أسعارنا العادية. للطلبات الكبيرة أو المتكررة، راسلنا على",
-  "Orders are confirmed by us on WhatsApp, including the pickup or delivery time.": "نؤكد الطلبات عبر واتساب، بما في ذلك موعد الاستلام أو التوصيل.",
+  "These are our standard prices. For bulk or repeat orders, message us on":
+    "هذه أسعارنا العادية. للطلبات الكبيرة أو المتكررة، راسلنا على",
+  "Orders are confirmed by us on WhatsApp, including the pickup or delivery time.":
+    "نؤكد الطلبات عبر واتساب، بما في ذلك موعد الاستلام أو التوصيل.",
   "The minimum order is 6 BD, before delivery.": "الحد الأدنى للطلب 6 د.ب، قبل التوصيل.",
-  "Delivery is 1 BD, or 2.5 BD to Diyar Al Muharraq and Durrat Al Bahrain, and free on orders over 15 BD.": "التوصيل 1 د.ب، أو 2.5 د.ب إلى ديار المحرق ودرة البحرين، ومجاني للطلبات فوق 15 د.ب.",
-  "Delivery orders are paid by BenefitPay. Pickup orders can be paid in cash or by BenefitPay.": "طلبات التوصيل تُدفع عبر بنفت باي. وطلبات الاستلام نقدًا أو عبر بنفت باي.",
+  "Delivery is 1 BD, or 2.5 BD to Diyar Al Muharraq and Durrat Al Bahrain, and free on orders over 15 BD.":
+    "التوصيل 1 د.ب، أو 2.5 د.ب إلى ديار المحرق ودرة البحرين، ومجاني للطلبات فوق 15 د.ب.",
+  "Delivery orders are paid by BenefitPay. Pickup orders can be paid in cash or by BenefitPay.":
+    "طلبات التوصيل تُدفع عبر بنفت باي. وطلبات الاستلام نقدًا أو عبر بنفت باي.",
 
   // ---- one-tap WhatsApp & BenefitPay ----
   "Order sent to WhatsApp": "أُرسل طلبك إلى واتساب",
   "Inquiry sent to WhatsApp": "أُرسل استفسارك إلى واتساب",
-  "Your order is in WhatsApp, ready to send. Tap Send there and we'll confirm the time.": "طلبك جاهز في واتساب. اضغط إرسال هناك وسنؤكد الموعد.",
-  "Your inquiry is in WhatsApp, ready to send. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule.": "استفسارك جاهز في واتساب. اضغط إرسال هناك وسنعود إليك بالأسعار والحد الأدنى وجدول التوصيل.",
+  "Your order is in WhatsApp, ready to send. Tap Send there and we'll confirm the time.":
+    "طلبك جاهز في واتساب. اضغط إرسال هناك وسنؤكد الموعد.",
+  "Your inquiry is in WhatsApp, ready to send. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule.":
+    "استفسارك جاهز في واتساب. اضغط إرسال هناك وسنعود إليك بالأسعار والحد الأدنى وجدول التوصيل.",
   "WhatsApp didn't open?": "لم يُفتح واتساب؟",
   "See the admin view": "اعرض لوحة التحكم",
   "Back to the site": "العودة إلى الموقع",
   "Open it again": "افتحه مرة أخرى",
-  "Planning a party? Add a note to your order, or ask us on WhatsApp.": "تخطط لحفلة؟ أضف ملاحظة إلى طلبك، أو اسألنا عبر واتساب.",
+  "Planning a party? Add a note to your order, or ask us on WhatsApp.":
+    "تخطط لحفلة؟ أضف ملاحظة إلى طلبك، أو اسألنا عبر واتساب.",
   "Tap Send in WhatsApp.": "اضغط إرسال في واتساب.",
   "We've opened WhatsApp with your order filled in. Tap Send there and we'll confirm the time.":
     "فتحنا واتساب وطلبك مكتوب. اضغط إرسال هناك وسنؤكد الموعد.",
@@ -599,6 +626,37 @@ export const ar: Record<string, string> = {
   // ---- arrows flip in Arabic ----
   "→": "←",
   "←": "→",
+  "Something went wrong on this page.": "حدث خطأ في هذه الصفحة.",
+  "Your order is still saved on this device. Reload the page, or message us and we'll take your order.":
+    "طلبك ما زال محفوظًا على هذا الجهاز. أعد تحميل الصفحة، أو راسلنا وسنأخذ طلبك.",
+  "Reload the page": "أعد تحميل الصفحة",
+  "Dessora | Fresh Desserts in Bahrain": "Dessora | حلويات طازجة في البحرين",
+  "Dessora | Wholesale Desserts in Bahrain": "Dessora | حلويات بالجملة في البحرين",
+  "Dessora | Desserts in Bahrain": "Dessora | حلويات في البحرين",
+  "Dessora | The Aura of Desserts": "Dessora | سحر الحلويات",
+  "Orders need 24 hours' notice.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة.",
+  "Orders need 24 hours' notice. Pick tomorrow or later.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة. اختر الغد أو بعده.",
+  "Orders need 24 hours' notice. Pick a later time.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة. اختر وقتًا لاحقًا.",
+  "Pick the date you need your order.": "اختر تاريخ استلام طلبك.",
+  "Date needed *": "تاريخ الطلب *",
+  "You already have a mixed box in your order. Changes here update that box.":
+    "لديك علبة مشكّلة في طلبك. أي تغيير هنا يحدّث نفس العلبة.",
+  "Update box and place order": "حدّث العلبة وأكمل الطلب",
+  "We couldn't save your order just now.": "لم نتمكن من حفظ طلبك الآن.",
+  "Send it to us on WhatsApp instead. Everything is filled in, including your order number.":
+    "أرسله لنا عبر واتساب بدلًا من ذلك. كل التفاصيل جاهزة، ومعها رقم طلبك.",
+  "Order received": "تم استلام الطلب",
+  "Thank you, your order is in.": "شكرًا لك، وصلنا طلبك.",
+  "Your order number": "رقم طلبك",
+  "We'll message you on WhatsApp to confirm your order and the time. Keep your order number in case you need to ask about it.":
+    "سنراسلك عبر واتساب لتأكيد طلبك والموعد. احتفظ برقم طلبك في حال أردت السؤال عنه.",
+  "Pay once we've confirmed your order on WhatsApp.": "ادفع بعد أن نؤكد طلبك عبر واتساب.",
+  "Check your desserts, add your details and place your order. You get an order number straight away, and we confirm the time on WhatsApp. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.":
+    "راجع حلوياتك، أضف بياناتك وأكمل طلبك. ستحصل على رقم الطلب فورًا، ونؤكد الموعد عبر واتساب. التوصيل يُدفع عبر بنفت باي، والاستلام نقدًا أو عبر بنفت باي.",
+  "Place your order here and you get an order number straight away. We message you on WhatsApp to confirm the time.":
+    "أكمل طلبك هنا وستحصل على رقم الطلب فورًا. ونراسلك عبر واتساب لتأكيد الموعد.",
+  "You get an order number straight away, and we confirm it with you on WhatsApp.":
+    "تحصل على رقم الطلب فورًا، ونؤكده معك عبر واتساب.",
 };
 
 // Wording with numbers in it.
@@ -629,10 +687,6 @@ export const arPatterns: [RegExp, (...m: string[]) => string][] = [
 ];
 
 export const arTitles: Record<string, string> = {
-  "Dessora | Fresh Desserts in Bahrain": "Dessora | حلويات طازجة في البحرين",
-  "Dessora | Wholesale Desserts in Bahrain": "Dessora | حلويات بالجملة في البحرين",
-  "Dessora | Desserts in Bahrain": "Dessora | حلويات في البحرين",
-  "Dessora | The Aura of Desserts": "Dessora | سحر الحلويات",
   "Menu | Dessora": "القائمة | Dessora",
   "Your Order | Dessora": "طلبك | Dessora",
   "Products | Dessora": "المنتجات | Dessora",
@@ -643,21 +697,4 @@ export const arTitles: Record<string, string> = {
   "Mixed Box | Dessora": "العلبة المشكّلة | Dessora",
   "Spec Sheet | Dessora": "ورقة المواصفات | Dessora",
   "Dashboard | Dessora": "لوحة التحكم | Dessora",
-  "Orders need 24 hours' notice.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة.",
-  "Orders need 24 hours' notice. Pick tomorrow or later.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة. اختر الغد أو بعده.",
-  "Orders need 24 hours' notice. Pick a later time.": "الطلبات تحتاج إشعارًا قبل ٢٤ ساعة. اختر وقتًا لاحقًا.",
-  "Pick the date you need your order.": "اختر تاريخ استلام طلبك.",
-  "Date needed *": "تاريخ الطلب *",
-  "You already have a mixed box in your order. Changes here update that box.": "لديك علبة مشكّلة في طلبك. أي تغيير هنا يحدّث نفس العلبة.",
-  "Update box and place order": "حدّث العلبة وأكمل الطلب",
-  "We couldn't save your order just now.": "لم نتمكن من حفظ طلبك الآن.",
-  "Send it to us on WhatsApp instead. Everything is filled in, including your order number.": "أرسله لنا عبر واتساب بدلًا من ذلك. كل التفاصيل جاهزة، ومعها رقم طلبك.",
-  "Order received": "تم استلام الطلب",
-  "Thank you, your order is in.": "شكرًا لك، وصلنا طلبك.",
-  "Your order number": "رقم طلبك",
-  "We'll message you on WhatsApp to confirm your order and the time. Keep your order number in case you need to ask about it.": "سنراسلك عبر واتساب لتأكيد طلبك والموعد. احتفظ برقم طلبك في حال أردت السؤال عنه.",
-  "Pay once we've confirmed your order on WhatsApp.": "ادفع بعد أن نؤكد طلبك عبر واتساب.",
-  "Check your desserts, add your details and place your order. You get an order number straight away, and we confirm the time on WhatsApp. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.": "راجع حلوياتك، أضف بياناتك وأكمل طلبك. ستحصل على رقم الطلب فورًا، ونؤكد الموعد عبر واتساب. التوصيل يُدفع عبر بنفت باي، والاستلام نقدًا أو عبر بنفت باي.",
-  "Place your order here and you get an order number straight away. We message you on WhatsApp to confirm the time.": "أكمل طلبك هنا وستحصل على رقم الطلب فورًا. ونراسلك عبر واتساب لتأكيد الموعد.",
-  "You get an order number straight away, and we confirm it with you on WhatsApp.": "تحصل على رقم الطلب فورًا، ونؤكده معك عبر واتساب.",
 };

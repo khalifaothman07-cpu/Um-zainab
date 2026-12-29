@@ -7,9 +7,7 @@
 //
 // Business customers never see these: they send an inquiry and get a quote.
 
-export type Pricing =
-  | { unit: "piece"; pricePerPiece: number | null }
-  | { unit: "gram"; pricePerKg: number | null };
+export type Pricing = { unit: "piece"; pricePerPiece: number | null } | { unit: "gram"; pricePerKg: number | null };
 
 import { isPreview } from "../lib/env";
 
@@ -82,7 +80,8 @@ export function formatBD(amount: number): string {
 
 export function unitPriceLabel(slug: string): string {
   const p = pricingFor(slug);
-  if (p.unit === "piece") return p.pricePerPiece === null ? "Price coming soon" : `${formatBD(p.pricePerPiece)} / piece`;
+  if (p.unit === "piece")
+    return p.pricePerPiece === null ? "Price coming soon" : `${formatBD(p.pricePerPiece)} / piece`;
   return p.pricePerKg === null ? "Price coming soon" : `${formatBD(p.pricePerKg)} / kg`;
 }
 
@@ -104,7 +103,70 @@ export function unitWord(slug: string): string {
 export const freeDeliveryOver: number | null = 15;
 export const standardDeliveryFee = 1;
 export const deliveryRings: { fee: number; areas: string[] }[] = [
-  { fee: 1, areas: ["East Riffa", "West Riffa", "Riffa Views", "Bukuwara", "Hajiyat", "Al Hunainiyah", "Isa Town", "A'ali", "Awali", "Hamad Town", "Sanad", "Askar", "Eker", "Nuwaidrat", "Ma'ameer", "Jurdab", "Salmabad", "Tubli", "Sitra", "Jaw", "Zallaq", "Sakhir", "Buri", "Dar Kulaib", "Shahrakan", "Jid Ali", "Kawarah", "Manama", "Adliya", "Juffair", "Seef", "Hoora", "Gudaibiya", "Zinj", "Mahooz", "Umm Al Hassam", "Gufool", "Salmaniya", "Bilad Al Qadeem", "Sanabis", "Jidhafs", "Karbabad", "Karranah", "Saar", "Janabiya", "Budaiya", "Barbar", "Bani Jamra", "Diraz", "Hamala", "Muharraq", "Arad", "Hidd", "Busaiteen", "Amwaj", "Galali", "Samaheej", "Al Dair", "Dilmunia"] },
+  {
+    fee: 1,
+    areas: [
+      "East Riffa",
+      "West Riffa",
+      "Riffa Views",
+      "Bukuwara",
+      "Hajiyat",
+      "Al Hunainiyah",
+      "Isa Town",
+      "A'ali",
+      "Awali",
+      "Hamad Town",
+      "Sanad",
+      "Askar",
+      "Eker",
+      "Nuwaidrat",
+      "Ma'ameer",
+      "Jurdab",
+      "Salmabad",
+      "Tubli",
+      "Sitra",
+      "Jaw",
+      "Zallaq",
+      "Sakhir",
+      "Buri",
+      "Dar Kulaib",
+      "Shahrakan",
+      "Jid Ali",
+      "Kawarah",
+      "Manama",
+      "Adliya",
+      "Juffair",
+      "Seef",
+      "Hoora",
+      "Gudaibiya",
+      "Zinj",
+      "Mahooz",
+      "Umm Al Hassam",
+      "Gufool",
+      "Salmaniya",
+      "Bilad Al Qadeem",
+      "Sanabis",
+      "Jidhafs",
+      "Karbabad",
+      "Karranah",
+      "Saar",
+      "Janabiya",
+      "Budaiya",
+      "Barbar",
+      "Bani Jamra",
+      "Diraz",
+      "Hamala",
+      "Muharraq",
+      "Arad",
+      "Hidd",
+      "Busaiteen",
+      "Amwaj",
+      "Galali",
+      "Samaheej",
+      "Al Dair",
+      "Dilmunia",
+    ],
+  },
   { fee: 2.5, areas: ["Diyar Al Muharraq", "Durrat Al Bahrain"] },
 ];
 /** Every area, A to Z, for the checkout list. */

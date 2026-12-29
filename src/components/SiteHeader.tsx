@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { navigationFor } from "../data/site";
 import { useMode } from "../lib/audience";
@@ -153,7 +153,12 @@ export function SiteHeader() {
             </NavLink>
           ))}
         </nav>
-        <NavLink className="mobile-account" to="/account" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>
+        <NavLink
+          className="mobile-account"
+          to="/account"
+          tabIndex={menuOpen ? 0 : -1}
+          onClick={() => setMenuOpen(false)}
+        >
           Your account
         </NavLink>
         <div className="mobile-switch">

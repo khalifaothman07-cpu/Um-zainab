@@ -32,7 +32,11 @@ type AuthContextValue = {
   profile: CustomerProfile | null;
   recovering: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string, fields: Partial<ProfileFields>) => Promise<{ error: string | null; needsConfirmation: boolean }>;
+  signUp: (
+    email: string,
+    password: string,
+    fields: Partial<ProfileFields>
+  ) => Promise<{ error: string | null; needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
   sendReset: (email: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
@@ -49,7 +53,8 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 const PENDING_KEY = "dessora-pending-profile-v1";
 
 function friendly(message: string): string {
-  if (/invalid login credentials/i.test(message)) return "That email and password don't match. Try again or reset your password.";
+  if (/invalid login credentials/i.test(message))
+    return "That email and password don't match. Try again or reset your password.";
   if (/already registered/i.test(message)) return "There's already an account with that email. Sign in instead.";
   if (/email not confirmed/i.test(message)) return "Please confirm your email first. The link is in your inbox.";
   if (/rate limit/i.test(message)) return "Too many tries just now. Please wait a few minutes and try again.";

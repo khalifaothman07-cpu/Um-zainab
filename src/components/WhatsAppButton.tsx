@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { whatsappLink, whatsappMessages } from "../data/site";
 import { formatBD } from "../data/prices";
 import { useMode } from "../lib/audience";
@@ -27,7 +27,13 @@ export function PrimaryCta({ light = false }: { light?: boolean }) {
   return useMode() === "individual" ? <OrderCta light={light} /> : <InquiryCta light={light} />;
 }
 
-export function WhatsAppLink({ className = "text-link", label = "Message us on WhatsApp" }: { className?: string; label?: string }) {
+export function WhatsAppLink({
+  className = "text-link",
+  label = "Message us on WhatsApp",
+}: {
+  className?: string;
+  label?: string;
+}) {
   const mode = useMode();
   return (
     <a className={className} href={whatsappLink(whatsappMessages[mode])} target="_blank" rel="noopener noreferrer">
@@ -71,7 +77,11 @@ export function InquiryBar() {
           {selected.length || "→"}
         </span>
         <span>
-          <small>{selected.length ? `${selected.length} product${selected.length > 1 ? "s" : ""} shortlisted` : "Supplying your business?"}</small>
+          <small>
+            {selected.length
+              ? `${selected.length} product${selected.length > 1 ? "s" : ""} shortlisted`
+              : "Supplying your business?"}
+          </small>
           <strong>Send an inquiry</strong>
         </span>
       </Link>

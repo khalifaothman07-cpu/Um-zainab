@@ -10,5 +10,8 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   build: {
     outDir: mode === "preview" ? "dist-preview" : "dist",
+    // One bundle on purpose (about 170 KB gzipped): the offline demo file
+    // inlines it, and the whole site loads in one request.
+    chunkSizeWarningLimit: 700,
   },
 }));

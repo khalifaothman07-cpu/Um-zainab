@@ -1,5 +1,14 @@
-import { Link } from "react-router-dom";
-import { brand, instagramDmUrl, instagramHandle, instagramUrl, navigationFor, whatsappLink, whatsappMessages, whatsappNumberDisplay } from "../data/site";
+import { Link } from "react-router";
+import {
+  brand,
+  instagramDmUrl,
+  instagramHandle,
+  instagramUrl,
+  navigationFor,
+  whatsappLink,
+  whatsappMessages,
+  whatsappNumberDisplay,
+} from "../data/site";
 import { useMode } from "../lib/audience";
 import { Logo, Slogan } from "./Logo";
 

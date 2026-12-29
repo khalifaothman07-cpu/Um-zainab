@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { QuantityPicker } from "../components/QuantityPicker";
 import {
   deliveryAreas,
@@ -7,7 +7,6 @@ import {
   earliestOrderDate,
   formatBD,
   freeDeliveryOver,
-  lowestDeliveryFee,
   farDeliveryAreas,
   farDeliveryFee,
   standardDeliveryFee,
@@ -16,7 +15,15 @@ import {
   individualMinimumOrderBD,
   mixedBoxSlug,
 } from "../data/prices";
-import { asset, benefitPayIban, benefitPayNumber, instagramHandle, instagramUrl, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
+import {
+  asset,
+  benefitPayIban,
+  benefitPayNumber,
+  instagramHandle,
+  instagramUrl,
+  products,
+  whatsappLink,
+} from "../data/site";
 import { isPreview } from "../lib/env";
 import { newOrderRef } from "../lib/orderRef";
 import { describeLine, nameOfLine, priceOfLine, useOrder } from "../lib/order";
@@ -95,7 +102,8 @@ export function Order() {
   }, [profile]);
 
   const belowMinimum = lines.length > 0 && !hasUnpriced && subtotal < individualMinimumOrderBD;
-  const deliveryFee = details.method === "delivery" ? (details.area ? deliveryFeeFor(details.area, subtotal, !hasUnpriced) : null) : 0;
+  const deliveryFee =
+    details.method === "delivery" ? (details.area ? deliveryFeeFor(details.area, subtotal, !hasUnpriced) : null) : 0;
   const extrasUnknown = deliveryFee === null;
   const showVat = vatLive || isPreview;
   const vat = showVat ? Math.round((subtotal + (deliveryFee ?? 0)) * vatRate * 1000) / 1000 : 0;
@@ -114,7 +122,10 @@ export function Order() {
   function itemLines(): string[] {
     return lines.map((line) => {
       const price = priceOfLine(line);
-      const what = line.slug === mixedBoxSlug ? `${nameOfLine(line)} (${describeLine(line)})` : `${nameOfLine(line)}: ${describeLine(line)}`;
+      const what =
+        line.slug === mixedBoxSlug
+          ? `${nameOfLine(line)} (${describeLine(line)})`
+          : `${nameOfLine(line)}: ${describeLine(line)}`;
       return `• ${what}${price === null ? "" : ` (${formatBD(price)})`}`;
     });
   }
@@ -187,17 +198,14 @@ export function Order() {
             customer_name: details.name,
             phone: details.phone,
             delivery_method: details.method,
-            delivery_address: details.method === "delivery" ? [details.area, details.address].filter(Boolean).join(", ") || null : null,
+            delivery_address:
+              details.method === "delivery" ? [details.area, details.address].filter(Boolean).join(", ") || null : null,
             order_type: "menu_item",
             items_requested: itemLines().join("\n"),
             occasion: "Individual order",
             needed_by: details.date || null,
             notes:
-              [
-                totalLine(),
-                details.time ? `Time: ${details.time}` : null,
-                details.notes || null,
-              ]
+              [totalLine(), details.time ? `Time: ${details.time}` : null, details.notes || null]
                 .filter(Boolean)
                 .join("\n") || null,
             payment_method: details.payment,
@@ -249,7 +257,10 @@ export function Order() {
                 <p className="order-ref">
                   <span>Your order number</span> <strong data-no-translate>{orderRef}</strong>
                 </p>
-                <p>We'll message you on WhatsApp to confirm your order and the time. Keep your order number in case you need to ask about it.</p>
+                <p>
+                  We'll message you on WhatsApp to confirm your order and the time. Keep your order number in case you
+                  need to ask about it.
+                </p>
               </>
             )}
             {paid?.method === "benefitpay" && (benefitPayNumber || benefitPayIban) ? (
@@ -257,8 +268,9 @@ export function Order() {
                 <h4>Pay with BenefitPay</h4>
                 <p className="field-hint">Pay once we've confirmed your order on WhatsApp.</p>
                 <p>
-                  <span>Send</span> <strong>{paid.amount === null ? "the amount we confirm" : formatBD(paid.amount)}</strong> <span>to</span>{" "}
-                  <strong>{benefitPayNumber ?? benefitPayIban}</strong>
+                  <span>Send</span>{" "}
+                  <strong>{paid.amount === null ? "the amount we confirm" : formatBD(paid.amount)}</strong>{" "}
+                  <span>to</span> <strong>{benefitPayNumber ?? benefitPayIban}</strong>
                 </p>
                 {benefitPayNumber && benefitPayIban ? (
                   <p>
@@ -273,7 +285,11 @@ export function Order() {
               </div>
             ) : null}
             <p className="field-hint">
-              Enjoyed it? Tag us on Instagram <a href={instagramUrl} target="_blank" rel="noopener noreferrer">@{instagramHandle}</a>.
+              Enjoyed it? Tag us on Instagram{" "}
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                @{instagramHandle}
+              </a>
+              .
             </p>
             <Link className="text-link" to="/products" onClick={() => setStatus("idle")}>
               Back to the menu
@@ -291,9 +307,8 @@ export function Order() {
           <p className="eyebrow">Your order</p>
           <h1>Ready when you are.</h1>
           <p>
-            Check your desserts, add your details and place your order. You get an
-            order number straight away, and we confirm the time on WhatsApp.
-            Delivery is paid by BenefitPay, pickup by cash or BenefitPay.
+            Check your desserts, add your details and place your order. You get an order number straight away, and we
+            confirm the time on WhatsApp. Delivery is paid by BenefitPay, pickup by cash or BenefitPay.
           </p>
         </div>
       </section>
@@ -335,7 +350,11 @@ export function Order() {
                         {isMix ? (
                           <p className="field-hint">{describeLine(line)}</p>
                         ) : (
-                          <QuantityPicker slug={line.slug} value={line.quantity} onChange={(q) => setQuantity(line.id, q)} />
+                          <QuantityPicker
+                            slug={line.slug}
+                            value={line.quantity}
+                            onChange={(q) => setQuantity(line.id, q)}
+                          />
                         )}
                         <button type="button" className="text-link order-line-remove" onClick={() => remove(line.id)}>
                           Remove
@@ -348,7 +367,13 @@ export function Order() {
               <dl className="order-sums">
                 <div>
                   <dt>Desserts</dt>
-                  <dd>{hasUnpriced ? (subtotal > 0 ? `${formatBD(subtotal)} + more` : "Confirmed on WhatsApp") : formatBD(subtotal)}</dd>
+                  <dd>
+                    {hasUnpriced
+                      ? subtotal > 0
+                        ? `${formatBD(subtotal)} + more`
+                        : "Confirmed on WhatsApp"
+                      : formatBD(subtotal)}
+                  </dd>
                 </div>
                 {details.method === "delivery" ? (
                   <div>
@@ -365,20 +390,25 @@ export function Order() {
               </dl>
               <p className="order-total">
                 <span>{hasUnpriced || extrasUnknown ? "Estimated total" : "Total"}</span>
-                <strong>{hasUnpriced ? "Confirmed on WhatsApp" : `${formatBD(total)}${extrasUnknown ? " +" : ""}`}</strong>
+                <strong>
+                  {hasUnpriced ? "Confirmed on WhatsApp" : `${formatBD(total)}${extrasUnknown ? " +" : ""}`}
+                </strong>
               </p>
               {belowMinimum ? (
                 <p className="order-form-error">
-                  The minimum order is {formatBD(individualMinimumOrderBD)}. Add {formatBD(individualMinimumOrderBD - subtotal)} more to place it.
+                  The minimum order is {formatBD(individualMinimumOrderBD)}. Add{" "}
+                  {formatBD(individualMinimumOrderBD - subtotal)} more to place it.
                 </p>
               ) : (
                 <ul className="order-rules">
                   <li>
-                    <span>Minimum order</span> <span>{formatBD(individualMinimumOrderBD)}</span><span>, before delivery.</span>
+                    <span>Minimum order</span> <span>{formatBD(individualMinimumOrderBD)}</span>
+                    <span>, before delivery.</span>
                   </li>
                   <li>
-                    <span>Delivery</span> <span>{formatBD(standardDeliveryFee)}</span><span>, or</span> <span>{formatBD(farDeliveryFee)}</span>{" "}
-                    <span>to</span> <span>{farDeliveryAreas.join(" and ")}</span>.
+                    <span>Delivery</span> <span>{formatBD(standardDeliveryFee)}</span>
+                    <span>, or</span> <span>{formatBD(farDeliveryFee)}</span> <span>to</span>{" "}
+                    <span>{farDeliveryAreas.join(" and ")}</span>.
                   </li>
                   {freeDeliveryOver !== null ? (
                     <li>
@@ -405,11 +435,23 @@ export function Order() {
             <div className="form-grid">
               <label>
                 <span>Your name *</span>
-                <input required autoComplete="name" value={details.name} onChange={(e) => update("name", e.target.value)} />
+                <input
+                  required
+                  autoComplete="name"
+                  value={details.name}
+                  onChange={(e) => update("name", e.target.value)}
+                />
               </label>
               <label>
                 <span>Phone / WhatsApp *</span>
-                <input type="tel" required autoComplete="tel" placeholder="+973" value={details.phone} onChange={(e) => update("phone", e.target.value)} />
+                <input
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="+973"
+                  value={details.phone}
+                  onChange={(e) => update("phone", e.target.value)}
+                />
               </label>
               <label>
                 <span>Pickup or delivery *</span>
@@ -420,7 +462,13 @@ export function Order() {
               </label>
               <label>
                 <span>Date needed *</span>
-                <input type="date" required min={minDate} value={details.date} onChange={(e) => update("date", e.target.value)} />
+                <input
+                  type="date"
+                  required
+                  min={minDate}
+                  value={details.date}
+                  onChange={(e) => update("date", e.target.value)}
+                />
               </label>
               <label>
                 <span>Time</span>
@@ -456,12 +504,14 @@ export function Order() {
               ) : null}
               <label className="span-2">
                 <span>Payment *</span>
-                <select value={details.payment} onChange={(e) => update("payment", e.target.value as Details["payment"])}>
+                <select
+                  value={details.payment}
+                  onChange={(e) => update("payment", e.target.value as Details["payment"])}
+                >
                   {details.method === "pickup" ? <option value="cash">Cash</option> : null}
                   <option value="benefitpay">BenefitPay</option>
                 </select>
               </label>
-
 
               <label className="span-2">
                 <span>Notes</span>
@@ -482,8 +532,8 @@ export function Order() {
             ) : null}
 
             <p className="form-consent">
-              By placing this order you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>.
-              We only use these details to prepare and deliver your order.
+              By placing this order you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>. We
+              only use these details to prepare and deliver your order.
             </p>
 
             <button type="submit" className="button button-primary" disabled={status === "submitting" || belowMinimum}>
@@ -495,7 +545,10 @@ export function Order() {
         <aside className="essentials">
           <article>
             <h3>How it works</h3>
-            <p>Place your order here and you get an order number straight away. We message you on WhatsApp to confirm the time.</p>
+            <p>
+              Place your order here and you get an order number straight away. We message you on WhatsApp to confirm the
+              time.
+            </p>
           </article>
           <article>
             <h3>Pay your way</h3>

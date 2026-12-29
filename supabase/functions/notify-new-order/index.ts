@@ -27,7 +27,10 @@ Deno.serve(async (req) => {
   ];
   const html =
     `<h2>${esc(kind)} ${esc(o.order_ref ?? "")}</h2><table cellpadding="6">` +
-    rows.filter(([, v]) => v).map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join("") +
+    rows
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
+      .join("") +
     `</table><p><a href="https://umzainab.shop/admin">Open the dashboard</a> to confirm it and message the customer.</p>`;
 
   const res = await fetch("https://api.resend.com/emails", {

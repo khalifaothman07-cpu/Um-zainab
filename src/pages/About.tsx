@@ -41,14 +41,12 @@ export function About() {
         </div>
         <div className="about-story-copy">
           <p>
-            Dessora grew out of a batch-baking kitchen in Bahrain, where every
-            dessert was made to order and finished by hand. As more businesses
-            asked to stock what we made, we built Dessora around them.
+            Dessora grew out of a batch-baking kitchen in Bahrain, where every dessert was made to order and finished by
+            hand. As more businesses asked to stock what we made, we built Dessora around them.
           </p>
           <p>
-            Today our range is designed for trade: individually portioned,
-            consistently finished and ready to serve the moment it arrives. The
-            care stayed the same. The scale is what changed.
+            Today our range is designed for trade: individually portioned, consistently finished and ready to serve the
+            moment it arrives. The care stayed the same. The scale is what changed.
           </p>
         </div>
       </section>

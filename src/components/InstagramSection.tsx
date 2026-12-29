@@ -72,10 +72,18 @@ export function InstagramSection() {
             ))}
           </div>
         ) : (
-          <a className="instagram-grid" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open @${instagramHandle} on Instagram`}>
+          <a
+            className="instagram-grid"
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open @${instagramHandle} on Instagram`}
+          >
             {followPhotos.map((slug) => {
               const p = products.find((x) => x.slug === slug)!;
-              return <img key={slug} src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy" />;
+              return (
+                <img key={slug} src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy" />
+              );
             })}
           </a>
         )}

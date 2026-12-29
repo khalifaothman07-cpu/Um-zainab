@@ -30,7 +30,10 @@ export function BusinessAccounts() {
     }
     setLoading(true);
     const [{ data: profiles }, { data: approvals }] = await Promise.all([
-      supabase.from("customer_profiles").select("id, business_name, full_name, phone, email, business_type, location").eq("account_type", "business"),
+      supabase
+        .from("customer_profiles")
+        .select("id, business_name, full_name, phone, email, business_type, location")
+        .eq("account_type", "business"),
       supabase.from("approved_businesses").select("user_id"),
     ]);
     setRows((profiles as BusinessRow[]) ?? []);
@@ -73,7 +76,9 @@ export function BusinessAccounts() {
                   {[b.full_name, b.phone, b.email, b.business_type, b.location].filter(Boolean).join(" · ")}
                 </p>
               </div>
-              <span className={`admin-status-pill ${on ? "status-confirmed" : "status-new"}`}>{on ? "Approved" : "Not approved"}</span>
+              <span className={`admin-status-pill ${on ? "status-confirmed" : "status-new"}`}>
+                {on ? "Approved" : "Not approved"}
+              </span>
             </div>
             <div className="admin-order-actions">
               <button type="button" className="button button-primary" onClick={() => void setApproval(b.id, !on)}>
@@ -97,7 +102,13 @@ export function TradePricesEditor() {
   useEffect(() => {
     if (isPreview) {
       const map: Record<string, PriceRow> = {};
-      for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: pricingFor(p.slug).unit === "piece" ? "per piece" : "per kg", min_qty: "" };
+      for (const p of products)
+        map[p.slug] = {
+          slug: p.slug,
+          price_bd: "",
+          unit_label: pricingFor(p.slug).unit === "piece" ? "per piece" : "per kg",
+          min_qty: "",
+        };
       setRows(map);
       setStatus("idle");
       return;
@@ -107,9 +118,21 @@ export function TradePricesEditor() {
       .select("slug, price_bd, unit_label, min_qty")
       .then(({ data }) => {
         const map: Record<string, PriceRow> = {};
-        for (const p of products) map[p.slug] = { slug: p.slug, price_bd: "", unit_label: pricingFor(p.slug).unit === "piece" ? "per piece" : "per kg", min_qty: "" };
-        for (const r of (data as { slug: string; price_bd: number; unit_label: string; min_qty: number | null }[]) ?? []) {
-          map[r.slug] = { slug: r.slug, price_bd: String(r.price_bd), unit_label: r.unit_label, min_qty: r.min_qty ? String(r.min_qty) : "" };
+        for (const p of products)
+          map[p.slug] = {
+            slug: p.slug,
+            price_bd: "",
+            unit_label: pricingFor(p.slug).unit === "piece" ? "per piece" : "per kg",
+            min_qty: "",
+          };
+        for (const r of (data as { slug: string; price_bd: number; unit_label: string; min_qty: number | null }[]) ??
+          []) {
+          map[r.slug] = {
+            slug: r.slug,
+            price_bd: String(r.price_bd),
+            unit_label: r.unit_label,
+            min_qty: r.min_qty ? String(r.min_qty) : "",
+          };
         }
         setRows(map);
         setStatus("idle");
@@ -128,7 +151,9 @@ export function TradePricesEditor() {
     }
     setStatus("saving");
     const filled = Object.values(rows).filter((r) => r.price_bd.trim() !== "");
-    const empty = Object.values(rows).filter((r) => r.price_bd.trim() === "").map((r) => r.slug);
+    const empty = Object.values(rows)
+      .filter((r) => r.price_bd.trim() === "")
+      .map((r) => r.slug);
     const { error } = filled.length
       ? await supabase.from("trade_prices").upsert(
           filled.map((r) => ({
@@ -148,7 +173,10 @@ export function TradePricesEditor() {
 
   return (
     <div className="trade-editor">
-      <p>Approved business accounts see these on each product and in their inquiry. Leave a price empty to show "on request".</p>
+      <p>
+        Approved business accounts see these on each product and in their inquiry. Leave a price empty to show "on
+        request".
+      </p>
       <div className="trade-rows">
         {products.map((p) => {
           const r = rows[p.slug];
@@ -157,7 +185,13 @@ export function TradePricesEditor() {
               <strong>{p.name}</strong>
               <label>
                 <span>Price (BD)</span>
-                <input type="number" step="0.001" min="0" value={r.price_bd} onChange={(e) => set(p.slug, "price_bd", e.target.value)} />
+                <input
+                  type="number"
+                  step="0.001"
+                  min="0"
+                  value={r.price_bd}
+                  onChange={(e) => set(p.slug, "price_bd", e.target.value)}
+                />
               </label>
               <label>
                 <span>Unit</span>
@@ -165,13 +199,23 @@ export function TradePricesEditor() {
               </label>
               <label>
                 <span>Minimum</span>
-                <input type="number" min="1" value={r.min_qty} onChange={(e) => set(p.slug, "min_qty", e.target.value)} />
+                <input
+                  type="number"
+                  min="1"
+                  value={r.min_qty}
+                  onChange={(e) => set(p.slug, "min_qty", e.target.value)}
+                />
               </label>
             </div>
           );
         })}
       </div>
-      <button type="button" className="button button-primary" onClick={() => void save()} disabled={status === "saving"}>
+      <button
+        type="button"
+        className="button button-primary"
+        onClick={() => void save()}
+        disabled={status === "saving"}
+      >
         {status === "saving" ? "Saving…" : status === "saved" ? "✓ Saved" : "Save prices"}
       </button>
       {status === "error" ? <p className="order-form-error">Couldn't save. Please try again.</p> : null}

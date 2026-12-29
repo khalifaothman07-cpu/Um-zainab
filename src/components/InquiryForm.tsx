@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { supabase } from "../lib/supabase";
 import { useInquiry } from "../lib/inquiry";
 import { isPreview } from "../lib/env";
 import { openWhatsApp } from "../lib/whatsapp";
 import { useAuth } from "../lib/auth";
 import { useTrade } from "../lib/trade";
-import { businessGramOptions, businessPieceOptions, formatBD, pricingFor, quantityLabel, unitPriceLabel } from "../data/prices";
+import {
+  businessGramOptions,
+  businessPieceOptions,
+  formatBD,
+  pricingFor,
+  quantityLabel,
+  unitPriceLabel,
+} from "../data/prices";
 import { businessTypes, products, whatsappLink, whatsappNumberDisplay } from "../data/site";
 
 const frequencies = ["One-off order", "Weekly", "Twice a week", "Daily"] as const;
@@ -79,7 +86,9 @@ export function InquiryForm() {
   // Business-inquiry WhatsApp message (individual orders use their own, in Order.tsx).
   function buildMessage(): string {
     return [
-      details.tasting ? "Hello Dessora, I'd like to request a tasting box for my business:" : "Hello Dessora, new wholesale inquiry from the website:",
+      details.tasting
+        ? "Hello Dessora, I'd like to request a tasting box for my business:"
+        : "Hello Dessora, new wholesale inquiry from the website:",
       "",
       `Business: ${details.business_name} (${details.business_type})`,
       `Contact: ${details.contact_name}`,
@@ -172,7 +181,10 @@ export function InquiryForm() {
       <div className="inquiry-success">
         <p className="eyebrow">Inquiry sent to WhatsApp</p>
         <h3>Thank you, we'll be in touch.</h3>
-        <p>Your inquiry is in WhatsApp, ready to send. Tap Send there and we'll come back to you with pricing, minimums and a delivery schedule.</p>
+        <p>
+          Your inquiry is in WhatsApp, ready to send. Tap Send there and we'll come back to you with pricing, minimums
+          and a delivery schedule.
+        </p>
         {whatsappHref ? (
           <p className="field-hint">
             <span>WhatsApp didn't open?</span>{" "}
@@ -192,7 +204,9 @@ export function InquiryForm() {
     <form className="inquiry-form" onSubmit={handleSubmit}>
       <fieldset className="inquiry-products">
         <legend>Products you're interested in</legend>
-        <p className="field-hint">Tap to add or remove, then add how many you'd need. Leave empty if you'd like our recommendations.</p>
+        <p className="field-hint">
+          Tap to add or remove, then add how many you'd need. Leave empty if you'd like our recommendations.
+        </p>
         <div className="chip-row">
           {products.map((product) => {
             const isOn = selected.includes(product.slug);
@@ -218,7 +232,10 @@ export function InquiryForm() {
                 <li key={p.slug}>
                   <span>
                     {p.name}
-                    <small> · {trade ? `${formatBD(trade.price_bd)} ${trade.unit_label}` : unitPriceLabel(p.slug)}</small>
+                    <small>
+                      {" "}
+                      · {trade ? `${formatBD(trade.price_bd)} ${trade.unit_label}` : unitPriceLabel(p.slug)}
+                    </small>
                   </span>
                   <label>
                     <select value={quantities[p.slug] ?? ""} onChange={(e) => setQuantityFor(p.slug, e.target.value)}>
@@ -238,7 +255,11 @@ export function InquiryForm() {
         ) : null}
         <p className="field-hint">
           <span>These are our standard prices. For bulk or repeat orders, message us on</span>{" "}
-          <a href={whatsappLink("Hello Dessora, I'd like to ask about bulk or repeat orders.")} target="_blank" rel="noopener noreferrer">
+          <a
+            href={whatsappLink("Hello Dessora, I'd like to ask about bulk or repeat orders.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {whatsappNumberDisplay}
           </a>
           .
@@ -270,7 +291,13 @@ export function InquiryForm() {
         </label>
         <label>
           <span>Phone / WhatsApp *</span>
-          <input type="tel" required placeholder="+973" value={details.phone} onChange={(e) => update("phone", e.target.value)} />
+          <input
+            type="tel"
+            required
+            placeholder="+973"
+            value={details.phone}
+            onChange={(e) => update("phone", e.target.value)}
+          />
         </label>
         <label>
           <span>Email</span>
@@ -278,11 +305,18 @@ export function InquiryForm() {
         </label>
         <label>
           <span>Location / area</span>
-          <input placeholder="e.g. Seef, Manama" value={details.location} onChange={(e) => update("location", e.target.value)} />
+          <input
+            placeholder="e.g. Seef, Manama"
+            value={details.location}
+            onChange={(e) => update("location", e.target.value)}
+          />
         </label>
         <label>
           <span>How often</span>
-          <select value={details.frequency} onChange={(e) => update("frequency", e.target.value as Details["frequency"])}>
+          <select
+            value={details.frequency}
+            onChange={(e) => update("frequency", e.target.value as Details["frequency"])}
+          >
             {frequencies.map((f) => (
               <option key={f}>{f}</option>
             ))}
@@ -336,8 +370,8 @@ export function InquiryForm() {
       ) : null}
 
       <p className="form-consent">
-        By sending this inquiry you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>.
-        We only use these details to respond to your inquiry and supply your business.
+        By sending this inquiry you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>. We only
+        use these details to respond to your inquiry and supply your business.
       </p>
 
       <button type="submit" className="button button-primary" disabled={status === "submitting"}>

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { InquiryForm } from "../components/InquiryForm";
 import { WhatsAppLink } from "../components/WhatsAppButton";
 import { instagramDmUrl, whatsappNumberDisplay } from "../data/site";
@@ -30,9 +30,8 @@ export function Wholesale() {
           <p className="eyebrow">Wholesale inquiry</p>
           <h1>Let's talk supply.</h1>
           <p>
-            Tell us about your business and what you'd like to stock. We'll reply
-            with pricing, minimums and a delivery schedule. Prefer to chat? We're
-            on WhatsApp at {whatsappNumberDisplay}.
+            Tell us about your business and what you'd like to stock. We'll reply with pricing, minimums and a delivery
+            schedule. Prefer to chat? We're on WhatsApp at {whatsappNumberDisplay}.
           </p>
           <div className="button-row">
             <WhatsAppLink className="button button-light" label="Chat on WhatsApp" />

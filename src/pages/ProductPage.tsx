@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { ProductCard } from "../components/ProductCard";
 import { QuantityPicker, defaultQuantity } from "../components/QuantityPicker";
 import { formatBD, linePrice, quantityLabel, unitPriceLabel, unitWord } from "../data/prices";
@@ -28,7 +28,12 @@ export function ProductPage() {
         </Link>
         <div className="product-page-grid">
           <figure className="product-page-photo">
-            <img src={product.image.src} alt={product.image.alt} width={product.image.width} height={product.image.height} />
+            <img
+              src={product.image.src}
+              alt={product.image.alt}
+              width={product.image.width}
+              height={product.image.height}
+            />
           </figure>
           <div className="product-page-copy">
             <p className="eyebrow">{product.category}</p>
@@ -131,7 +136,9 @@ function BusinessInquiryPanel({ slug }: { slug: string }) {
         <p className="order-panel-price">
           <strong>Pricing on request</strong>
           <span>
-            {approved ? "Ask us for this product's price" : "Quoted per account. Approved business accounts see their prices here."}
+            {approved
+              ? "Ask us for this product's price"
+              : "Quoted per account. Approved business accounts see their prices here."}
           </span>
         </p>
       )}

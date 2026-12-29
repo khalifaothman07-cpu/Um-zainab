@@ -133,7 +133,23 @@ export const sampleOrders: Order[] = [
 ];
 
 export const sampleBusinesses = [
-  { id: "b1", business_name: "Corner Café", full_name: "Yousef H.", phone: "+973 3300 0003", email: "orders@example.com", business_type: "Café", location: "Seef" },
-  { id: "b2", business_name: "Bloom Events", full_name: "Maryam S.", phone: "+973 3300 0006", email: "hello@example.com", business_type: "Events", location: "Manama" },
+  {
+    id: "b1",
+    business_name: "Corner Café",
+    full_name: "Yousef H.",
+    phone: "+973 3300 0003",
+    email: "orders@example.com",
+    business_type: "Café",
+    location: "Seef",
+  },
+  {
+    id: "b2",
+    business_name: "Bloom Events",
+    full_name: "Maryam S.",
+    phone: "+973 3300 0006",
+    email: "hello@example.com",
+    business_type: "Events",
+    location: "Manama",
+  },
 ];
 export const sampleApproved = ["b1"];

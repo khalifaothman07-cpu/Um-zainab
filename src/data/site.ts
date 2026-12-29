@@ -106,8 +106,7 @@ export const products: Product[] = [
     slug: "chocolate-cupcake",
     name: "Chocolate Cupcake",
     category: "Cupcakes",
-    description:
-      "Moist chocolate sponge topped with a tall swirl of milk-chocolate frosting and chocolate sprinkles.",
+    description: "Moist chocolate sponge topped with a tall swirl of milk-chocolate frosting and chocolate sprinkles.",
     image: photo(
       "chocolate-cupcake",
       "Chocolate cupcake with a piped milk chocolate frosting swirl and chocolate sprinkles."
@@ -119,17 +118,13 @@ export const products: Product[] = [
     category: "Cupcakes",
     description:
       "A striking blue velvet sponge under a cloud of cream cheese frosting, finished with blue velvet crumbs.",
-    image: photo(
-      "blue-velvet-cupcake",
-      "Blue velvet cupcake with white cream cheese frosting and blue cake crumbs."
-    ),
+    image: photo("blue-velvet-cupcake", "Blue velvet cupcake with white cream cheese frosting and blue cake crumbs."),
   },
   {
     slug: "carrot-walnut-cake",
     name: "Carrot Walnut Cake",
     category: "Cakes & Bakes",
-    description:
-      "A two-layer mini carrot cake filled and topped with cream cheese frosting and a whole walnut.",
+    description: "A two-layer mini carrot cake filled and topped with cream cheese frosting and a whole walnut.",
     image: photo(
       "carrot-walnut-cake",
       "Two-layer mini carrot cake with piped cream cheese frosting and a walnut on top."
@@ -141,10 +136,7 @@ export const products: Product[] = [
     category: "Cakes & Bakes",
     description:
       "A dense, fudgy brownie square piped with whipped chocolate frosting and topped with a chocolate tile.",
-    image: photo(
-      "fudge-brownie",
-      "Square fudge brownie with piped chocolate frosting and a chocolate square on top."
-    ),
+    image: photo("fudge-brownie", "Square fudge brownie with piped chocolate frosting and a chocolate square on top."),
   },
   {
     slug: "chocolate-chip-cookie",
@@ -172,28 +164,14 @@ export const products: Product[] = [
     slug: "classic-tiramisu",
     name: "Classic Tiramisu",
     category: "Pastry & Classics",
-    description:
-      "Coffee-soaked sponge fingers layered with airy mascarpone cream and a stencilled cocoa finish.",
-    image: photo(
-      "classic-tiramisu",
-      "Square slice of layered tiramisu with a cocoa-dusted rose stencil on top."
-    ),
+    description: "Coffee-soaked sponge fingers layered with airy mascarpone cream and a stencilled cocoa finish.",
+    image: photo("classic-tiramisu", "Square slice of layered tiramisu with a cocoa-dusted rose stencil on top."),
   },
 ];
 
-export const productCategories: ProductCategory[] = [
-  "Cheesecakes",
-  "Cupcakes",
-  "Cakes & Bakes",
-  "Pastry & Classics",
-];
+export const productCategories: ProductCategory[] = ["Cheesecakes", "Cupcakes", "Cakes & Bakes", "Pastry & Classics"];
 
-export const featuredSlugs = [
-  "san-sebastian-cheesecake",
-  "blue-velvet-cupcake",
-  "classic-tiramisu",
-  "fudge-brownie",
-];
+export const featuredSlugs = ["san-sebastian-cheesecake", "blue-velvet-cupcake", "classic-tiramisu", "fudge-brownie"];
 
 export const businessTypes = [
   "Café / coffee shop",

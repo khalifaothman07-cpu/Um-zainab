@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { businessTypes, signInOptions } from "../data/site";
 import { useOrder } from "../lib/order";
 import { useInquiry } from "../lib/inquiry";
@@ -28,7 +28,9 @@ export function Account() {
         {!available ? (
           <div className="inquiry-success">
             <h3>Accounts work on the live site.</h3>
-            <p>This is a preview, so signing in is switched off here. Everything else works as it will on umzainab.shop.</p>
+            <p>
+              This is a preview, so signing in is switched off here. Everything else works as it will on umzainab.shop.
+            </p>
           </div>
         ) : !ready ? (
           <p>Loading…</p>
@@ -87,10 +89,20 @@ function SignInOrUp() {
   return (
     <form className="inquiry-form account-form" onSubmit={submit}>
       <div className="audience-switch account-tabs" role="group" aria-label="Sign in or create an account">
-        <button type="button" className={tab === "in" ? "is-on" : ""} aria-pressed={tab === "in"} onClick={() => setTab("in")}>
+        <button
+          type="button"
+          className={tab === "in" ? "is-on" : ""}
+          aria-pressed={tab === "in"}
+          onClick={() => setTab("in")}
+        >
           Sign in
         </button>
-        <button type="button" className={tab === "up" ? "is-on" : ""} aria-pressed={tab === "up"} onClick={() => setTab("up")}>
+        <button
+          type="button"
+          className={tab === "up" ? "is-on" : ""}
+          aria-pressed={tab === "up"}
+          onClick={() => setTab("up")}
+        >
           Create account
         </button>
       </div>
@@ -102,7 +114,13 @@ function SignInOrUp() {
               <legend>I'm ordering</legend>
               <div className="audience-switch">
                 {(["individual", "business"] as const).map((v) => (
-                  <button type="button" key={v} className={accountType === v ? "is-on" : ""} aria-pressed={accountType === v} onClick={() => setAccountType(v)}>
+                  <button
+                    type="button"
+                    key={v}
+                    className={accountType === v ? "is-on" : ""}
+                    aria-pressed={accountType === v}
+                    onClick={() => setAccountType(v)}
+                  >
                     {v === "individual" ? "For me" : "For my business"}
                   </button>
                 ))}
@@ -120,7 +138,13 @@ function SignInOrUp() {
             </label>
             <label>
               <span>Phone / WhatsApp</span>
-              <input type="tel" autoComplete="tel" placeholder="+973" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <input
+                type="tel"
+                autoComplete="tel"
+                placeholder="+973"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
             </label>
           </>
         ) : null}
@@ -143,8 +167,16 @@ function SignInOrUp() {
         ) : null}
       </div>
 
-      {error ? <p className="order-form-error" role="alert">{error}</p> : null}
-      {notice ? <p className="account-notice" role="status">{notice}</p> : null}
+      {error ? (
+        <p className="order-form-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {notice ? (
+        <p className="account-notice" role="status">
+          {notice}
+        </p>
+      ) : null}
 
       <div className="button-row account-actions">
         <button type="submit" className="button button-primary" disabled={busy}>
@@ -163,7 +195,8 @@ function SignInOrUp() {
       {tab !== "reset" && (signInOptions.google || signInOptions.phone) ? <OtherSignIn /> : null}
       {tab === "up" ? (
         <p className="form-consent">
-          By creating an account you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>. You can ask us to delete your account at any time.
+          By creating an account you agree to our <Link to="/policies">privacy, terms &amp; refund policy</Link>. You
+          can ask us to delete your account at any time.
         </p>
       ) : null}
     </form>
@@ -206,7 +239,13 @@ function SignedIn() {
             <legend>I'm ordering</legend>
             <div className="audience-switch">
               {(["individual", "business"] as const).map((v) => (
-                <button type="button" key={v} className={type === v ? "is-on" : ""} aria-pressed={type === v} onClick={() => set("account_type", v)}>
+                <button
+                  type="button"
+                  key={v}
+                  className={type === v ? "is-on" : ""}
+                  aria-pressed={type === v}
+                  onClick={() => set("account_type", v)}
+                >
                   {v === "individual" ? "For me" : "For my business"}
                 </button>
               ))}
@@ -220,7 +259,10 @@ function SignedIn() {
               </label>
               <label>
                 <span>Business type</span>
-                <select value={fields.business_type ?? businessTypes[0]} onChange={(e) => set("business_type", e.target.value)}>
+                <select
+                  value={fields.business_type ?? businessTypes[0]}
+                  onChange={(e) => set("business_type", e.target.value)}
+                >
                   {businessTypes.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
@@ -230,36 +272,61 @@ function SignedIn() {
           ) : null}
           <label>
             <span>{type === "business" ? "Contact name" : "Your name"}</span>
-            <input autoComplete="name" value={fields.full_name ?? ""} onChange={(e) => set("full_name", e.target.value)} />
+            <input
+              autoComplete="name"
+              value={fields.full_name ?? ""}
+              onChange={(e) => set("full_name", e.target.value)}
+            />
           </label>
           <label>
             <span>Phone / WhatsApp</span>
-            <input type="tel" autoComplete="tel" placeholder="+973" value={fields.phone ?? ""} onChange={(e) => set("phone", e.target.value)} />
+            <input
+              type="tel"
+              autoComplete="tel"
+              placeholder="+973"
+              value={fields.phone ?? ""}
+              onChange={(e) => set("phone", e.target.value)}
+            />
           </label>
           {type === "business" ? (
             <label className="span-2">
               <span>Location / area</span>
-              <input placeholder="e.g. Seef, Manama" value={fields.location ?? ""} onChange={(e) => set("location", e.target.value)} />
+              <input
+                placeholder="e.g. Seef, Manama"
+                value={fields.location ?? ""}
+                onChange={(e) => set("location", e.target.value)}
+              />
             </label>
           ) : (
             <>
               <label>
                 <span>Usually</span>
-                <select value={fields.delivery_method ?? "pickup"} onChange={(e) => set("delivery_method", e.target.value as "pickup" | "delivery")}>
+                <select
+                  value={fields.delivery_method ?? "pickup"}
+                  onChange={(e) => set("delivery_method", e.target.value as "pickup" | "delivery")}
+                >
                   <option value="pickup">Pickup</option>
                   <option value="delivery">Delivery</option>
                 </select>
               </label>
               <label>
                 <span>Pay with</span>
-                <select value={fields.payment_method ?? "cash"} onChange={(e) => set("payment_method", e.target.value as "cash" | "benefitpay")}>
+                <select
+                  value={fields.payment_method ?? "cash"}
+                  onChange={(e) => set("payment_method", e.target.value as "cash" | "benefitpay")}
+                >
                   <option value="cash">Cash</option>
                   <option value="benefitpay">BenefitPay</option>
                 </select>
               </label>
               <label className="span-2">
                 <span>Delivery address</span>
-                <input autoComplete="street-address" placeholder="Area, road, building, flat" value={fields.address ?? ""} onChange={(e) => set("address", e.target.value)} />
+                <input
+                  autoComplete="street-address"
+                  placeholder="Area, road, building, flat"
+                  value={fields.address ?? ""}
+                  onChange={(e) => set("address", e.target.value)}
+                />
               </label>
             </>
           )}
@@ -305,11 +372,28 @@ function OtherSignIn() {
       ) : null}
       {signInOptions.phone ? (
         <div className="phone-sign-in">
-          <input type="tel" placeholder="+973 phone number" value={phone} onChange={(e) => setPhone(e.target.value)} aria-label="Phone number" />
+          <input
+            type="tel"
+            placeholder="+973 phone number"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            aria-label="Phone number"
+          />
           {sent ? (
             <>
-              <input inputMode="numeric" autoComplete="one-time-code" placeholder="Code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Code from the text" />
-              <button type="button" className="button button-primary" onClick={async () => setError(await verifyPhoneCode(phone, code))}>
+              <input
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                placeholder="Code"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                aria-label="Code from the text"
+              />
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={async () => setError(await verifyPhoneCode(phone, code))}
+              >
                 Sign in
               </button>
             </>
@@ -349,7 +433,11 @@ function OrderHistory() {
       navigate("/wholesale");
     } else {
       setAudience("individual");
-      addMany(lines.filter((l) => l.quantity).map((l) => ({ slug: l.slug, quantity: l.quantity as number, mix: l.mix ?? undefined })));
+      addMany(
+        lines
+          .filter((l) => l.quantity)
+          .map((l) => ({ slug: l.slug, quantity: l.quantity as number, mix: l.mix ?? undefined }))
+      );
       navigate("/order");
     }
   }
@@ -378,7 +466,13 @@ function OrderHistory() {
           <ul>
             {orders.map((o) => (
               <li key={o.id}>
-                <strong>{new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</strong>
+                <strong>
+                  {new Date(o.created_at).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </strong>
                 <span className="history-status">{o.order_status}</span>
                 <span>{o.items_requested}</span>
                 {o.order_lines?.length ? (
@@ -411,11 +505,20 @@ function NewPasswordForm() {
       <div className="form-grid">
         <label className="span-2">
           <span>New password *</span>
-          <input type="password" required minLength={6} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input
+            type="password"
+            required
+            minLength={6}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </label>
       </div>
       {error ? <p className="order-form-error">{error}</p> : null}
-      <button type="submit" className="button button-primary">Save password</button>
+      <button type="submit" className="button button-primary">
+        Save password
+      </button>
     </form>
   );
 }

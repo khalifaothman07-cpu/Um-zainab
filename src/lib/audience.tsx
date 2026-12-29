@@ -38,9 +38,7 @@ export function AudienceProvider({ children }: { children: ReactNode }) {
   }, [audience]);
 
   return (
-    <AudienceContext.Provider value={{ audience, setAudience: setAudienceState }}>
-      {children}
-    </AudienceContext.Provider>
+    <AudienceContext.Provider value={{ audience, setAudience: setAudienceState }}>{children}</AudienceContext.Provider>
   );
 }
 

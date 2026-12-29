@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import type { Product } from "../data/site";
 import { unitPriceLabel, unitWord } from "../data/prices";
 import { useInquiry } from "../lib/inquiry";

@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router";
 import { useEffect } from "react";
 import { AudienceProvider, useAudience, useMode } from "./lib/audience";
 import { InquiryProvider } from "./lib/inquiry";
@@ -62,7 +62,7 @@ function ScrollAndTitleManager() {
       ? "Dessora | Desserts in Bahrain"
       : product
         ? `${product.name} | Dessora`
-        : titles[path] ?? "Dessora | The Aura of Desserts";
+        : (titles[path] ?? "Dessora | The Aura of Desserts");
     document.title = titleFor(title, lang);
   }, [location.pathname, mode, audience, lang]);
   return null;
@@ -152,18 +152,18 @@ function Shell() {
 export default function App() {
   return (
     <LanguageProvider>
-    <AudienceProvider>
-      <AuthProvider>
-        <TradeProvider>
-        <InquiryProvider>
-          <OrderProvider>
-            <AccountAudienceSync />
-            <Shell />
-          </OrderProvider>
-        </InquiryProvider>
-        </TradeProvider>
-      </AuthProvider>
-    </AudienceProvider>
+      <AudienceProvider>
+        <AuthProvider>
+          <TradeProvider>
+            <InquiryProvider>
+              <OrderProvider>
+                <AccountAudienceSync />
+                <Shell />
+              </OrderProvider>
+            </InquiryProvider>
+          </TradeProvider>
+        </AuthProvider>
+      </AudienceProvider>
     </LanguageProvider>
   );
 }

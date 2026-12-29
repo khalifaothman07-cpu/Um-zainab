@@ -50,7 +50,9 @@ function readStored(): OrderLine[] {
     const parsed = raw ? (JSON.parse(raw) as unknown) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter((l): l is OrderLine => typeof l === "object" && l !== null && validSlugs.has(l.slug) && Number(l.quantity) > 0)
+      .filter(
+        (l): l is OrderLine => typeof l === "object" && l !== null && validSlugs.has(l.slug) && Number(l.quantity) > 0
+      )
       .map((l) => ({ ...l, id: l.id ?? newId() }));
   } catch {
     return [];
