@@ -208,7 +208,7 @@ function SignInOrUp() {
 }
 
 function SignedIn() {
-  const { profile, saveProfile, signOut, session } = useAuth();
+  const { profile, saveProfile, signOut, session, isAdminAccount } = useAuth();
   const { setAudience } = useAudience();
   const [fields, setFields] = useState<Partial<CustomerProfile>>({});
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -217,12 +217,6 @@ function SignedIn() {
   useEffect(() => {
     if (profile) setFields(profile);
   }, [profile]);
-
-  // Admin accounts get a link to the order dashboard; customers never see it.
-  const [isAdminAccount, setIsAdminAccount] = useState(false);
-  useEffect(() => {
-    supabase.rpc("is_admin_account").then(({ data, error }) => setIsAdminAccount(!error && data === true));
-  }, []);
 
   const type: Audience = (fields.account_type as Audience) ?? "individual";
   const set = <K extends keyof CustomerProfile>(key: K, value: CustomerProfile[K]) => {

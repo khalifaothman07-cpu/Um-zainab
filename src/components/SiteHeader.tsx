@@ -22,6 +22,23 @@ function AccountLink() {
   );
 }
 
+// Only admin accounts see this; it opens the order dashboard.
+function DashboardLink({ onClick }: { onClick?: () => void }) {
+  const { isAdminAccount } = useAuth();
+  if (!isAdminAccount) return null;
+  return (
+    <NavLink to="/admin" className="header-dashboard" onClick={onClick} aria-label="Order dashboard">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+      <span>Dashboard</span>
+    </NavLink>
+  );
+}
+
 function OrderLink() {
   const { lines } = useOrder();
   return (
@@ -116,6 +133,7 @@ export function SiteHeader() {
           </Link>
         )}
 
+        <DashboardLink />
         <AccountLink />
 
         {mode === "individual" ? <OrderLink /> : <InquiryLink />}

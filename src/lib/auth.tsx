@@ -31,6 +31,8 @@ type AuthContextValue = {
   session: Session | null;
   profile: CustomerProfile | null;
   recovering: boolean;
+  /** True for accounts on the admins list (they get a Dashboard button). */
+  isAdminAccount: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
   signUp: (
     email: string,
@@ -117,12 +119,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     else setProfile(null);
   }, [session, loadProfile]);
 
+  const [isAdminAccount, setIsAdminAccount] = useState(false);
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!userId) {
+      setIsAdminAccount(false);
+      return;
+    }
+    supabase.rpc("is_admin_account").then(({ data, error }) => setIsAdminAccount(!error && data === true));
+  }, [userId]);
+
   const value: AuthContextValue = {
     ready,
     available: !isPreview,
     session,
     profile,
     recovering,
+    isAdminAccount,
     signIn: async (email, password) => {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       return error ? friendly(error.message) : null;

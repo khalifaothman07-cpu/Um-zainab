@@ -2505,3 +2505,30 @@ html[dir="rtl"] .hero-photo-label {
   word-break: break-all;
   font-size: 0.85rem;
 }
+.header-dashboard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 2px solid var(--maroon);
+  color: var(--maroon);
+  background: var(--butter);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-dashboard.active,
+.header-dashboard:hover {
+  background: var(--maroon);
+  color: var(--butter-pale);
+}
+@media (max-width: 600px) {
+  .header-dashboard {
+    padding: 0.45rem;
+  }
+  .header-dashboard span {
+    display: none;
+  }
+}
